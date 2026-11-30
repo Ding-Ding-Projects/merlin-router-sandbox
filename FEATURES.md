@@ -10,7 +10,7 @@ Last reviewed: 2026-11-30.
 
 | Status | Count |
 | --- | --- |
-| Done | 24 |
+| Done | 25 |
 | Partial | 7 |
 | Not built | 5 |
 | Not applicable, with a reason | 4 |
@@ -29,7 +29,8 @@ Update the counts whenever a row changes. Do not mark a row `done` from source a
 | Animation and transition editor | done | Per-kind duration, easing, master switch, four profiles |
 | Action sounds with a switch and volume | partial | Cues exist; host audio settings are never touched, unverified on hardware without audio |
 | Responsive layout down to 360 px | partial | Rules exist; only 1000 px and 620 px breakpoints have been inspected |
-| Empty states and failure states | done | Every view has one; see `docs/articles/` |
+| Empty states and failure states | done | Every view has one, plus a per-view error boundary that offers a retry |
+| Guided first-run tour | done | Three steps over the live surface, keyboard driven, remembered per browser |
 
 ## Language and wording
 

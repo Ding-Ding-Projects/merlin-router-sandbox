@@ -6,6 +6,7 @@ import { createSearchPanel, configureSearch, openSearch } from "./search.js";
 import { setWordingChangeHandler, installDropTarget, loadStoredWording } from "./vocab.js";
 import { primeAudio } from "./sound.js";
 import { createEditor } from "./views/form.js";
+import { startTour, tourSeen } from "./tour.js";
 
 import overview from "./views/overview.js";
 import devices from "./views/devices.js";
@@ -378,7 +379,27 @@ async function renderView() {
     navigate,
     openSearch,
   };
-  const node = await view.render(ctx);
+  let node;
+  try {
+    node = await view.render(ctx);
+  } catch (error) {
+    console.error(error);
+    node = h(
+      "div",
+      { class: "panel" },
+      h(
+        "div",
+        { class: "panel__body" },
+        h("h2", {}, "This page could not draw itself"),
+        h("p", { class: "muted" }, error.message),
+        h(
+          "button",
+          { class: "btn btn--sm", type: "button", onclick: () => reload() },
+          "Try again",
+        ),
+      ),
+    );
+  }
   mount(contentEl, state.editor.bar, node);
   state.editor.refresh();
   renderPulse();
@@ -508,10 +529,14 @@ async function boot() {
   });
 
   document.addEventListener("pointerdown", primeAudio, { once: true });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && document.querySelector("dialog[open]")) return;
+  });
   subscribe(() => applyTheme());
   window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", applyTheme);
 
   await reload();
+  if (!tourSeen()) startTour();
 }
 
 boot();

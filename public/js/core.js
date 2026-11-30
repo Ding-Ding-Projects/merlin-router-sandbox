@@ -114,6 +114,7 @@ export function debounce(fn, wait = 200) {
 }
 
 export function openDialog({ title, body, actions = [] }) {
+  const previous = document.activeElement;
   const dialog = h("dialog", { "aria-label": title });
   const foot = h("div", { class: "dialog__foot" });
   for (const action of actions) {
@@ -138,7 +139,10 @@ export function openDialog({ title, body, actions = [] }) {
     foot,
   );
   document.body.append(dialog);
-  dialog.addEventListener("close", () => dialog.remove());
+  dialog.addEventListener("close", () => {
+    dialog.remove();
+    if (previous && typeof previous.focus === "function") previous.focus();
+  });
   dialog.showModal();
   return dialog;
 }

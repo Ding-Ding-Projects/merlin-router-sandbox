@@ -1024,7 +1024,7 @@ textarea { min-height: 104px; resize: vertical; font-family: var(--font-mono); f
 }
 .toast--bad { border-color: color-mix(in oklab, var(--bad) 55%, transparent); }
 .toast--ok { border-color: color-mix(in oklab, var(--ok) 55%, transparent); }
-@keyframes toast-in { from { opacity: 0; transform: translateY(14px) scale(0.97); } }
+@keyframes toast-in { from { transform: translateY(14px) scale(0.97); } }
 
 /* ------------------------------------------------------------------ dialogs */
 
@@ -1041,7 +1041,7 @@ dialog {
 }
 :root[data-theme="light"] dialog { background: var(--bg-2); }
 dialog::backdrop { background: rgb(3 6 10 / 62%); backdrop-filter: blur(8px); }
-@keyframes dialog-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
+@keyframes dialog-in { from { transform: translateY(14px) scale(0.98); } }
 .dialog__head { display: flex; align-items: center; gap: 12px; padding: 22px 24px 16px; }
 .dialog__head h2 { font-size: var(--t-5); letter-spacing: -0.03em; }
 .dialog__body { padding: 0 24px 22px; display: grid; gap: 16px; max-height: 68vh; overflow: auto; }
@@ -1279,6 +1279,7 @@ dialog::backdrop { background: rgb(3 6 10 / 62%); backdrop-filter: blur(8px); }
 }
 
 @media (max-width: 620px) {
+  .tour { left: 12px; width: calc(100vw - 24px); }
   .grid--2, .grid--3 { grid-template-columns: 1fr; }
   .topbar__title span { display: none; }
   .stage { min-height: 400px; }
@@ -1362,3 +1363,33 @@ dialog::backdrop { background: rgb(3 6 10 / 62%); backdrop-filter: blur(8px); }
 /* A bulk bar sits beside the staged-edit bar, so it keeps the same shape but its
    own accent so the two are never confused. */
 .bulkbar { border-color: color-mix(in oklab, var(--warn) 55%, transparent); box-shadow: var(--shadow-2), 0 0 40px -20px var(--warn); }
+
+/* ------------------------------------------------------------------ tour */
+
+.tour {
+  position: fixed;
+  left: 100px;
+  bottom: 24px;
+  z-index: 61;
+  width: min(400px, calc(100vw - 130px));
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--accent-line);
+  background: color-mix(in oklab, var(--bg-1) 97%, transparent);
+  box-shadow: var(--shadow-3), 0 0 60px -30px var(--accent);
+  animation: toast-in var(--anim-dialog, 260ms) var(--ease-spring);
+}
+.tour h2 { font-size: var(--t-4); letter-spacing: -0.025em; }
+/* The tour points at a live surface, so it must never dim it. A ring is enough. */
+.tour__target {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: var(--r-md);
+  animation: tour-ring calc(1.8s / max(var(--speed), 0.2)) var(--ease) 2;
+}
+@keyframes tour-ring {
+  0%, 100% { outline-color: var(--accent); outline-offset: 6px; }
+  50% { outline-color: color-mix(in oklab, var(--accent) 35%, transparent); outline-offset: 12px; }
+}

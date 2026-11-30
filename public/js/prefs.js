@@ -23,6 +23,8 @@ export const DEFAULT_PREFS = {
   },
   sounds: { enabled: true, volume: 0.35 },
   notifications: true,
+  tourSeen: false,
+  tourSkip: false,
   openTabs: null,
   closedTabs: [],
 };
