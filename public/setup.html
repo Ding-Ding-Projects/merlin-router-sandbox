@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Set up Merlin Router Sandbox</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="setup-page">
+    <main class="setup" id="setup-root">
+      <header class="setup__head">
+        <p class="eyebrow">Merlin Router Sandbox</p>
+        <h1>Build a router you can break</h1>
+        <p class="lede">
+          This is a disposable copy of an Asuswrt-Merlin router. Change anything, make a mess,
+          reset it. Nothing here touches a real router.
+        </p>
+      </header>
+      <ol class="steps" id="steps" aria-label="Setup steps">
+        <li class="step is-current" data-step="1"><span>1</span>Owner account</li>
+        <li class="step" data-step="2"><span>2</span>Router model</li>
+        <li class="step" data-step="3"><span>3</span>Wireless</li>
+        <li class="step" data-step="4"><span>4</span>Ready</li>
+      </ol>
+      <form id="setup-form" class="panel" novalidate>
+        <section class="step-body" data-body="1">
+          <h2>Who owns this sandbox?</h2>
+          <p class="muted">The first account becomes the owner. There is no second one.</p>
+          <label class="field">
+            <span>Name</span>
+            <input name="username" autocomplete="username" minlength="3" maxlength="32" required />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input name="password" type="password" autocomplete="new-password" minlength="12" required />
+            <small>At least 12 characters. It stays on this machine.</small>
+          </label>
+          <label class="field">
+            <span>Confirm password</span>
+            <input name="confirm" type="password" autocomplete="new-password" minlength="12" required />
+          </label>
+          <p class="error" id="setup-error" role="alert" hidden></p>
+        </section>
+
+        <section class="step-body" data-body="2" hidden>
+          <h2>Which router should the defaults come from?</h2>
+          <p class="muted">
+            The sandbox seeds its settings from the firmware's own defaults table, evaluated
+            for the model you pick.
+          </p>
+          <div class="choice-grid" id="profile-grid"></div>
+        </section>
+
+        <section class="step-body" data-body="3" hidden>
+          <h2>Wireless</h2>
+          <p class="muted">A factory router is open. Give it a name and a password now, or skip and leave it open.</p>
+          <label class="field">
+            <span>2.4 GHz network name</span>
+            <input name="ssid" maxlength="32" value="ASUS_Sandbox" />
+          </label>
+          <label class="field">
+            <span>Wi-Fi password</span>
+            <input name="wifiPassword" type="password" minlength="8" maxlength="64" />
+            <small>Leave blank to keep the network open, exactly as a factory unit ships.</small>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="shareSsid" checked />
+            <span>Use the same name and password on every band</span>
+          </label>
+        </section>
+
+        <section class="step-body" data-body="4" hidden>
+          <h2>Ready</h2>
+          <dl class="summary" id="setup-summary"></dl>
+          <p class="muted">
+            The sandbox starts at factory defaults, then applies what you chose. You can reset
+            to those defaults at any time.
+          </p>
+        </section>
+
+        <div class="wizard-actions">
+          <button type="button" class="btn btn--ghost" id="back" hidden>Back</button>
+          <button type="submit" class="btn btn--primary" id="next">Continue</button>
+        </div>
+      </form>
+    </main>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+    <script type="module" src="/js/setup.js"></script>
+  </body>
+</html>

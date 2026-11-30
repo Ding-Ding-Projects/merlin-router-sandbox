@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "source": "release/src/router/www/EN.dict (menu* keys)",
+  "count": 46,
+  "items": [
+    {
+      "key": "menu1",
+      "label": "Network Map",
+      "group": 1,
+      "depth": 1
+    },
+    {
+      "key": "menu3",
+      "label": "AiDisk",
+      "group": 3,
+      "depth": 1
+    },
+    {
+      "key": "menu4_2_1",
+      "label": "Real-time",
+      "group": 4,
+      "depth": 3
+    },
+    {
+      "key": "menu4_2_2",
+      "label": "Last 24 Hours",
+      "group": 4,
+      "depth": 3
+    },
+    {
+      "key": "menu4_2_3",
+      "label": "Daily",
+      "group": 4,
+      "depth": 3
+    },
+    {
+      "key": "menu5",
+      "label": "Advanced Settings",
+      "group": 5,
+      "depth": 1
+    },
+    {
+      "key": "menu5_1",
+      "label": "Wireless",
+      "group": 5,
+      "depth": 2
+    },
+    {
+      "key": "menu5_2",
+      "label": "LAN",
+      "group": 5,
+      "depth": 2
+    },
+    {
+      "key": "menu5_3",
+      "label": "WAN",
+      "group": 5,
+      "depth": 2
+    },
+    {
+      "key": "menu5_4",
+      "label": "USB Application",
+      "group": 5,
+      "depth": 2
+    },
+    {
+      "key": "menu5_5",
+      "label": "Firewall",
+      "group": 5,
+      "depth": 2
+    },
+    {
+      "key": "menu5_6",
+      "label": "Administration",
+      "group": 5,
+      "depth": 2
+    },
+    {
+      "key": "menu5_1_1",
+      "label": "General",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_1_2",
+      "label": "WPS",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_1_3",
+      "label": "Bridge",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_1_4",
+      "label": "Wireless MAC Filter",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_1_5",
+      "label": "RADIUS Setting",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_1_6",
+      "label": "Professional",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_2_1",
+      "label": "LAN IP",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_2_2",
+      "label": "DHCP Server",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_2_3",
+      "label": "Route",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_3_1",
+      "label": "Internet Connection",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_3_3",
+      "label": "Port Trigger",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_3_4",
+      "label": "Virtual Server / Port Forwarding",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_3_5",
+      "label": "DMZ",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_3_6",
+      "label": "DDNS",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_4_1",
+      "label": "Network Place (Samba) Share",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_4_2",
+      "label": "FTP Share",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_4_3",
+      "label": "Miscellaneous setting",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_4_4",
+      "label": "USB Modem",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_5_2",
+      "label": "URL Filter",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_5_3",
+      "label": "MAC Filter",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_5_4",
+      "label": "Network Services Filter",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_5_5",
+      "label": "Keyword Filter",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_5_6",
+      "label": "IPv6 Firewall",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_6_1",
+      "label": "Operation Mode",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_6_2",
+      "label": "System",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_6_3",
+      "label": "Firmware Upgrade",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_6_4",
+      "label": "Restore/Save/Upload Setting",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_7_2",
+      "label": "General Log",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_7_3",
+      "label": "DHCP leases",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_7_4",
+      "label": "Wireless Log",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_7_5",
+      "label": "Port Forwarding",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_7_6",
+      "label": "Routing Table",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_3_2",
+      "label": "QoS",
+      "group": 5,
+      "depth": 3
+    },
+    {
+      "key": "menu5_7_1",
+      "label": "System Status",
+      "group": 5,
+      "depth": 3
+    }
+  ]
+}

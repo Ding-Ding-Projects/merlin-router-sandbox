@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Sign in · Merlin Router Sandbox</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="setup-page">
+    <main class="setup" style="max-width: 460px">
+      <header class="setup__head">
+        <p class="eyebrow">Merlin Router Sandbox</p>
+        <h1 style="font-size: var(--step-4)">Sign in</h1>
+        <p class="muted">This sandbox has one owner account.</p>
+      </header>
+      <form id="login-form" class="panel" style="padding: 20px; display: grid; gap: 16px">
+        <label class="field">
+          <span>Name</span>
+          <input name="username" autocomplete="username" required autofocus />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input name="password" type="password" autocomplete="current-password" required />
+        </label>
+        <p class="error" id="login-error" role="alert" hidden></p>
+        <button class="btn btn--primary" type="submit">Sign in</button>
+      </form>
+    </main>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+    <script type="module" src="/js/login.js"></script>
+  </body>
+</html>

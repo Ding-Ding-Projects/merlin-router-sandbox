@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "upstream": "https://github.com/RMerl/asuswrt-merlin.ng",
+  "license": "GPL-2.0",
+  "tag": "3006.102.9",
+  "commit": "b1d6f916a50b9e76adb4c40c92f851b883e593d4",
+  "extractedAt": "2026-11-30T04:48:57.352Z",
+  "inputs": {
+    "release/src/router/shared/defaults.c": "3c983e964f853d777c263927bf5f59c6cd141c655f795bdfa40d57da907ca136",
+    "release/src/router/www/EN.dict": "25ed6e7fb3aef85fe0bd0bb0d8126399556e755020144c080385dd010516c2e9"
+  },
+  "outputs": {
+    "nvram-defaults.json": "63b66a8311935c1a5fd7ac2f186ebc496b55c4b3d96f8a5fd09374632055e768",
+    "pages.json": "9fed4f1cfa988901fd456db70d08316f2872b05dd9c532b79521c842a85cb341",
+    "menu.json": "81b58083ea9017ad35308fcae192abb8ac8c9713b464e252e160b8b625cf5a89",
+    "strings-en.json": "59559e512600c983ed281bff076b3e8d6a7117aff68b341582f6a5b6ec901834"
+  },
+  "counts": {
+    "nvramDefaults": 4600,
+    "pageInventory": 405,
+    "menuItems": 46,
+    "strings": 5183
+  }
+}

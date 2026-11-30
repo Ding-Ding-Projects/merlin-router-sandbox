@@ -1,0 +1,18 @@
+﻿import { createSandbox } from "../server/engine/sandbox.mjs";
+const box = createSandbox({ seed: "test-seed", profile: "RT-BE88U" });
+const v = box.view();
+console.log("nvram keys:", Object.keys(box.nvram).length);
+console.log("lan:", v.config.lan.ip, v.config.lan.prefix, v.config.lan.dhcp.start, v.config.lan.dhcp.end);
+console.log("wan:", v.config.wan.label, "internet:", v.world.internet);
+console.log("radios:", v.config.radios.map(r=>`${r.unit}:${r.ssid}@${r.channel}`).join(" "));
+console.log("devices online:", v.world.devices.filter(d=>d.online).length, "/", v.world.devices.length);
+console.log("admin reachable:", v.world.admin.reachable, v.world.admin.reason ?? "");
+console.log("health:", JSON.stringify(v.health));
+console.log("diags:", v.config.diagnostics.map(d=>d.code).join(","));
+const p = box.preview({ wl1_ssid: "NewName" });
+console.log("preview:", p.ok, JSON.stringify(p.diff));
+const a = box.apply({ wl1_ssid: "NewName" });
+console.log("apply:", a.ok, a.applied, "diags:", a.diagnostics?.length);
+console.log("export lines:", box.exportNvram().split("\n").length);
+const s = box.runScenario("lockout");
+console.log("scenario:", s.ok, "admin:", box.view().world.admin.reachable);

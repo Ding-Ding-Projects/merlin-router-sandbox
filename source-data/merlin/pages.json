@@ -1,0 +1,4313 @@
+{
+  "schemaVersion": 1,
+  "source": "release/src/router/www/**/*.asp",
+  "count": 405,
+  "pages": [
+    {
+      "path": "APP_Installation.asp",
+      "titleTemplate": "<#Web_Title#> - <#Menu_usb_application#>",
+      "titleKeys": [
+        "Menu_usb_application"
+      ],
+      "title": "USB Application",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 44290,
+      "sha256": "32061f419e7b0053a0e79bc1ca65a8739801e872211d25d8f2cf477bbf149666"
+    },
+    {
+      "path": "AdaptiveQoS_Bandwidth_Monitor.asp",
+      "titleTemplate": "<#Web_Title#> - <#Bandwidth_monitor_WANLAN#>",
+      "titleKeys": [
+        "Bandwidth_monitor_WANLAN"
+      ],
+      "title": "WAN/LAN Bandwidth Monitor",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 75184,
+      "sha256": "48fd92cba04364e00f19aafef60b1df99f691f40b1c0788bae306181e65b07f8"
+    },
+    {
+      "path": "AdaptiveQoS_InternetSpeed.asp",
+      "titleTemplate": "<#Web_Title#> - <#InternetSpeed#>",
+      "titleKeys": [
+        "InternetSpeed"
+      ],
+      "title": "Internet Speed",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 3058,
+      "sha256": "b631ed3ed989dc3a8e13676f64096df0f7387c53a617ed6722af6d18429ec12e"
+    },
+    {
+      "path": "AdaptiveQoS_ROG.asp",
+      "titleTemplate": "<#Web_Title#> - ROG First",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 15007,
+      "sha256": "7e25f8a4c6d35597bd10280f96071966478eb1847e44f092cea05ac79bab9e7d"
+    },
+    {
+      "path": "AdaptiveQoS_TrafficLimiter.asp",
+      "titleTemplate": "<#Web_Title#> - <#EZQoS#>",
+      "titleKeys": [
+        "EZQoS"
+      ],
+      "title": "EZQoS Bandwidth Management",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46398,
+      "sha256": "8e3d4d2e3440dae4ac3f8d83031dbfc3d0d57b7147ccf59d1660867528d5dfb1"
+    },
+    {
+      "path": "AdaptiveQoS_WebHistory.asp",
+      "titleTemplate": "<#Web_Title#> - <#Adaptive_History#>",
+      "titleKeys": [
+        "Adaptive_History"
+      ],
+      "title": "Web History",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 18062,
+      "sha256": "2bcf1ed4a16d111691c97e123c2d4f8220d98d1c169b30b206f175353458fd3d"
+    },
+    {
+      "path": "Advanced_ACL_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_1_4#>",
+      "titleKeys": [
+        "menu5_1_4"
+      ],
+      "title": "Wireless MAC Filter",
+      "menuKey": "menu5_1_4",
+      "isMobile": false,
+      "bytes": 21494,
+      "sha256": "7173c00796cce5919ccd781c5fd4a3523c5467d569667bc69b7c6b14ace4c68a"
+    },
+    {
+      "path": "Advanced_APPList_Content.asp",
+      "titleTemplate": "<#Web_Title#> - APP List",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 4788,
+      "sha256": "68844bc570a8321a323c42a4c851f3531b65142d561cd27bfb4758abe1f1ae00"
+    },
+    {
+      "path": "Advanced_ASUSDDNS_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_3_6#>",
+      "titleKeys": [
+        "menu5_3_6"
+      ],
+      "title": "DDNS",
+      "menuKey": "menu5_3_6",
+      "isMobile": false,
+      "bytes": 58776,
+      "sha256": "bb59321903e7ebf1f8b19ddcf324ea5cc1bfac8307ee09c9de1e97b339e1f229"
+    },
+    {
+      "path": "Advanced_AiDisk_NFS.asp",
+      "titleTemplate": "<#Web_Title#> - NFS Exports",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 26495,
+      "sha256": "7d475517beec6c9af5fafe9ef22c9f08992f4c9dc24d4d6396a9b17ef9d97cce"
+    },
+    {
+      "path": "Advanced_AiDisk_ftp.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_4_2#>",
+      "titleKeys": [
+        "menu5_4_2"
+      ],
+      "title": "FTP Share",
+      "menuKey": "menu5_4_2",
+      "isMobile": false,
+      "bytes": 35811,
+      "sha256": "7c6a3e32f5b54c1f6ae816c2f03cffe6fc9a3aa3c709a8bf6e5e40c3b1ead8cf"
+    },
+    {
+      "path": "Advanced_AiDisk_samba.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_4_1#>",
+      "titleKeys": [
+        "menu5_4_1"
+      ],
+      "title": "Network Place (Samba) Share",
+      "menuKey": "menu5_4_1",
+      "isMobile": false,
+      "bytes": 37065,
+      "sha256": "547c92d33edd8e6bc24d3da302b8f4373930325024e8f11a13a33224c5fb7c7d"
+    },
+    {
+      "path": "Advanced_AiDisk_webdav.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_4_3#>",
+      "titleKeys": [
+        "menu5_4_3"
+      ],
+      "title": "Miscellaneous setting",
+      "menuKey": "menu5_4_3",
+      "isMobile": false,
+      "bytes": 7283,
+      "sha256": "b55d32f55efb2cb71068e53f5905ae38411bf4665e8cd41150600a809f682413"
+    },
+    {
+      "path": "Advanced_BasicFirewall_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_1_1#>",
+      "titleKeys": [
+        "menu5_1_1"
+      ],
+      "title": "General",
+      "menuKey": "menu5_1_1",
+      "isMobile": false,
+      "bytes": 35841,
+      "sha256": "c87aed31d1c00ce0687b32e8b020fe6838d6f268f8c8b874598725d995649a8a"
+    },
+    {
+      "path": "Advanced_DHCP_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_2_2#>",
+      "titleKeys": [
+        "menu5_2_2"
+      ],
+      "title": "DHCP Server",
+      "menuKey": "menu5_2_2",
+      "isMobile": false,
+      "bytes": 47285,
+      "sha256": "5842d0c1b1d2cd9ae7d80900afac6465e342cb2d3afcf08f5aca1956296a9bdd"
+    },
+    {
+      "path": "Advanced_Exposed_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_3_5#>",
+      "titleKeys": [
+        "menu5_3_5"
+      ],
+      "title": "DMZ",
+      "menuKey": "menu5_3_5",
+      "isMobile": false,
+      "bytes": 9531,
+      "sha256": "fa170322d53077e2aeefacbcefb5452735e5997759f13f74bd356026d1a1db09"
+    },
+    {
+      "path": "Advanced_Feedback.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu_feedback#>",
+      "titleKeys": [
+        "menu_feedback"
+      ],
+      "title": "Feedback",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 51638,
+      "sha256": "b747a5e3f2a8775df02b6bba9d2b3da7b8c721c0090f3958e2289dd57ddab3aa"
+    },
+    {
+      "path": "Advanced_Firewall_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_5_4#>",
+      "titleKeys": [
+        "menu5_5_4"
+      ],
+      "title": "Network Services Filter",
+      "menuKey": "menu5_5_4",
+      "isMobile": false,
+      "bytes": 32891,
+      "sha256": "386face768800f8282d1ec01c8d087118073aec1037b0e332a80b442dd428a87"
+    },
+    {
+      "path": "Advanced_FirmwareUpgrade_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_6_3#>",
+      "titleKeys": [
+        "menu5_6_3"
+      ],
+      "title": "Firmware Upgrade",
+      "menuKey": "menu5_6_3",
+      "isMobile": false,
+      "bytes": 84410,
+      "sha256": "a1492c1557d061cde8e544577995951c756bf1780b41710e4c2a754964cd3244"
+    },
+    {
+      "path": "Advanced_GRE_Content.asp",
+      "titleTemplate": "<#Web_Title#> - GRE",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 11412,
+      "sha256": "a03afac8776f62a4c4502d5ad226f8f589da2a0d9f731c2757c52cfdf0b925f8"
+    },
+    {
+      "path": "Advanced_GWStaticRoute_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_2_3#>",
+      "titleKeys": [
+        "menu5_2_3"
+      ],
+      "title": "Route",
+      "menuKey": "menu5_2_3",
+      "isMobile": false,
+      "bytes": 15276,
+      "sha256": "11b51d1a9e94a6ac2dad0dcb135c813ef87295b7f3e3b5a1378a503112e61f00"
+    },
+    {
+      "path": "Advanced_IPTV_Content.asp",
+      "titleTemplate": "<#Web_Title#> - IPTV",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 91298,
+      "sha256": "1c4a95afa3fcbe61bfbdb9ac437a5ac7cb1ec6060ea5c9f5ace27f10236098a8"
+    },
+    {
+      "path": "Advanced_IPv61_Content.asp",
+      "titleTemplate": "<#Web_Title#> - IPv6",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 59182,
+      "sha256": "2d7bdb60fa7214dac4a88f98bdd19533ca547fabb13ce7942ab638033080c249"
+    },
+    {
+      "path": "Advanced_IPv6_Content.asp",
+      "titleTemplate": "<#Web_Title#> - IPv6",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 66629,
+      "sha256": "bda07cd929443b9bd5f6f773c5f37fe51b4aa3f525b6832a928cc083d44d43de"
+    },
+    {
+      "path": "Advanced_Instant_Guard.asp",
+      "titleTemplate": "<#Web_Title#> - <#Instant_Guard_title#>",
+      "titleKeys": [
+        "Instant_Guard_title"
+      ],
+      "title": "Instant Guard",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 11631,
+      "sha256": "dcc3846cc22c96a9c24ed88a043122e5897009e2597e87886794a5ca526b3ca8"
+    },
+    {
+      "path": "Advanced_KeywordFilter_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_5_5#>",
+      "titleKeys": [
+        "menu5_5_5"
+      ],
+      "title": "Keyword Filter",
+      "menuKey": "menu5_5_5",
+      "isMobile": false,
+      "bytes": 9282,
+      "sha256": "73660bf01d64af78205c14c25e470835c937e36648f5583c6f01e41d7221bb5c"
+    },
+    {
+      "path": "Advanced_LAN_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_2_1#>",
+      "titleKeys": [
+        "menu5_2_1"
+      ],
+      "title": "LAN IP",
+      "menuKey": "menu5_2_1",
+      "isMobile": false,
+      "bytes": 22758,
+      "sha256": "3a25a7833ddd55683cc77019e340ac35569d257f8748da01f4a55185761f2b8d"
+    },
+    {
+      "path": "Advanced_Modem_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_4_4#>",
+      "titleKeys": [
+        "menu5_4_4"
+      ],
+      "title": "USB Modem",
+      "menuKey": "menu5_4_4",
+      "isMobile": false,
+      "bytes": 35169,
+      "sha256": "6da3521ee9a570026111bf34627899cd29864ba144cebc40d8b90eebf301b1cc"
+    },
+    {
+      "path": "Advanced_MultiSubnet_Content.asp",
+      "titleTemplate": "<#Web_Title#> - Subnet Management",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47092,
+      "sha256": "0a73caea13763db6850096c48971685bac852bd1abe421e025e37fe339e9f9ac"
+    },
+    {
+      "path": "Advanced_NATPassThrough_Content.asp",
+      "titleTemplate": "<#Web_Title#> - NAT Pass-Through",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 11865,
+      "sha256": "234b43772e372e7f77fefe719c5862910163bd0a6122c23620e341b013cc51b4"
+    },
+    {
+      "path": "Advanced_Notification_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_2_1#>",
+      "titleKeys": [
+        "menu5_2_1"
+      ],
+      "title": "LAN IP",
+      "menuKey": "menu5_2_1",
+      "isMobile": false,
+      "bytes": 20837,
+      "sha256": "78665087db4bd18764e22a21bd2bdc70793b130fa9a19b1b3e4ef4fe66848577"
+    },
+    {
+      "path": "Advanced_OAM_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu_dsl_setting#>",
+      "titleKeys": [
+        "menu_dsl_setting"
+      ],
+      "title": "DSL Setting",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 17002,
+      "sha256": "907ec1e704fb683d134d32f6a1e3b146f8c7c0b9597aa888b35d0897e7d93c0a"
+    },
+    {
+      "path": "Advanced_OpenVPNClient_Content.asp",
+      "titleTemplate": "<#Web_Title#> - OpenVPN Client Settings",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 52836,
+      "sha256": "895454397022b66c6883984c8850bbbb2d79148473c456cee397504e7e629dba"
+    },
+    {
+      "path": "Advanced_OperationMode_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_6_1_title#>",
+      "titleKeys": [
+        "menu5_6_1_title"
+      ],
+      "title": "Operation Mode",
+      "menuKey": "menu5_6_1_title",
+      "isMobile": false,
+      "bytes": 37004,
+      "sha256": "363382c5ab49f88360faabdc1c37f595d4413054ee0d767aeefe8b1847a49cbf"
+    },
+    {
+      "path": "Advanced_PerformanceTuning_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#fan_tuning#>",
+      "titleKeys": [
+        "fan_tuning"
+      ],
+      "title": "Fan tuning",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 35781,
+      "sha256": "08b3b9e97d82b1d68929f547e411d95de889a5721c05784645374cf618747f40"
+    },
+    {
+      "path": "Advanced_PortTrigger_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_3_3#>",
+      "titleKeys": [
+        "menu5_3_3"
+      ],
+      "title": "Port Trigger",
+      "menuKey": "menu5_3_3",
+      "isMobile": false,
+      "bytes": 11360,
+      "sha256": "ec7d194ca62b61bf402760dd8895d664813321645d215797c8def8c3a606ef6b"
+    },
+    {
+      "path": "Advanced_Privacy.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu_privacy#>",
+      "titleKeys": [
+        "menu_privacy"
+      ],
+      "title": "Policy",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 10274,
+      "sha256": "1ae62fe8ff7c0e465dc70a75e960e8547f19f421e9c6b5137294de65f0213cce"
+    },
+    {
+      "path": "Advanced_QOSUserPrio_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_3_2#>",
+      "titleKeys": [
+        "menu5_3_2"
+      ],
+      "title": "QoS",
+      "menuKey": "menu5_3_2",
+      "isMobile": false,
+      "bytes": 23260,
+      "sha256": "2559ba05d45328436b2cb8c1e7259e68f87095f90a7503068cd475e663babee3"
+    },
+    {
+      "path": "Advanced_QOSUserRules_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_3_2#>",
+      "titleKeys": [
+        "menu5_3_2"
+      ],
+      "title": "QoS",
+      "menuKey": "menu5_3_2",
+      "isMobile": false,
+      "bytes": 32564,
+      "sha256": "0decb9d39667dc0ee7aaed8be00b0f54acc04f23f84cf442057e76bba3ff78ba"
+    },
+    {
+      "path": "Advanced_Roaming_Block_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#WiFi_Roaming_Block_List#>",
+      "titleKeys": [
+        "WiFi_Roaming_Block_List"
+      ],
+      "title": "Roaming Block List",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 15773,
+      "sha256": "73729d035c91ecf3ca024c0af415a6faee8a0f810eaac5bcfefc40348297bc0b"
+    },
+    {
+      "path": "Advanced_SNMP_Content.asp",
+      "titleTemplate": "<#Web_Title#> - SNMP",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 10630,
+      "sha256": "2f4c636e09f93add21eaf42180a90002080ca90982a89979c832141fabc350eb"
+    },
+    {
+      "path": "Advanced_SettingBackup_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_6_4#>",
+      "titleKeys": [
+        "menu5_6_4"
+      ],
+      "title": "Restore/Save/Upload Setting",
+      "menuKey": "menu5_6_4",
+      "isMobile": false,
+      "bytes": 14344,
+      "sha256": "5144c0dd202f756c256848a6994b8fb2ff2e99740e7820fb8b712eed9fa6596a"
+    },
+    {
+      "path": "Advanced_Smart_Connect.asp",
+      "titleTemplate": "<#Web_Title#> - <#smart_connect_rule#>",
+      "titleKeys": [
+        "smart_connect_rule"
+      ],
+      "title": "Smart Connect Rule",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 36948,
+      "sha256": "acbe0bbe0948d5486bc7fb748ac4c0bbef3efb1aa6b620ccae6f29dd558ebaff"
+    },
+    {
+      "path": "Advanced_Smart_Home_Alexa.asp",
+      "titleTemplate": "Alexa & IFTTT",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 22192,
+      "sha256": "4031d8351db85f1d2d7486dca2b7eaaf8ced12479c16b800c8cc705570fb4855"
+    },
+    {
+      "path": "Advanced_Smart_Home_IFTTT.asp",
+      "titleTemplate": "Alexa & IFTTT",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 19352,
+      "sha256": "33c83e4621151518277294de33cbb88268dc3cf4f3066946ea5646e07fc92176"
+    },
+    {
+      "path": "Advanced_SwitchCtrl_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#Switch_itemname#>",
+      "titleKeys": [
+        "Switch_itemname"
+      ],
+      "title": "Switch Control",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 36585,
+      "sha256": "8b812994f724ddf12417733604af6ad59ba8ef425a13d252c02eeb5be878bee1"
+    },
+    {
+      "path": "Advanced_System_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_6_2#>",
+      "titleKeys": [
+        "menu5_6_2"
+      ],
+      "title": "System",
+      "menuKey": "menu5_6_2",
+      "isMobile": false,
+      "bytes": 121488,
+      "sha256": "b7570ad6efe9e69969738853f43f73e8e01cec8fbc417b2727f2edea13b04c40"
+    },
+    {
+      "path": "Advanced_TOR_Content.asp",
+      "titleTemplate": "<#Web_Title#> - Tor Settings",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 16993,
+      "sha256": "57729f60c6d0d0901126009a09d84b944007a37877e174fff15238fe38b842d5"
+    },
+    {
+      "path": "Advanced_TR069_Content.asp",
+      "titleTemplate": "<#Web_Title#> - TR-069 Client",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 13700,
+      "sha256": "32adc3886fefafb42892a38912347c4af756a4c3ea7e3f02fa4a8e01dec35150"
+    },
+    {
+      "path": "Advanced_TagBasedVLAN_Content.asp",
+      "titleTemplate": "<#Web_Title#> - VLAN",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 75241,
+      "sha256": "00e5c2e13a8ebcf7cf104efe0f9a8e33e9acc8b4698610c7e733b613592392b3"
+    },
+    {
+      "path": "Advanced_TencentDownloadAcceleration.asp",
+      "titleTemplate": "<#Web_Title#> - <#TimeMach#>",
+      "titleKeys": [
+        "TimeMach"
+      ],
+      "title": "Time Machine",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 13222,
+      "sha256": "bb391412d23e6d44f6841d6fbad484bcb0bcc7d4686b3f5687e3b81d50147131"
+    },
+    {
+      "path": "Advanced_TimeMachine.asp",
+      "titleTemplate": "<#Web_Title#> - <#TimeMach#>",
+      "titleKeys": [
+        "TimeMach"
+      ],
+      "title": "Time Machine",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 14487,
+      "sha256": "397b682647499fed7862ecc210e97d15954071aa8483c1978bba3144e4a92920"
+    },
+    {
+      "path": "Advanced_URLFilter_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_5_2#>",
+      "titleKeys": [
+        "menu5_5_2"
+      ],
+      "title": "URL Filter",
+      "menuKey": "menu5_5_2",
+      "isMobile": false,
+      "bytes": 10082,
+      "sha256": "b02f007aed595175f7280a1438493c1b19a769c79eed714614bed94dc09a9a87"
+    },
+    {
+      "path": "Advanced_VLAN_Content.asp",
+      "titleTemplate": "<#Web_Title#> - VLAN",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 21326,
+      "sha256": "94a1140751e1273b4b65d32e72d4c75a586dda0aae0a9e058a735acffd2e5094"
+    },
+    {
+      "path": "Advanced_VLAN_DHCP_Content.asp",
+      "titleTemplate": "<#Web_Title#> - VLAN DHCP",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 21077,
+      "sha256": "978044eca6501b6da34880b35fc5b51d710e596ce3387dd830ef600a6b3f7f66"
+    },
+    {
+      "path": "Advanced_VLAN_Group_Content.asp",
+      "titleTemplate": "<#Web_Title#> - VLAN Group",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 9159,
+      "sha256": "961e63f6fa146fc167669d925cfbd887f47fc2ad28baead9e08a1a49add36a14"
+    },
+    {
+      "path": "Advanced_VLAN_Profile_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#VALN_Profile#>",
+      "titleKeys": [
+        "VALN_Profile"
+      ],
+      "title": "VLAN Profile",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 42858,
+      "sha256": "4fa5605bb65d60befae25309e8b378b1da7cdb25d16f7bc89a3d73badd89f3f8"
+    },
+    {
+      "path": "Advanced_VLAN_Switch_Content.asp",
+      "titleTemplate": "<#Web_Title#> - VLAN Switch",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 67971,
+      "sha256": "38391e764b8c733401bff715a1cc227481ac6fc5b97cc970684b81cc5cac5346"
+    },
+    {
+      "path": "Advanced_VPNClientFusion_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#VPN_Fusion#>",
+      "titleKeys": [
+        "VPN_Fusion"
+      ],
+      "title": "VPN Fusion",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 154597,
+      "sha256": "d2f84741023d93a3a41e57c27995ee104beb99f23000e7628d4eead8bf5cbff8"
+    },
+    {
+      "path": "Advanced_VPNClient_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#vpnc_title#>",
+      "titleKeys": [
+        "vpnc_title"
+      ],
+      "title": "VPN Client",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 141090,
+      "sha256": "71f5bfb5ea1f1e5c1c1d8f93f4ab3e5813521df191c58bdb0a84b5d49d37696c"
+    },
+    {
+      "path": "Advanced_VPNDirector.asp",
+      "titleTemplate": "<#Web_Title#> - VPN Director",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 27118,
+      "sha256": "bef12ffe76cc6a4364a0ab8ac98d260646d8285bbc9f6f895b0667cb83059f04"
+    },
+    {
+      "path": "Advanced_VPNStatus.asp",
+      "titleTemplate": "<#Web_Title#> - VPN Status",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 36954,
+      "sha256": "2b99ef17b40d7845aa6326521d2c34a319ac668b9f200f25eb54ec97cb161e03"
+    },
+    {
+      "path": "Advanced_VPN_IPSec.asp",
+      "titleTemplate": "<#Web_Title#> - IP Sec",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47224,
+      "sha256": "080fff89266c819481840882dd347cc5bd3546fc27201d5dd69bd0e2a7bd69e2"
+    },
+    {
+      "path": "Advanced_VPN_OpenVPN.asp",
+      "titleTemplate": "<#Web_Title#> - <#BOP_isp_heart_item#>",
+      "titleKeys": [
+        "BOP_isp_heart_item"
+      ],
+      "title": "VPN Server",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 88600,
+      "sha256": "d28416f9ea049610585bca0d27b92bb18525f3aa8f29ad884b2ec39ad57389f2"
+    },
+    {
+      "path": "Advanced_VPN_PPTP.asp",
+      "titleTemplate": "<#Web_Title#> - <#BOP_isp_heart_item#>",
+      "titleKeys": [
+        "BOP_isp_heart_item"
+      ],
+      "title": "VPN Server",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46482,
+      "sha256": "991b6f3029f0aa3d65a0d2e3907fdd9ca424cf4f15c71ab2062409b0fcad16b2"
+    },
+    {
+      "path": "Advanced_VirtualServer_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_3_4#>",
+      "titleKeys": [
+        "menu5_3_4"
+      ],
+      "title": "Virtual Server / Port Forwarding",
+      "menuKey": "menu5_3_4",
+      "isMobile": false,
+      "bytes": 38574,
+      "sha256": "67bc0c6334a1c98297b3f8000d51bd7a2b9f2fb5ce5f9c7ca7183d76f26ea9d6"
+    },
+    {
+      "path": "Advanced_WANPort_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#dualwan#>",
+      "titleKeys": [
+        "dualwan"
+      ],
+      "title": "Dual WAN",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 88845,
+      "sha256": "f3eea60d512bc70cbe57c15ba132ba29096b6463aa124aab87e7908116baecb3"
+    },
+    {
+      "path": "Advanced_WAN_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_3_1#>",
+      "titleKeys": [
+        "menu5_3_1"
+      ],
+      "title": "Internet Connection",
+      "menuKey": "menu5_3_1",
+      "isMobile": false,
+      "bytes": 130323,
+      "sha256": "5f3db147857b9d9a1f7af8ada201b599c59350d7092b95dc215aabd7088b53b2"
+    },
+    {
+      "path": "Advanced_WAdvanced_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_1_6#>",
+      "titleKeys": [
+        "menu5_1_6"
+      ],
+      "title": "Professional",
+      "menuKey": "menu5_1_6",
+      "isMobile": false,
+      "bytes": 90117,
+      "sha256": "f33cf2bfa416064796758dee41c036e122d81489cbb12cd8ee18e89366f2972b"
+    },
+    {
+      "path": "Advanced_WMode_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_1_3#>",
+      "titleKeys": [
+        "menu5_1_3"
+      ],
+      "title": "Bridge",
+      "menuKey": "menu5_1_3",
+      "isMobile": false,
+      "bytes": 22389,
+      "sha256": "9d43c8c2c58086526688e70e7213dd2386ffcc7eb64e013a4efcf62cdf81f098"
+    },
+    {
+      "path": "Advanced_WProxy_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#WiFi_Proxy_item#>",
+      "titleKeys": [
+        "WiFi_Proxy_item"
+      ],
+      "title": "WiFi Proxy",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 5414,
+      "sha256": "705912fbb6e7f7d1333119afd9d07d2bc8d70c5d7c32d223985ed108d777db12"
+    },
+    {
+      "path": "Advanced_WSecurity_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_1_5#>",
+      "titleKeys": [
+        "menu5_1_5"
+      ],
+      "title": "RADIUS Setting",
+      "menuKey": "menu5_1_5",
+      "isMobile": false,
+      "bytes": 9959,
+      "sha256": "cb27929922e9204efe0dcb99db6648441102c4267d55f2d62a322d003d8ee950"
+    },
+    {
+      "path": "Advanced_WTFast_Content.asp",
+      "titleTemplate": "<#Web_Title#> - WTFast",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 45573,
+      "sha256": "1cdbf29860f95c27e3539030dba6ba4d4f58e824cd3129c41bd10cd1d2240e8c"
+    },
+    {
+      "path": "Advanced_WWPS_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_1_2#>",
+      "titleKeys": [
+        "menu5_1_2"
+      ],
+      "title": "WPS",
+      "menuKey": "menu5_1_2",
+      "isMobile": false,
+      "bytes": 44474,
+      "sha256": "b3ece59b18fadc5b7613facbf460fe53a400764ac390a48f3a894aa5347c68a9"
+    },
+    {
+      "path": "Advanced_Web_Account_Binding.asp",
+      "titleTemplate": "Account Binding",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 34287,
+      "sha256": "843be284b19d769be989e8714a0df0267f6c90f91ea71e20ceaded5e2e6ad556"
+    },
+    {
+      "path": "Advanced_WireguardClient_Content.asp",
+      "titleTemplate": "<#Web_Title#> - WireGuard Client",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 27928,
+      "sha256": "148b53664248bf0becf53b8687a0c8b6bfd3e00fcc1b1a2b5d5f9f46fa56f493"
+    },
+    {
+      "path": "Advanced_WireguardServer_Content.asp",
+      "titleTemplate": "<#Web_Title#> - WireGuard Server",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 14259,
+      "sha256": "1e527d864819fce4e9f6aa4b24ec1a4f0fb891daf61f8863b8cc197b95fd0596"
+    },
+    {
+      "path": "Advanced_Wireless_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_1_1#>",
+      "titleKeys": [
+        "menu5_1_1"
+      ],
+      "title": "General",
+      "menuKey": "menu5_1_1",
+      "isMobile": false,
+      "bytes": 192837,
+      "sha256": "73087eec1ea9684015fb647ce7ead1b2caf263a4d8612f168f537f02c984fb73"
+    },
+    {
+      "path": "AiMesh.asp",
+      "titleTemplate": "<#Web_Title#> - AiMesh",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 6418,
+      "sha256": "70ed29c4bf73a8f01fa9288dd9a4cb4598ae8f381b03e0e9e6a4118b3a92f2e1"
+    },
+    {
+      "path": "AiMesh_Node_FirmwareUpgrade.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_6_3#>",
+      "titleKeys": [
+        "menu5_6_3"
+      ],
+      "title": "Firmware Upgrade",
+      "menuKey": "menu5_6_3",
+      "isMobile": false,
+      "bytes": 19516,
+      "sha256": "d28dae6aef3deffaa7da434f309ba6e962dea51b30ffc630f1c4b1717e9450ac"
+    },
+    {
+      "path": "AiMesh_Node_RbkFirmware.asp",
+      "titleTemplate": "<#Web_Title#> - Rollback Firmware",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 21087,
+      "sha256": "fa7d7af9169ddb75835868264abbab42a8ec3c05c78f0f2602560ab3141775da"
+    },
+    {
+      "path": "AiMesh_Node_RevertFirmware.asp",
+      "titleTemplate": "<#Web_Title#> - Revert Firmware",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 15929,
+      "sha256": "d3fb323df0a688de9d6353fd6eadb82ff6c340654322da721fc78601965802b8"
+    },
+    {
+      "path": "AiProtection_AdBlock.asp",
+      "titleTemplate": "<#Web_Title#> - Ad Blocking",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 7266,
+      "sha256": "85d9a84b0600cceeaa2ec70fe6abddb7b5e9bb2947d61f36491695c98f35c52c"
+    },
+    {
+      "path": "AiProtection_ContentFilter.asp",
+      "titleTemplate": "<#Web_Title#> - <#AiProtection_filter#>",
+      "titleKeys": [
+        "AiProtection_filter"
+      ],
+      "title": "Web & Apps Filters",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 91212,
+      "sha256": "9bd0e60fa39a228c48bddd013beae88bf7f46483f1918602267db756641a56b3"
+    },
+    {
+      "path": "AiProtection_Group.asp",
+      "titleTemplate": "<#Web_Title#> - Group",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 4692,
+      "sha256": "f288656af04d78a2eb1582fbc1b98d4d76d3484f3ebffac192b7dabd7afb4a72"
+    },
+    {
+      "path": "AiProtection_HomeProtection.asp",
+      "titleTemplate": "<#Web_Title#> - <#AiProtection_Home#>",
+      "titleKeys": [
+        "AiProtection_Home"
+      ],
+      "title": "Network Protection",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 53932,
+      "sha256": "08ad1a3a8414f3261203c7ac454074caf9ab60e00570378f0e2cb98611a3489c"
+    },
+    {
+      "path": "AiProtection_HomeSecurity.asp",
+      "titleTemplate": "<#Web_Title#> - <#Menu_usb_application#>",
+      "titleKeys": [
+        "Menu_usb_application"
+      ],
+      "title": "USB Application",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 7460,
+      "sha256": "3730d60cff93223b641b38e8279f938172ee83611fd6baea85470a5d015c44e7"
+    },
+    {
+      "path": "AiProtection_InfectedDevicePreventBlock.asp",
+      "titleTemplate": "<#Web_Title#> - <#AiProtection_detection_blocking#>",
+      "titleKeys": [
+        "AiProtection_detection_blocking"
+      ],
+      "title": "Infected Device Prevention and Blocking",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 24858,
+      "sha256": "0da4ed6138b1fc803003d95639bdfe917d0da6e9afcbc8c2361e08e23656a3a5"
+    },
+    {
+      "path": "AiProtection_InfectedDevicePreventBlock_m.asp",
+      "titleTemplate": "<#Web_Title#> - <#AiProtection_detection_blocking#>",
+      "titleKeys": [
+        "AiProtection_detection_blocking"
+      ],
+      "title": "Infected Device Prevention and Blocking",
+      "menuKey": null,
+      "isMobile": true,
+      "bytes": 18500,
+      "sha256": "238edf92c1f23ec1ba26549dfa50188937a1c4619e221ac96bd0b45b074eb5b2"
+    },
+    {
+      "path": "AiProtection_IntrusionPreventionSystem.asp",
+      "titleTemplate": "<#Web_Title#> - <#AiProtection_two-way_IPS#>",
+      "titleKeys": [
+        "AiProtection_two-way_IPS"
+      ],
+      "title": "Two-Way IPS",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 29517,
+      "sha256": "efdbbbbb58151ab93495893a23a4d6f9ffcdae0354929030ba6df2e17b2cd6c7"
+    },
+    {
+      "path": "AiProtection_IntrusionPreventionSystem_m.asp",
+      "titleTemplate": "<#Web_Title#> - <#AiProtection_two-way_IPS#>",
+      "titleKeys": [
+        "AiProtection_two-way_IPS"
+      ],
+      "title": "Two-Way IPS",
+      "menuKey": null,
+      "isMobile": true,
+      "bytes": 22842,
+      "sha256": "e340302908212a5e7c2cfd8ca8201f3a83a5e566cdbde0917d4165d6e99dbbf1"
+    },
+    {
+      "path": "AiProtection_Key_Guard.asp",
+      "titleTemplate": "<#Web_Title#> - Key Guard",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 21285,
+      "sha256": "e67121471c98dae839cd7766aefb06cfaab4297161d875cc100e3da5c6facbdd"
+    },
+    {
+      "path": "AiProtection_MaliciousSitesBlocking.asp",
+      "titleTemplate": "<#Web_Title#> - <#AiProtection_sites_blocking#>",
+      "titleKeys": [
+        "AiProtection_sites_blocking"
+      ],
+      "title": "Malicious Sites Blocking",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 30580,
+      "sha256": "72cc58e1d8fd62f84aa4be85f276691c308ce12e67f8cfeb8ec2434083a31d9a"
+    },
+    {
+      "path": "AiProtection_MaliciousSitesBlocking_m.asp",
+      "titleTemplate": "<#Web_Title#> - <#AiProtection_sites_blocking#>",
+      "titleKeys": [
+        "AiProtection_sites_blocking"
+      ],
+      "title": "Malicious Sites Blocking",
+      "menuKey": null,
+      "isMobile": true,
+      "bytes": 22009,
+      "sha256": "0bc3a1732ae80c08494a83659078d8b3d1119256be31a8a92c99286862250425"
+    },
+    {
+      "path": "AiProtection_WebProtector.asp",
+      "titleTemplate": "<#Web_Title#> - <#AiProtection_filter#>",
+      "titleKeys": [
+        "AiProtection_filter"
+      ],
+      "title": "Web & Apps Filters",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 34022,
+      "sha256": "43b5c5a595e7242b565aa958728cd9e7e6279ba1fb5a4bf2747ec44956c6c70f"
+    },
+    {
+      "path": "Ark_WebHistory_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#Adaptive_History#>",
+      "titleKeys": [
+        "Adaptive_History"
+      ],
+      "title": "Web History",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 2936,
+      "sha256": "473a3cc3620de0634364526fe06ec3a911e893c48593c6f3f373bc69ffc2bab2"
+    },
+    {
+      "path": "Captive_Portal.asp",
+      "titleTemplate": "<#Web_Title#> - Free WiFi<!--untranslated-->",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 104596,
+      "sha256": "3a9da702a35a89bfc56d4c31c254a06916f0768694cdb409c35de77113aa33a4"
+    },
+    {
+      "path": "Captive_Portal_Advanced.asp",
+      "titleTemplate": "<#Web_Title#> - <#Captive_Portal#>",
+      "titleKeys": [
+        "Captive_Portal"
+      ],
+      "title": "Captive Portal",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 249147,
+      "sha256": "81a81e7e7b72d46017a265fe51e1ed52c0ef6a5fc90ff732da41cab9ffbfc68d"
+    },
+    {
+      "path": "Captive_Portal_Advanced_Preview.asp",
+      "titleTemplate": "<#FreeWiFi_title#>",
+      "titleKeys": [
+        "FreeWiFi_title"
+      ],
+      "title": "Slash Page",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 25785,
+      "sha256": "ddc63ec84458fed3314352a633db34483d417324966e12db6f65958dafce3550"
+    },
+    {
+      "path": "Captive_Portal_Preview.asp",
+      "titleTemplate": "",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 35106,
+      "sha256": "c631f43a4551f1c23d64200719692e186a4e9f3953f459b475c4d6ec6d5aa832"
+    },
+    {
+      "path": "DDNS_info.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 45,
+      "sha256": "1fc906bbf24b6aace962d0975200050ef3c91a54b7e84e7ba85119721999ae72"
+    },
+    {
+      "path": "DNSDirector.asp",
+      "titleTemplate": "<#Web_Title#>DNS Director",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 24493,
+      "sha256": "22608de9a249d5d20a1b1cd69b3b8d70c3584cc14281dc1d8404dd04a0ccbb94"
+    },
+    {
+      "path": "Feedback_Info.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu_feedback#>",
+      "titleKeys": [
+        "menu_feedback"
+      ],
+      "title": "Feedback",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 20032,
+      "sha256": "8a4216b5ae904f0100c0a0b3d5bf76bf963470fac762fb02b27ca65ac2a3529f"
+    },
+    {
+      "path": "GameBoost.asp",
+      "titleTemplate": "<#Web_Title#> - <#Game_Boost#>",
+      "titleKeys": [
+        "Game_Boost"
+      ],
+      "title": "Game Boost",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 38489,
+      "sha256": "339abfcc72c6ab472e9247994b3981e3c0e12a2be179ce7448b6871d3f247e44"
+    },
+    {
+      "path": "GameBoost_Tencent.asp",
+      "titleTemplate": "Tencent Game Acceleration",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 2689,
+      "sha256": "75c76154da893d7655af97a57217362e989e2889b18782351e40177005c0245b"
+    },
+    {
+      "path": "GameProfile.asp",
+      "titleTemplate": "<#Web_Title#> - <#Game_Profile#>",
+      "titleKeys": [
+        "Game_Profile"
+      ],
+      "title": "Game Profile",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 37445,
+      "sha256": "147409677d26e69527e6ea732095966a489433839e5fcf9a8aa86c67922843fe"
+    },
+    {
+      "path": "GearAccelerator.asp",
+      "titleTemplate": "<#Web_Title#> - <#Gear_Accelerator#>",
+      "titleKeys": [
+        "Gear_Accelerator"
+      ],
+      "title": "Gear Accelerator",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 19334,
+      "sha256": "90038ed495b56d06b10880c0d60fd8539d57b85fad8117837d43925280ce3994"
+    },
+    {
+      "path": "Guest_network.asp",
+      "titleTemplate": "<#Web_Title#> - <#Guest_Network#>",
+      "titleKeys": [
+        "Guest_Network"
+      ],
+      "title": "Guest Network",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 86277,
+      "sha256": "3298d2d520d8bc61d9dcab34a53478cd629932106f0b8798918e6ce8e0fe8736"
+    },
+    {
+      "path": "Guest_network_fbwifi.asp",
+      "titleTemplate": "<#Web_Title#> - Facebook WiFi<!--untranslated-->",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 28352,
+      "sha256": "050b6307b1cfd13322015013886face30d9f0ca1e7b6452b43e90829e7ff7f87"
+    },
+    {
+      "path": "Logout.asp",
+      "titleTemplate": "",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 772,
+      "sha256": "7d1fb98ef7915d0386840fc3bb0cc9a405163a417f775109d6ace350211528d6"
+    },
+    {
+      "path": "Main_Analysis_Content.asp",
+      "titleTemplate": "<#Network_Tools#> - <#Network_Analysis#>",
+      "titleKeys": [
+        "Network_Tools",
+        "Network_Analysis"
+      ],
+      "title": "Network Tools - Network Analysis",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 12333,
+      "sha256": "83ee94128ac45f262030861f2b94e21ccb211590957cb62d288666430fe95726"
+    },
+    {
+      "path": "Main_ConnStatus_Content.asp",
+      "titleTemplate": "<#Web_Title#> - Connections",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 20363,
+      "sha256": "ed7106dae1e38d1581c6d1dc5c27294f50557f4d7df3c29ee1172ac13218308d"
+    },
+    {
+      "path": "Main_DHCPStatus_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_7_3#>",
+      "titleKeys": [
+        "menu5_7_3"
+      ],
+      "title": "DHCP leases",
+      "menuKey": "menu5_7_3",
+      "isMobile": false,
+      "bytes": 6926,
+      "sha256": "58a62f104a80b538beb36cf5e7f0f10f83fa6bb5d5620b062adb212d0a718df3"
+    },
+    {
+      "path": "Main_GameServer_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#AiProtection_title_Radar#>",
+      "titleKeys": [
+        "AiProtection_title_Radar"
+      ],
+      "title": "Game Radar",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 12317,
+      "sha256": "0c3999c4fea5dd0a354310241298d57e99be19c842f237d91809bba5d1b49503"
+    },
+    {
+      "path": "Main_IPTStatus_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_7_5#>",
+      "titleKeys": [
+        "menu5_7_5"
+      ],
+      "title": "Port Forwarding",
+      "menuKey": "menu5_7_5",
+      "isMobile": false,
+      "bytes": 6137,
+      "sha256": "525743cef4f211a6d96bcc328cf5920f4a9a137b3f0bad70f06579c7cb3b2385"
+    },
+    {
+      "path": "Main_IPV6Status_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#ipv6_info#>",
+      "titleKeys": [
+        "ipv6_info"
+      ],
+      "title": "IPv6 Network Information",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 8277,
+      "sha256": "0574d88ad0a09a054d2a06982f82f75404aef7c7fa540d9e48a7376fd4619ce3"
+    },
+    {
+      "path": "Main_LogStatus_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_7_2#>",
+      "titleKeys": [
+        "menu5_7_2"
+      ],
+      "title": "General Log",
+      "menuKey": "menu5_7_2",
+      "isMobile": false,
+      "bytes": 13834,
+      "sha256": "5cdff22097b2c3611a8051ea2cb8fb9e9ee459a9b96f58c63ba824f3c5ec7371"
+    },
+    {
+      "path": "Main_Login.asp",
+      "titleTemplate": "ASUS Login",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 24764,
+      "sha256": "187f4b655e80c64a46e95b9598cb7fd2878004af985da8337d45bcbb093f42e9"
+    },
+    {
+      "path": "Main_Netstat_Content.asp",
+      "titleTemplate": "<#Network_Tools#> - Netstat",
+      "titleKeys": [
+        "Network_Tools"
+      ],
+      "title": "Network Tools",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 13609,
+      "sha256": "0a99b415e54bf18b81b72d85d4353a596e55517a0b7ab61124b7e16c8be7e2ef"
+    },
+    {
+      "path": "Main_Password.asp",
+      "titleTemplate": "ASUS Login",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 22141,
+      "sha256": "ad7b3beb1ce6d1b7b2d9f1d892ddd05c7f5460aec120cbaa1b9e4d45b70c4566"
+    },
+    {
+      "path": "Main_RouteStatus_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_7_6#>",
+      "titleKeys": [
+        "menu5_7_6"
+      ],
+      "title": "Routing Table",
+      "menuKey": "menu5_7_6",
+      "isMobile": false,
+      "bytes": 6128,
+      "sha256": "4c232b73e258b68e805a60d2f7480c70f9c2525eba8162ffcf8c4456804f33db"
+    },
+    {
+      "path": "Main_Security_Change_Notification.asp",
+      "titleTemplate": "<#Web_Title#> -Security Update Notification",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 3649,
+      "sha256": "e21e2b0261f7bc9a3f259dfaf383cbce71cbb384e108ecde61c4a1b60da8a22a"
+    },
+    {
+      "path": "Main_Spectrum_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#Spectrum_title#>",
+      "titleKeys": [
+        "Spectrum_title"
+      ],
+      "title": "Spectrum",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 8878,
+      "sha256": "fb7375f0a2902602be542946e2574f3401120e6454ead876228b686fc0107557"
+    },
+    {
+      "path": "Main_TrafficMonitor_daily.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu4_2_3#>",
+      "titleKeys": [
+        "menu4_2_3"
+      ],
+      "title": "Daily",
+      "menuKey": "menu4_2_3",
+      "isMobile": false,
+      "bytes": 11793,
+      "sha256": "1a0029f238ec668f6f0e6eb445463efca767c461b2134ad059ae6f985ffc3e9f"
+    },
+    {
+      "path": "Main_TrafficMonitor_last24.asp",
+      "titleTemplate": "<#Web_Title#> - <#traffic_monitor#> : <#menu4_2_2#>",
+      "titleKeys": [
+        "traffic_monitor",
+        "menu4_2_2"
+      ],
+      "title": "Traffic Monitor - Last 24 Hours",
+      "menuKey": "menu4_2_2",
+      "isMobile": false,
+      "bytes": 15633,
+      "sha256": "ba16bee586ca80eaf4bfaee01f05051db771c322547d5b76c6f924b2f1451fcc"
+    },
+    {
+      "path": "Main_TrafficMonitor_monthly.asp",
+      "titleTemplate": "<#Web_Title#> - Monthly",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 10330,
+      "sha256": "2f57acca9d2a751630f423e9931ac9a366f74f62579457412da6b7535bd179bc"
+    },
+    {
+      "path": "Main_TrafficMonitor_realtime.asp",
+      "titleTemplate": "<#Web_Title#> - <#traffic_monitor#> : <#menu4_2_1#>",
+      "titleKeys": [
+        "traffic_monitor",
+        "menu4_2_1"
+      ],
+      "title": "Traffic Monitor - Real-time",
+      "menuKey": "menu4_2_1",
+      "isMobile": false,
+      "bytes": 12463,
+      "sha256": "ae0d98728ca2fa9be03487e78b42204fb59cdd803dc3c9f274d3a221f014dc98"
+    },
+    {
+      "path": "Main_TrafficMonitor_settings.asp",
+      "titleTemplate": "<#Web_Title#> - Traffic Monitor Settings",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 22524,
+      "sha256": "bbb8c327e2fc4e0582327281f6ad858958adb1c51c59dd8605ebd5db18902e6a"
+    },
+    {
+      "path": "Main_WOL_Content.asp",
+      "titleTemplate": "<#Network_Tools#> - <#NetworkTools_WOL#>",
+      "titleKeys": [
+        "Network_Tools",
+        "NetworkTools_WOL"
+      ],
+      "title": "Network Tools - Wake on LAN",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 16780,
+      "sha256": "7bb83f1ed2bc84cb62e24e401e8cc8a9fe3e1c5708dcd3236ef939877572ba50"
+    },
+    {
+      "path": "Main_WStatus_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_7_4#>",
+      "titleKeys": [
+        "menu5_7_4"
+      ],
+      "title": "Wireless Log",
+      "menuKey": "menu5_7_4",
+      "isMobile": false,
+      "bytes": 17230,
+      "sha256": "8e52d46726a96afbb1a79457be9f1156bedc2b877e2acd128a838c94e13016dd"
+    },
+    {
+      "path": "Nologin.asp",
+      "titleTemplate": "ASUS Wireless Router Web Manager",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 1126,
+      "sha256": "81b2e7d362cefd942bd9d6357741d0cdc05a01d26ed89b68362fabd2f7372f4b"
+    },
+    {
+      "path": "ParentalControl.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 31237,
+      "sha256": "f65cb863658631da3be7d58cee272bb2dc2c2ca5810a062946176c6f36b57d61"
+    },
+    {
+      "path": "PrinterServer.asp",
+      "titleTemplate": "<#Web_Title#> - <#Network_Printer_Server#>",
+      "titleKeys": [
+        "Network_Printer_Server"
+      ],
+      "title": "Network Printer Server",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 7850,
+      "sha256": "bc3f6f9b0b04c5e8127f48fdae79050affc9035c569d6141f5fe195f841dbaf5"
+    },
+    {
+      "path": "QoS_EZQoS.asp",
+      "titleTemplate": "<#Web_Title#> - <#EZQoS#>",
+      "titleKeys": [
+        "EZQoS"
+      ],
+      "title": "EZQoS Bandwidth Management",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 137171,
+      "sha256": "169ba1abbf94a490eeae56962398fb1cf5cea84968fc0ab4393eaf0e76e5f4cb"
+    },
+    {
+      "path": "QoS_Stats.asp",
+      "titleTemplate": "<#Web_Title#> - Classification",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 22331,
+      "sha256": "af847addf6f4d1b900d4f166044b14c22cb3257519682702cc7f803a30687e71"
+    },
+    {
+      "path": "Restarting.asp",
+      "titleTemplate": "ASUS Wireless Router Web Manager",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 2416,
+      "sha256": "a70516b328aeaf95f6f5399e774968774c21cb29019ebb1b07a70cd1619c3f8f"
+    },
+    {
+      "path": "SITE_info.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "3bb77e86eef31f644c2f73defe3c61306fbe29bcc30e908284b9c9460b49a020"
+    },
+    {
+      "path": "Tools_OtherSettings.asp",
+      "titleTemplate": "<#Web_Title#> - Tweaks",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 10976,
+      "sha256": "5d37f2a566191b76b551c25b8bb61eaf31cdb623d924cefa17072dda41e66732"
+    },
+    {
+      "path": "Tools_Sysinfo.asp",
+      "titleTemplate": "<#Web_Title#> - System Information",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 33390,
+      "sha256": "858a5595cef464608eabd8f978d455ac441b0b9908aec6fa3a4bde4db07ea90a"
+    },
+    {
+      "path": "TrafficAnalyzer_Statistic.asp",
+      "titleTemplate": "<#Web_Title#> - <#EZQoS#>",
+      "titleKeys": [
+        "EZQoS"
+      ],
+      "title": "EZQoS Bandwidth Management",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 60726,
+      "sha256": "3fb98ac1d5311e6e0da9a49e4dac59bb2b60ad413d389c3d0c46c201ba7a7fc6"
+    },
+    {
+      "path": "UUAccelerator.asp",
+      "titleTemplate": "<#Web_Title#> - <#UU_Accelerator#>",
+      "titleKeys": [
+        "UU_Accelerator"
+      ],
+      "title": "UU 加速器",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 3964,
+      "sha256": "b0d0a3b9f7f32440960cd42dea03c1aee2d4fa95c0e80ffb6463851bbe68cf5e"
+    },
+    {
+      "path": "UpdateError.asp",
+      "titleTemplate": "ASUS Wireless Router Web Manager",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 1586,
+      "sha256": "f242bd0414dc2b00d1ad78e585b6981d75b0a86acfd66bdb1d44e105664cd8e6"
+    },
+    {
+      "path": "UpdateError_reboot.asp",
+      "titleTemplate": "ASUS Wireless Router Web Manager",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 1389,
+      "sha256": "b28f7ee92b1557801dc669353b6f7c7a33f2deb00fd547cb412d24a1046975a0"
+    },
+    {
+      "path": "Updating.asp",
+      "titleTemplate": "ASUS Wireless Router Web Manager",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 1029,
+      "sha256": "246ca8dcf8c051f8253fbbb3d419b402580d66745f929308306b8614936a7723"
+    },
+    {
+      "path": "UploadError.asp",
+      "titleTemplate": "ASUS Wireless Router Web Manager",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 410,
+      "sha256": "5497447df37c81864aa49b2749d640a5d9ae638d07b38d59808afb6bb6baffa8"
+    },
+    {
+      "path": "Uploading.asp",
+      "titleTemplate": "ASUS Wireless Router Web Manager",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 622,
+      "sha256": "791075999f05b5c36b77dff430fc68c4c86c96afd778d5bd2e48429630decd6c"
+    },
+    {
+      "path": "UploadingJFFS.asp",
+      "titleTemplate": "ASUS Wireless Router Web Manager",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 399,
+      "sha256": "2c1239fe9bb66aff333f72c507121f0d3ab50eb69475fe6908e1f30798895bf5"
+    },
+    {
+      "path": "WAN_info.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 356,
+      "sha256": "9d99f1bfdeebff16b73d0270f48c80a82990926ac54aba8ab59d56412787b5cf"
+    },
+    {
+      "path": "YandexDNS.asp",
+      "titleTemplate": "<#Web_Title#> - <#YandexDNS#>",
+      "titleKeys": [
+        "YandexDNS"
+      ],
+      "title": "Yandex.DNS",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 16620,
+      "sha256": "a5763422b73970bc69c020298d8801664ce54e2c52a8117d153384c00c910984"
+    },
+    {
+      "path": "aicloud_qis.asp",
+      "titleTemplate": "Check AiCloud 2.0",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 8661,
+      "sha256": "1d9b4ad08679b7ce692fb6ce06ac3462b2a37296d2a70b557d3c30d8a7eb3d3b"
+    },
+    {
+      "path": "aidisk.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu3#>",
+      "titleKeys": [
+        "menu3"
+      ],
+      "title": "AiDisk",
+      "menuKey": "menu3",
+      "isMobile": false,
+      "bytes": 11131,
+      "sha256": "b4f2b3cee985eada513d4a8fe610ad07d2a626ca44f2fa4c7df5cbee18030779"
+    },
+    {
+      "path": "aidisk/ASUS_DDNS_TOS.asp",
+      "titleTemplate": "Terms of Service",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 9366,
+      "sha256": "003cb4d3c3f187e818ac9acd675eedc85e2d7792e2578daf326ee611b9fecb76"
+    },
+    {
+      "path": "aidisk/Aidisk-1.asp",
+      "titleTemplate": "AiDisk Wizard",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 7641,
+      "sha256": "31f07391d75d1658ef49cbef6190c5f92157d0e5821b7cb0935280636618b75c"
+    },
+    {
+      "path": "aidisk/Aidisk-1_help.asp",
+      "titleTemplate": "AiDisk Wizard",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 882,
+      "sha256": "04ab1270824fa8ee1d178d8797bc00d572385fe4246ea8facdd75bde1e4eefb9"
+    },
+    {
+      "path": "aidisk/Aidisk-2.asp",
+      "titleTemplate": "AiDisk Wizard",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 10637,
+      "sha256": "576be8f2e56648e2bba4ffb7ca696d1b33a80452fdbf45a68a3c4e610baecf89"
+    },
+    {
+      "path": "aidisk/Aidisk-3.asp",
+      "titleTemplate": "AiDisk Wizard",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 9543,
+      "sha256": "2a60d2a92270190b1f22e1ee5593efc2772d44baf2f900a55dc27e22b611a6e2"
+    },
+    {
+      "path": "aidisk/Aidisk-4.asp",
+      "titleTemplate": "AiDisk Wizard",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 7458,
+      "sha256": "d0a24be647266a9a84664a75d8d2c6df0e775f66074118e08763cb68d9cd5e9e"
+    },
+    {
+      "path": "aidisk/create_account.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 683,
+      "sha256": "186cee81b439089993ef1ced87bf760b9f7f01ce7fe715fc7386e11338bfd566"
+    },
+    {
+      "path": "aidisk/create_sharedfolder.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 927,
+      "sha256": "a36410bac92ecd5988f03a4c292e25b094a7afebb22b9eddca1f6d465c3d8c72"
+    },
+    {
+      "path": "aidisk/delete_account.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 570,
+      "sha256": "65302586c02869220885b250f6d5e64d7f72a8946c6db293df976bba0a4ab74e"
+    },
+    {
+      "path": "aidisk/delete_sharedfolder.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 928,
+      "sha256": "a7ca98dbcf2b49f8fcc333448f1dc8f16783eec0bd8e0ebb9f350929113c5c45"
+    },
+    {
+      "path": "aidisk/getfolderarray.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 705,
+      "sha256": "613094faaaa85969b7c638be52a5a2738b95222314d11f6edf02893b498b31d0"
+    },
+    {
+      "path": "aidisk/getsharearray.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 1187,
+      "sha256": "d2583e756b351a75d82f1d24e7b7f85879872ece6434974497827ae0b6efe17d"
+    },
+    {
+      "path": "aidisk/initial_account.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 562,
+      "sha256": "1c9f33f0220e275def4c6460019b166c6b059fd8538d7e3656b937536f08b55c"
+    },
+    {
+      "path": "aidisk/modify_account.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 570,
+      "sha256": "beee7a67e2f43de49fb0dcc1867e18dea2f803f8019ae81a493c02486ec4e402"
+    },
+    {
+      "path": "aidisk/modify_sharedfolder.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 928,
+      "sha256": "2aac4b05bba55e65cd627f21788951c66ee3b68705be9d0eb61db8767ce8437e"
+    },
+    {
+      "path": "aidisk/popCreateAccount.asp",
+      "titleTemplate": "Add New Account",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 5134,
+      "sha256": "765d551ee15bbc08ca9978f663c970a6a4c578cd06836c2809873153e0210baf"
+    },
+    {
+      "path": "aidisk/popCreateFolder.asp",
+      "titleTemplate": "Add New Folder",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 5410,
+      "sha256": "4a65564955acceb7798622b11c955db41e4d8bde73c5c1bed9c5fb9267e5410d"
+    },
+    {
+      "path": "aidisk/popDeleteAccount.asp",
+      "titleTemplate": "Del New Account",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 2099,
+      "sha256": "e9ef7e4d4e61de5b960484385f4d8a201a0e3798ef69fba0bfb690556bd0f6e8"
+    },
+    {
+      "path": "aidisk/popDeleteFolder.asp",
+      "titleTemplate": "Del Folder",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 5004,
+      "sha256": "182ea4fb46d3d14fa91084153ec07a4abbf62f47775b5ac0c18b954c8eb85d70"
+    },
+    {
+      "path": "aidisk/popModifyAccount.asp",
+      "titleTemplate": "Mod New Account",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 5842,
+      "sha256": "f905991ac5cc6588211accfc9543b916d611ed1a5fff4ccd3c5f9d45c7ab6c11"
+    },
+    {
+      "path": "aidisk/popModifyFolder.asp",
+      "titleTemplate": "Rename Folder",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 5879,
+      "sha256": "9531da0e46bfb78db41d371c94ad174541546708cfb4a60ac8113b3010ffecbb"
+    },
+    {
+      "path": "aidisk/set_account_all_folder_permission.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 1166,
+      "sha256": "6296e1faddbe2c25ec8a7fbfc808822725c6d9e6a2465f42087c4cc3f611b10f"
+    },
+    {
+      "path": "aidisk/set_account_permission.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 1170,
+      "sha256": "8b9461f90408d98fe7f52c6694d4200ff616d78c920be9951bede4044ccf7021"
+    },
+    {
+      "path": "aidisk/set_group_all_folder_permission.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 1158,
+      "sha256": "d6f34f5017ed55d9d4ca87e2bb727b054b40f8c2c4d7a6c3f071ad3b642a2b03"
+    },
+    {
+      "path": "aidisk/set_group_permission.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 1158,
+      "sha256": "0b8887a66c6b0720f7b8670c5df1f697e574d336ba0b0d4fcd5ca5f8369c1ced"
+    },
+    {
+      "path": "aidisk/switch_AiDisk_app.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 487,
+      "sha256": "165a62e69e419c6386ca116517b22cbfa9020e9d44b4a4604f3cb05d225cfc67"
+    },
+    {
+      "path": "aidisk/switch_share_mode.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 559,
+      "sha256": "14317bd09fc06640cca9c535e97edf41d3873e1c6e741eadf4600a20a22669c4"
+    },
+    {
+      "path": "ajax/ajax_wl_ready.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 95,
+      "sha256": "0de5a7ca8fc89ae818c6235f39c3e3210e8be10f055e7d0b1642b1ab8e660981"
+    },
+    {
+      "path": "ajax/getTrafficLimiter.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 75,
+      "sha256": "a5b20e17deb02e7cd192f248bfb854505d8015650b6fc902a9cfc0f89ab3bf8d"
+    },
+    {
+      "path": "ajax_AiMesh_node_clients.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 164,
+      "sha256": "f63e1fcb4b7a40606c6ffa7efe794364f791aa5d0d59b19606244f7eda36d5aa"
+    },
+    {
+      "path": "ajax_captive_portal.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 35,
+      "sha256": "c15dd0af79f34cb85777c346b990c5dab45bf115c875b1369b6f06e902010c01"
+    },
+    {
+      "path": "ajax_captive_portal_log.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 17,
+      "sha256": "820b858dc87e251002bc7830eae7171e8e6ad7d1b7f03aa14aa8a1979e64c905"
+    },
+    {
+      "path": "ajax_certinfo.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 92,
+      "sha256": "bb81dee0820b662cf7467e0370db37c392af4a09f1e08ae423e4e5e90b96837e"
+    },
+    {
+      "path": "ajax_conn_diag.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 40,
+      "sha256": "d1ae232647e5db94eb71f0e4e1b1b92d6fb0baf828654a4ba644833e645f3378"
+    },
+    {
+      "path": "ajax_conntrack.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 59,
+      "sha256": "c08ab6b1b00c69f21ad6ce1c11271114dd4ebcceb483a70daf10d2a362291bf1"
+    },
+    {
+      "path": "ajax_coretmp.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 794,
+      "sha256": "b07aca9f83b21a8c9a95ee53f8de28d00d275dbf8e1e2c4cbef130870230f09c"
+    },
+    {
+      "path": "ajax_ddnscode.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 332,
+      "sha256": "13d9bc4ff3eecd2c7580e7ae11ac1dc96eb48843df3f9adc3741590c72ff16c8"
+    },
+    {
+      "path": "ajax_dms_status.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 35,
+      "sha256": "640b0a89c4f30687f93dcdf075ae22d80b42dba365c29682e8c2ebbe8445f335"
+    },
+    {
+      "path": "ajax_ethernet_ports.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 52,
+      "sha256": "019f4249610ea8168661a168aba09cbe2f5dfd4c637c8e050bfce63d389546c2"
+    },
+    {
+      "path": "ajax_fb_size.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 141,
+      "sha256": "a0e57fbde30ab6612e7d6574b525323971866e66686b9c81be108ba6b772c18f"
+    },
+    {
+      "path": "ajax_fbwifi.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 49,
+      "sha256": "e44b1737c9fc048a28c756a4103e4bbe7d64e681f24782b07d8cc251186fa1ad"
+    },
+    {
+      "path": "ajax_fwdl_percent.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 553,
+      "sha256": "ca9ae5b5ae9987f10c86c24bd677ed5e08747fa096caf713c76a077e7e8eb88d"
+    },
+    {
+      "path": "ajax_gettcdata.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 54,
+      "sha256": "1c7253e2a35888cb5fb2c772b76bb27803e4b3e827725d6ea4e1af1de82abbf2"
+    },
+    {
+      "path": "ajax_ipsec.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 48,
+      "sha256": "6fba4caead5e96e78041c35ce31dc6e32e8cc259071d79e88c83e006972b50ca"
+    },
+    {
+      "path": "ajax_onboarding.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 416,
+      "sha256": "585d6b57dc7eb3ce1292e248e9762f1c355284693d2f9831786c4c33fb8aee08"
+    },
+    {
+      "path": "ajax_openvpn_server.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 385,
+      "sha256": "e95d7d94bbf7553f492699d08090b9b8b5c39be36cebf24019df5432bf816cc0"
+    },
+    {
+      "path": "ajax_signals.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 207,
+      "sha256": "ae4df3f279ed85a0150295218b6be37348aae6a380238927a784da5f2178b3e9"
+    },
+    {
+      "path": "ajax_sysinfo.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 1136,
+      "sha256": "2fff89c2681e06de238d437964baa18d339599c2ec99e04adad846bb7666ca78"
+    },
+    {
+      "path": "ajax_trigger_chk_sta.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 26,
+      "sha256": "c71d50dac6989da602f3ce0246f952973b638460914ce0329060c7f0922521b4"
+    },
+    {
+      "path": "ajax_vpn_fusion.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 177,
+      "sha256": "e5790845b8675ee285120e7d53744ec67171ab61e71bd4ae7ca5ae4710704809"
+    },
+    {
+      "path": "ajax_vpn_status.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 1728,
+      "sha256": "d91b60f33071d1a791043db1e3eefc3189100babb77c3904150a4c6e95bf6698"
+    },
+    {
+      "path": "ajax_wanlink.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 19,
+      "sha256": "fe15f07de0014bba5633d35b088a1363eeb9f243da26966c2b69fe5208d52798"
+    },
+    {
+      "path": "ajax_wificlients.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 132,
+      "sha256": "7083c1a1ccb77774367edf321ccd81753dff481b68501eab7e18aa95fa6cd73e"
+    },
+    {
+      "path": "ajax_wl_channel.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 435,
+      "sha256": "477f5666315ae1a612d75a4d902feb2317b9a6cbd9ac3f9f50edcbc796b41cc4"
+    },
+    {
+      "path": "ajax_wl_edmg_channel.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 50,
+      "sha256": "9184b50d8cdffd7d96ec023511d6873c98c14bcfea0e2ada74d795e1b6ccb1ab"
+    },
+    {
+      "path": "ajax_wl_ready.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 51,
+      "sha256": "c650fd1bfb8782b3efb2d156dbde76c6e60f23e7fbdff6a9557ce36aafa7cedb"
+    },
+    {
+      "path": "ajax_wlc_pre_auth_state.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 106,
+      "sha256": "9f44797af1c90fa7f59b5b19a82d74cf76e6fa397d8e56cea1ca9d56e6e83d01"
+    },
+    {
+      "path": "ajax_wlc_state.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 77,
+      "sha256": "627c1db99a8d6dee15cbf5f5fcc7c5435bff6e69dc5e29b891142674fcb4b12c"
+    },
+    {
+      "path": "api.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 25,
+      "sha256": "2a9cd358d74a894f1c7a7778d5ba71ceea79b4b76301c1f732b7845b10b41b10"
+    },
+    {
+      "path": "aplist.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 127,
+      "sha256": "48ad5063b59c95563b4ebdc751e44a9d045bcf3efe667ee730033d71930262ae"
+    },
+    {
+      "path": "apps_test.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 1018,
+      "sha256": "c51f6d13299373e40279055ba1a04271e9052375b531d0272b95f2e143dd1bbc"
+    },
+    {
+      "path": "apscan.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 337,
+      "sha256": "f41fc86088b2d6e462ea1bd5e759deca87bec4194bd57d5e38ea9938d5c07ee1"
+    },
+    {
+      "path": "automac.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 28,
+      "sha256": "1f37a2585a2da88f6c238ac5e829c5ed603444d208356b3c8b267b9d3c10a537"
+    },
+    {
+      "path": "blocking.asp",
+      "titleTemplate": "Blocking Page",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 16327,
+      "sha256": "cc653b551a55e9c7521315c1fd7d471e10a29a940bfbbf8598678e58822d452b"
+    },
+    {
+      "path": "cloud_main.asp",
+      "titleTemplate": "<#Web_Title#> - AiCloud 2.0",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 38524,
+      "sha256": "8d70b641f2386e18f58bdd4cfc8a7135746a56255017ffafe834d6810d8a67b6"
+    },
+    {
+      "path": "cloud_router_sync.asp",
+      "titleTemplate": "<#Web_Title#> - AiCloud 2.0",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 52031,
+      "sha256": "fdae061ba17caf59d86d6a5a45409cc8c23a0b98401e65ab239776607f31ed12"
+    },
+    {
+      "path": "cloud_settings.asp",
+      "titleTemplate": "<#Web_Title#> - AiCloud 2.0",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 9851,
+      "sha256": "62ebd81a6fe3ac0d839459d8840f5e417005e0449c0c4f0109f7fbb64a9abd3b"
+    },
+    {
+      "path": "cloud_status.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 249,
+      "sha256": "4d4998210c07b29e9608e619536a532744312c38f041de16653caa841e19a9b8"
+    },
+    {
+      "path": "cloud_sync.asp",
+      "titleTemplate": "<#Web_Title#> - AiCloud 2.0",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 84988,
+      "sha256": "188877bcd32f902cac7f9362e6007ab7eaf5b34f98fd179e532b0fae9bcffd23"
+    },
+    {
+      "path": "cloud_syslog.asp",
+      "titleTemplate": "<#Web_Title#> - AiCloud 2.0",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 3932,
+      "sha256": "d6b46f3a057584fe659a2b786e594d88668f246b95c87a103c335fd61bd34ff3"
+    },
+    {
+      "path": "cpu_ram_status.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 101,
+      "sha256": "1321eaf4ac970a7a00ef68a6364291510ca71478e07f29495c1423853bcd3cff"
+    },
+    {
+      "path": "dashboard/Advanced_Default_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_1_1#>",
+      "titleKeys": [
+        "menu5_1_1"
+      ],
+      "title": "General",
+      "menuKey": "menu5_1_1",
+      "isMobile": false,
+      "bytes": 1405,
+      "sha256": "f8fd9615f62d1845331e24d6f67f9e35d41176eda8934ec0a4ec89bffa9644a8"
+    },
+    {
+      "path": "detectWAN.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 83,
+      "sha256": "67926837308bc5c029d6b5aedf649e88563d1f4328e1c9cabf3d0fa210fcb608"
+    },
+    {
+      "path": "detect_firmware.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 1097,
+      "sha256": "fe2d802322d615e1c31523c2e31de3f3ff8e14fd7abc0d10655acbcb716348a0"
+    },
+    {
+      "path": "device-map/amesh.asp",
+      "titleTemplate": "device-map/amesh.asp",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 119311,
+      "sha256": "5e89324fc295a3a74e44eea03f520a4bf3aecf6e68d6a2bd112770ca6e3b585c"
+    },
+    {
+      "path": "device-map/clients-listview.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 1742,
+      "sha256": "c903a3801821619d8c3ad9942187eb6fac3726c031388ca27a516da6b0cee69a"
+    },
+    {
+      "path": "device-map/clients.asp",
+      "titleTemplate": "device-map/clients.asp",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 23472,
+      "sha256": "997a15aad28cde871a443b635e518d6435d32cd1018f7512dddf888c70728539"
+    },
+    {
+      "path": "device-map/compatibility.asp",
+      "titleTemplate": "",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 15983,
+      "sha256": "30c83c30958620461208c94953415c64bc382e7425d23d15b76d4a74f430c82d"
+    },
+    {
+      "path": "device-map/disk.asp",
+      "titleTemplate": "",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 13362,
+      "sha256": "91e3b9044dfea9008e3d8eb7c214ffcf22b4719ae718e426b352dd820f0fa572"
+    },
+    {
+      "path": "device-map/disk_format.asp",
+      "titleTemplate": "",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 15016,
+      "sha256": "2694c6b3424feabd0494d26dff9876688e393721568d9f2c2298dbd99f7c54a9"
+    },
+    {
+      "path": "device-map/disk_utility.asp",
+      "titleTemplate": "",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 25028,
+      "sha256": "4acff0a928ce9832d0554c2c164082e3762b5f08d66e7017c98f67dbd083c3cc"
+    },
+    {
+      "path": "device-map/internet.asp",
+      "titleTemplate": "",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 50623,
+      "sha256": "eeff8bf2db261844217ee217376f04712fdcd5a12fda779cd84113f78199ef78"
+    },
+    {
+      "path": "device-map/modem.asp",
+      "titleTemplate": "",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 2066,
+      "sha256": "ae544494360385fc6dc9047f5cc08e4f0ea892bc294af53badf26701b7b870ff"
+    },
+    {
+      "path": "device-map/printer.asp",
+      "titleTemplate": "Untitled Document",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 5833,
+      "sha256": "3426357740cc78a496b0160b206a86d1f8cffb4a7653e3a5d863ba58718f2f26"
+    },
+    {
+      "path": "device-map/remote.asp",
+      "titleTemplate": "Untitled Document",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 2372,
+      "sha256": "672fd7302a185bf9f2e53f56ac7b6033e872d8285f310cc4aa2755afbc8a8fe3"
+    },
+    {
+      "path": "device-map/router.asp",
+      "titleTemplate": "<#menu1#> - <#menu5_1#>",
+      "titleKeys": [
+        "menu1",
+        "menu5_1"
+      ],
+      "title": "Network Map - Wireless",
+      "menuKey": "menu1",
+      "isMobile": false,
+      "bytes": 68308,
+      "sha256": "1724838f5ec118bf3df2fc221cfcf123889bff43afe37ae66b1867525562236f"
+    },
+    {
+      "path": "device-map/router_light_effect.asp",
+      "titleTemplate": "<#menu1#> - Light Effect",
+      "titleKeys": [
+        "menu1"
+      ],
+      "title": "Network Map",
+      "menuKey": "menu1",
+      "isMobile": false,
+      "bytes": 2181,
+      "sha256": "48fe8b61e3872f3de449dc1c5c201b0324f86165873f2bfe258c9dfd50c5bfe1"
+    },
+    {
+      "path": "device-map/router_status.asp",
+      "titleTemplate": "<#menu1#> - <#Status_Str#>",
+      "titleKeys": [
+        "menu1",
+        "Status_Str"
+      ],
+      "title": "Network Map - Status",
+      "menuKey": "menu1",
+      "isMobile": false,
+      "bytes": 33747,
+      "sha256": "74b0314a8125acf89f8383717d7723f44f649ab6615d6fd071e75cada050f31c"
+    },
+    {
+      "path": "device-map/safely_remove_disk.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 632,
+      "sha256": "8fe8380e81774a399134fc9940435b6133480cada7fc0cb9e4475103db448117"
+    },
+    {
+      "path": "device-map/wan_action.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 892,
+      "sha256": "12f0f3a7397df15e73d267688e35c2271430bfbbed2e9fd2920e2bac474edf5f"
+    },
+    {
+      "path": "disk_scan.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 161,
+      "sha256": "5531960337997278f97c218651e0103d2b446628f019645572a421164c024ceb"
+    },
+    {
+      "path": "diskmon_test.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 10696,
+      "sha256": "f53dda282ad1200e21f6a64933f0f33338a787eec37ded2c63f357acfd91aebd"
+    },
+    {
+      "path": "fileflex.asp",
+      "titleTemplate": "<#Web_Title#> - FileFlex",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 6489,
+      "sha256": "afb4512760a3ec63e6298fc400780f33521c6903d06861bde9305596ae174fa4"
+    },
+    {
+      "path": "find_device.asp",
+      "titleTemplate": "Find ASUS Device",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 15630,
+      "sha256": "2cec7194956388f5b87a5d2e8bb62a89da977ddb477e8763c8abd97469eefcf3"
+    },
+    {
+      "path": "getAiProtectionEvent.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "1591db2a38aaa5a754e1aaaf60b64fd5e36c15d4fca144fe53bb737a901de9ce"
+    },
+    {
+      "path": "getAppTraffic.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 81,
+      "sha256": "e11aa5beb4b400c04b77027ed0f7f26cde56058459ab7f4f2285b95ac58ac5ec"
+    },
+    {
+      "path": "getAppTraffic_Dns.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 79,
+      "sha256": "fb85ea26248480cd45af900f0bc9492fdd1d7f0668f36e4875ad7d51f6ec335f"
+    },
+    {
+      "path": "getDBList.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 39,
+      "sha256": "93978c97f1abb14baf987d9205c50bb1028c5e4ce2108357fd5d9b7d6bd8983b"
+    },
+    {
+      "path": "getIPSChart.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 39,
+      "sha256": "bf5af740c38206dc713ba50f67bce6239f81c89c37fcf567719582f017db484d"
+    },
+    {
+      "path": "getIPSDetailEvent.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 42,
+      "sha256": "3dd81cfb4cde81b755539a6ae58fbffd5cb97e0795aa4f188a8a9f1edef3a304"
+    },
+    {
+      "path": "getIPSEvent.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 42,
+      "sha256": "3dd81cfb4cde81b755539a6ae58fbffd5cb97e0795aa4f188a8a9f1edef3a304"
+    },
+    {
+      "path": "getNonIPSChart.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 42,
+      "sha256": "c29d3e0f1ce416745ad8392b24e5400b5ce3767111f9a34fdbc733c64ca1eb3d"
+    },
+    {
+      "path": "getTraffic.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 208,
+      "sha256": "555ec51a2e7d0ecc43966cfca75fa705cd3938e3f4704f2e2111a5b8c754e956"
+    },
+    {
+      "path": "getTraffic_Dns.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 205,
+      "sha256": "146dd7b89b9fa71b547ec88abdecfc7bb995b63edb50f7bdb6d70fa7321ac4f2"
+    },
+    {
+      "path": "getWanTraffic.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 81,
+      "sha256": "5eb29deeeba7d6074183012fab2b53205db3294a67dd4446b3f34650338ce146"
+    },
+    {
+      "path": "getWanTraffic_Dns.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 79,
+      "sha256": "4a9972ee353ea1f02d00b299c614f71778bbf1acba8996fbe9f017a239a4fc00"
+    },
+    {
+      "path": "getWebHistory.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 69,
+      "sha256": "3b4710f159082f0ce39642182ee4c1748e69179086a9c092d988af457b0fcfb5"
+    },
+    {
+      "path": "get_real_ip.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 875,
+      "sha256": "fb0d8585ec5967f3aa87142f8f7b40b88c837712cd46ca5e85e2ba7ae40ec97f"
+    },
+    {
+      "path": "get_release_note0.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 1331,
+      "sha256": "943656f979b9b1f4caa35cfb3b22c4d0a910e76c338f65e7e8cb2aaf6230c89c"
+    },
+    {
+      "path": "get_release_note_amas.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 3515,
+      "sha256": "234d241f66eec3366c362c8bb97f9c6e70ae76ce55c3e500d88b3a89048c0d25"
+    },
+    {
+      "path": "get_release_note_revertfw.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 3580,
+      "sha256": "3980f0faab3d9c6b7a2e7d2bf4f024c5d8cd081e8310ba75411fa0c26b7ffb89"
+    },
+    {
+      "path": "get_webdavInfo.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 22,
+      "sha256": "4d26eaa6a49121b3584faea4920a954c29e42c81b0823869279dc8c725eca531"
+    },
+    {
+      "path": "getfoldertree.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 27,
+      "sha256": "945be16b541f32411f7daf25fb0fec752216e2766267f5739a0d6366bf8bdf3a"
+    },
+    {
+      "path": "getsharelink.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 60,
+      "sha256": "a420c3b473a0b2eabace756f4c87fd5b55fbbc45d80b856f59c8b91758cd35f1"
+    },
+    {
+      "path": "getsl.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 710,
+      "sha256": "247b6e05eca218ccc017aa51f80278e0fdf4b7f79e79d6cbed0ebcf8b3bc7082"
+    },
+    {
+      "path": "gettree.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 48,
+      "sha256": "fa77609663cbe74344f80871296395a82dd8f7f91ffe8e342445aa7cbef2a796"
+    },
+    {
+      "path": "index.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu1#>",
+      "titleKeys": [
+        "menu1"
+      ],
+      "title": "Network Map",
+      "menuKey": "menu1",
+      "isMobile": false,
+      "bytes": 119502,
+      "sha256": "d8c9d3f65170c3eb9b03c2fad4df439e8dda74456feedc8c01f3f0b3988e2ed7"
+    },
+    {
+      "path": "manifest.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 114,
+      "sha256": "6a9d95dc6ca0086b2ed0b0afe641f0815a845107de9d8a400be336a28caf7e56"
+    },
+    {
+      "path": "mediaserver.asp",
+      "titleTemplate": "<#Web_Title#> - <#UPnPMediaServer#>",
+      "titleKeys": [
+        "UPnPMediaServer"
+      ],
+      "title": "Media Server",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 37659,
+      "sha256": "b8266b5fbf2133a7a590e3cdca77b35756b52ec0505e1fb320ef2ec84a9d705f"
+    },
+    {
+      "path": "multi_vts_rule.asp",
+      "titleTemplate": "",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 1487,
+      "sha256": "6c76f95ce47fa04f5a4d10f17f1837ff093b7d4f31bede4544671c4d8f83e75a"
+    },
+    {
+      "path": "release_note0.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 44,
+      "sha256": "7806e097dbe73459ac26020ed2906e22b070a7297b4a796029995523b57fd09d"
+    },
+    {
+      "path": "release_note_amas.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 43,
+      "sha256": "2b8e57c51a06fb07f4ed2cca908b9704dc8f0aebc92e0dcdcb2dc5126704ad0c"
+    },
+    {
+      "path": "remote.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 110,
+      "sha256": "469781c59b6fe1dc3a9c4ef66f9c47e45b976871df9cdbc5dde0efb6326fbad0"
+    },
+    {
+      "path": "result_of_get_changed_status_QIS.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 2092,
+      "sha256": "f355260339ceb46473c6525866bef63d740c9cec2a3b45bc589bad530358ab72"
+    },
+    {
+      "path": "start_autodet.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 25,
+      "sha256": "1c04471c8be042e62e054d545b3341fc5fc97b7a97c9b0a89940a3fb1fa3cab3"
+    },
+    {
+      "path": "status.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 122,
+      "sha256": "fb3fbd8e266a924d418b86543ad9aff07467c66dedf9bdfcbf8d5720e6f7b5a7"
+    },
+    {
+      "path": "svghtc/svg-htc.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 81,
+      "sha256": "dc9cb59ce1f1323982ef7ca2b6b4600b4b7d1ca026c6187236b8f1af1aefaf83"
+    },
+    {
+      "path": "switch_AiDisk_app.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 496,
+      "sha256": "7347702e39c12b8a88dc70c0a6daa754934512bd49eeb9ed9389a97eddf0f391"
+    },
+    {
+      "path": "sysdep/FUNCTION/ADGUARDDNS_UI/adGuard_DNS.asp",
+      "titleTemplate": "<#Web_Title#> - Multi-Group WAN",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 3562,
+      "sha256": "878265d4f97142c4c0365a3e526e9d42af3d18a0a5210fe0744473f3ee2629ac"
+    },
+    {
+      "path": "sysdep/FUNCTION/ARK_UI/AiProtection_HomeProtection.asp",
+      "titleTemplate": "<#Web_Title#> - <#AiProtection_Home#>",
+      "titleKeys": [
+        "AiProtection_Home"
+      ],
+      "title": "Network Protection",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 5705,
+      "sha256": "f11090f93a0844c36280178d9c59723763d4baf0c6664c2698e9e4338cccfc3c"
+    },
+    {
+      "path": "sysdep/FUNCTION/GS_UI/GameBoost.asp",
+      "titleTemplate": "<#Web_Title#> - <#Game_Boost#>",
+      "titleKeys": [
+        "Game_Boost"
+      ],
+      "title": "Game Boost",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 36942,
+      "sha256": "e19b524cd63f2e78e980c9efc49ce4037f54b8bb1814101f4de66c7c1f7fd3e5"
+    },
+    {
+      "path": "sysdep/FUNCTION/MULTISERVICE_WAN/Advanced_WAN_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_3_1#>",
+      "titleKeys": [
+        "menu5_3_1"
+      ],
+      "title": "Internet Connection",
+      "menuKey": "menu5_3_1",
+      "isMobile": false,
+      "bytes": 178930,
+      "sha256": "fe9f774fc1a9993d88ac6ba2c78f2e9ccb98f905b6f001f4113694631761f456"
+    },
+    {
+      "path": "sysdep/FUNCTION/MULTI_FUNC_BTN/Advanced_MultiFuncBtn.asp",
+      "titleTemplate": "<#Web_Title#> - SDN",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 3640,
+      "sha256": "832a085246bbb7ac1fbca671723272f8317ed059edbc4ed38e01e4a77f4ab1e4"
+    },
+    {
+      "path": "sysdep/FUNCTION/PC_SCHED_V1/ParentalControl.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 40479,
+      "sha256": "6c5c6940df2e8e769dab5e5cc463655eabfba2f483c0f56305fa3b036bbcf340"
+    },
+    {
+      "path": "sysdep/FUNCTION/ROG_UI/AiProtection_HomeProtection.asp",
+      "titleTemplate": "<#Web_Title#> - Home Security",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 51005,
+      "sha256": "f3ee08afdfa457e4132ae445cbd5f63b79166c4a362d3c964a694176bd45436a"
+    },
+    {
+      "path": "sysdep/FUNCTION/ROG_UI/GameBoost.asp",
+      "titleTemplate": "<#Web_Title#> - <#Game_Boost#>",
+      "titleKeys": [
+        "Game_Boost"
+      ],
+      "title": "Game Boost",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 17791,
+      "sha256": "8a5bc47b9400906b176bf924c24214fc4d71691bcad324b2b93ba71a06894a95"
+    },
+    {
+      "path": "sysdep/FUNCTION/ROG_UI/GameBoost_ROG.asp",
+      "titleTemplate": "<#Web_Title#> - <#Bandwidth_monitor_WANLAN#>",
+      "titleKeys": [
+        "Bandwidth_monitor_WANLAN"
+      ],
+      "title": "WAN/LAN Bandwidth Monitor",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 63041,
+      "sha256": "0ffcc1335fe9e33ad39664aeaca19fc96b209a0f20b81c7a40697cbac11d6b6f"
+    },
+    {
+      "path": "sysdep/FUNCTION/ROG_UI/GameDashboard.asp",
+      "titleTemplate": "<#Web_Title#> - Game Dashboard",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 66366,
+      "sha256": "f1b27ada9bd30cad071219aeb275467761ea3ded13f121b21bcbc385c9f21499"
+    },
+    {
+      "path": "sysdep/FUNCTION/ROG_UI/Main_Analysis_Content.asp",
+      "titleTemplate": "<#Network_Tools#> - <#Network_Analysis#>",
+      "titleKeys": [
+        "Network_Tools",
+        "Network_Analysis"
+      ],
+      "title": "Network Tools - Network Analysis",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 19881,
+      "sha256": "d370854cc632f8e0639533ad5bc6afbf527aa8b96f47a6562805bf3ab3b7efc6"
+    },
+    {
+      "path": "sysdep/FUNCTION/ROG_UI/Main_Login.asp",
+      "titleTemplate": "<#Web_Title#>",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 26664,
+      "sha256": "e25755ae627773897eb4bf928db29b85c17cb9cca5031fd24c707728087883ff"
+    },
+    {
+      "path": "sysdep/FUNCTION/ROG_UI/Main_Netstat_Content.asp",
+      "titleTemplate": "<#Network_Tools#> - Netstat",
+      "titleKeys": [
+        "Network_Tools"
+      ],
+      "title": "Network Tools",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 10654,
+      "sha256": "41aa963f5b411a7d66ea473d4257fe7baa05968247be425d0edefaf0496c16aa"
+    },
+    {
+      "path": "sysdep/FUNCTION/ROG_UI/Main_Password.asp",
+      "titleTemplate": "<#Web_Title#>",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 19775,
+      "sha256": "529737e102dece5649bee9ba27c167c5f201c49647d381db6d3af66ef3c010ca"
+    },
+    {
+      "path": "sysdep/FUNCTION/ROG_UI/Main_TrafficMonitor_daily.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu4_2_3#>",
+      "titleKeys": [
+        "menu4_2_3"
+      ],
+      "title": "Daily",
+      "menuKey": "menu4_2_3",
+      "isMobile": false,
+      "bytes": 10789,
+      "sha256": "fd50d0bb4e5a5557860417b7b61b82eb420003200ca08e8cbedf0ff9c2add84e"
+    },
+    {
+      "path": "sysdep/FUNCTION/ROG_UI/Main_TrafficMonitor_last24.asp",
+      "titleTemplate": "<#Web_Title#> - <#traffic_monitor#> : <#menu4_2_2#>",
+      "titleKeys": [
+        "traffic_monitor",
+        "menu4_2_2"
+      ],
+      "title": "Traffic Monitor - Last 24 Hours",
+      "menuKey": "menu4_2_2",
+      "isMobile": false,
+      "bytes": 15687,
+      "sha256": "dfb23702e8ce1c1bdbe1dda1de19196acf7595968e39f4d00af77facc329d07a"
+    },
+    {
+      "path": "sysdep/FUNCTION/ROG_UI/Main_TrafficMonitor_monthly.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_8_3#>",
+      "titleKeys": [
+        "menu5_8_3"
+      ],
+      "title": null,
+      "menuKey": "menu5_8_3",
+      "isMobile": false,
+      "bytes": 9789,
+      "sha256": "c39580a645a4efe3f8fc7559f7b9e7e3879147a6e0763c1e5cda0a6e3604d309"
+    },
+    {
+      "path": "sysdep/FUNCTION/ROG_UI/Main_TrafficMonitor_realtime.asp",
+      "titleTemplate": "<#Web_Title#> - <#traffic_monitor#> : <#menu4_2_1#>",
+      "titleKeys": [
+        "traffic_monitor",
+        "menu4_2_1"
+      ],
+      "title": "Traffic Monitor - Real-time",
+      "menuKey": "menu4_2_1",
+      "isMobile": false,
+      "bytes": 14550,
+      "sha256": "72d513efb17c6a5f4457faa48c1c968c30b007daf501bdd3648aeafac61e4e34"
+    },
+    {
+      "path": "sysdep/FUNCTION/ROG_UI/WiFi_Insight.asp",
+      "titleTemplate": "<#Web_Title#> - <#WiFi_radar#>",
+      "titleKeys": [
+        "WiFi_radar"
+      ],
+      "title": "WiFi Radar",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 6084,
+      "sha256": "b83d2c3c6f38460e89854fd70d66ef04b5a84ebc04212c2cb70e7006b7b53586"
+    },
+    {
+      "path": "sysdep/FUNCTION/ROG_UI/index.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu1#>",
+      "titleKeys": [
+        "menu1"
+      ],
+      "title": "Network Map",
+      "menuKey": "menu1",
+      "isMobile": false,
+      "bytes": 133417,
+      "sha256": "477b17ad747979d76c8a72c96d15166d21b8de17e5d1bbc97a5d1cbfb6e1ad9c"
+    },
+    {
+      "path": "sysdep/FUNCTION/SDN/MLO.asp",
+      "titleTemplate": "<#Web_Title#> - MLO",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 3613,
+      "sha256": "293f36b5649f06546ab3d98ef551a212f7f8d4b56e6583621128dd733f18100f"
+    },
+    {
+      "path": "sysdep/FUNCTION/SDN/SDN.asp",
+      "titleTemplate": "<#Web_Title#> - SDN",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 3613,
+      "sha256": "522d39810a904f6680a8d7ddeb7047c56f751c7c14105417bce362c7a035ba45"
+    },
+    {
+      "path": "sysdep/FUNCTION/SITE_SURVEY/Advanced_Wireless_Survey.asp",
+      "titleTemplate": "<#Web_Title#> - Site Survey",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 11651,
+      "sha256": "55f4c76a722f2b57515a4ffeac58afdc2a74fa97db7aebf8410b6c846550a768"
+    },
+    {
+      "path": "sysdep/FUNCTION/TUF_UI/GameBoost.asp",
+      "titleTemplate": "<#Web_Title#> - <#Game_Boost#>",
+      "titleKeys": [
+        "Game_Boost"
+      ],
+      "title": "Game Boost",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 29460,
+      "sha256": "bcab3ab206211fd8722cd66c6d30806d25f4aba24c2107e4d03387f2ed0a6bc0"
+    },
+    {
+      "path": "sysdep/FUNCTION/TUF_UI/Main_Analysis_Content.asp",
+      "titleTemplate": "<#Network_Tools#> - <#Network_Analysis#>",
+      "titleKeys": [
+        "Network_Tools",
+        "Network_Analysis"
+      ],
+      "title": "Network Tools - Network Analysis",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 18370,
+      "sha256": "67c929f76cb2adb07aa35a181f147a47f933978efc9834d361cd96fd7841cf22"
+    },
+    {
+      "path": "sysdep/FUNCTION/TUF_UI/Main_Login.asp",
+      "titleTemplate": "<#Web_Title#>",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 21249,
+      "sha256": "d48d1f1cb262564ba94d9c8ea71b972ffe29e85837086b22ab6bbfe35b93f72e"
+    },
+    {
+      "path": "sysdep/FUNCTION/TUF_UI/Main_Password.asp",
+      "titleTemplate": "<#Web_Title#>",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 18063,
+      "sha256": "5109d3e8aa70dc6181e5f166ac91b695f033167d70c96d1642ca053dd28e9074"
+    },
+    {
+      "path": "sysdep/FUNCTION/TUF_UI/index.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu1#>",
+      "titleKeys": [
+        "menu1"
+      ],
+      "title": "Network Map",
+      "menuKey": "menu1",
+      "isMobile": false,
+      "bytes": 133168,
+      "sha256": "6e85bd1ca442b9c5d89a5af75bc89db66eb55492bfcab74db55c96035048789b"
+    },
+    {
+      "path": "sysdep/FUNCTION/UI4/AdaptiveQoS_Bandwidth_Monitor.asp",
+      "titleTemplate": "<#Web_Title#> - <#Bandwidth_monitor_WANLAN#>",
+      "titleKeys": [
+        "Bandwidth_monitor_WANLAN"
+      ],
+      "title": "WAN/LAN Bandwidth Monitor",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 78957,
+      "sha256": "208081a2d89d34cd2d912056ae458708f9273aea643e502c1790440a98d990b8"
+    },
+    {
+      "path": "sysdep/FUNCTION/UI4/Advanced_Smart_Connect.asp",
+      "titleTemplate": "<#Web_Title#> - <#smart_connect_rule#>",
+      "titleKeys": [
+        "smart_connect_rule"
+      ],
+      "title": "Smart Connect Rule",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 93327,
+      "sha256": "d7f2c86f1d0fcba1edffb013a802643a66e9602f7608f28332b09cb053d88915"
+    },
+    {
+      "path": "sysdep/FUNCTION/UI4/Advanced_WMode_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_1_3#>",
+      "titleKeys": [
+        "menu5_1_3"
+      ],
+      "title": "Bridge",
+      "menuKey": "menu5_1_3",
+      "isMobile": false,
+      "bytes": 22394,
+      "sha256": "295e18e31ead83ec379f0f06d5d3b54f73e03f57bd6e20f0e6e58ec2266b759b"
+    },
+    {
+      "path": "sysdep/FUNCTION/UI4/AiMesh_Node_FirmwareUpgrade.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_6_3#>",
+      "titleKeys": [
+        "menu5_6_3"
+      ],
+      "title": "Firmware Upgrade",
+      "menuKey": "menu5_6_3",
+      "isMobile": false,
+      "bytes": 11881,
+      "sha256": "201b834a9b2463fdb28a969e1278ae347529083659818154a2c72b97376d148c"
+    },
+    {
+      "path": "sysdep/FUNCTION/UI4/Main_Login.asp",
+      "titleTemplate": "ASUS Login",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 26172,
+      "sha256": "8fd1cc8b227ae56539cbbb8ec9bbb8ca58cf44d9f9c212ffdffe559baed2c484"
+    },
+    {
+      "path": "sysdep/FUNCTION/UI4/MultiGroup_WAN.asp",
+      "titleTemplate": "<#Web_Title#> - Multi-Group WAN",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 2956,
+      "sha256": "3abfd006e962a42800508f4f8727a5973ecbd28b106330f5b04b9179570f49af"
+    },
+    {
+      "path": "sysdep/FUNCTION/UI4/QoS_EZQoS.asp",
+      "titleTemplate": "<#Web_Title#> - <#EZQoS#>",
+      "titleKeys": [
+        "EZQoS"
+      ],
+      "title": "EZQoS Bandwidth Management",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 73730,
+      "sha256": "9d224d6cfe94f71ac714b6de569e0d72fa951a621261949b063f6735babf5688"
+    },
+    {
+      "path": "sysdep/FUNCTION/UI4/blocking.asp",
+      "titleTemplate": "<#Web_Title#> - Blocking Page",
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 15700,
+      "sha256": "f1a1698c485a168ca74fe491aa76cb8bb61be16337316f49f753ab1873db0e88"
+    },
+    {
+      "path": "sysdep/FUNCTION/UI4/index.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 900,
+      "sha256": "65e0e17f0af0f1a002015b60002995e3315393baa3a3942d13e88aef8582ff41"
+    },
+    {
+      "path": "sysdep/FUNCTION/VPNC_V2/Advanced_VPNClient_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#vpnc_title#>",
+      "titleKeys": [
+        "vpnc_title"
+      ],
+      "title": "VPN Client",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 4061,
+      "sha256": "0b33c2175a02b2430f0343c3ebb0c9d00e75d545f6f862bc7866120e09faddac"
+    },
+    {
+      "path": "sysdep/FUNCTION/VPNS_V2/Advanced_VPNServer_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#vpnc_title#>",
+      "titleKeys": [
+        "vpnc_title"
+      ],
+      "title": "VPN Client",
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 3475,
+      "sha256": "ec787495c35f310867caa0759938c65f89be28b841534d96e16f7f6d01886b3e"
+    },
+    {
+      "path": "sysdep/FUNCTION/WL_SCHED_V1/Advanced_WAdvanced_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_1_6#>",
+      "titleKeys": [
+        "menu5_1_6"
+      ],
+      "title": "Professional",
+      "menuKey": "menu5_1_6",
+      "isMobile": false,
+      "bytes": 88446,
+      "sha256": "3e5059fe1a0edb39eab11d72c106110ca8646f6edee8ac8fc9d61014f0272cab"
+    },
+    {
+      "path": "sysdep/GT-AC2900/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/GT-AC2900/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/GT-AC2900/www/WiFi_Insight.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 38,
+      "sha256": "5df8ab666e298afc746ab450ee42d1399a67226976a936926d4de5d87a23b6c5"
+    },
+    {
+      "path": "sysdep/GT-AX11000/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/GT-AX11000/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/GT-AX11000/www/WiFi_Insight.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 38,
+      "sha256": "5df8ab666e298afc746ab450ee42d1399a67226976a936926d4de5d87a23b6c5"
+    },
+    {
+      "path": "sysdep/GT-AX11000_PRO/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/GT-AX11000_PRO/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/GT-AX11000_PRO/www/WiFi_Insight.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 38,
+      "sha256": "5df8ab666e298afc746ab450ee42d1399a67226976a936926d4de5d87a23b6c5"
+    },
+    {
+      "path": "sysdep/GT-AX6000/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/GT-AX6000/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/GT-AX6000/www/WiFi_Insight.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 38,
+      "sha256": "5df8ab666e298afc746ab450ee42d1399a67226976a936926d4de5d87a23b6c5"
+    },
+    {
+      "path": "sysdep/GT-AXE11000/www/Advanced_WAdvanced_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_1_6#>",
+      "titleKeys": [
+        "menu5_1_6"
+      ],
+      "title": "Professional",
+      "menuKey": "menu5_1_6",
+      "isMobile": false,
+      "bytes": 87713,
+      "sha256": "69b9683001a7d8f4a7b78d14c8f36861b5abd9238a62ba35b3f19e08ef06074d"
+    },
+    {
+      "path": "sysdep/GT-AXE11000/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/GT-AXE11000/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/GT-AXE11000/www/WiFi_Insight.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 38,
+      "sha256": "5df8ab666e298afc746ab450ee42d1399a67226976a936926d4de5d87a23b6c5"
+    },
+    {
+      "path": "sysdep/GT-AXE16000/www/Advanced_WAdvanced_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 52,
+      "sha256": "5e5065af1b26dd96908820fda0556fe5068f60a99a8394f44736be8c058546ae"
+    },
+    {
+      "path": "sysdep/GT-AXE16000/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/GT-AXE16000/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/GT-AXE16000/www/WiFi_Insight.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 38,
+      "sha256": "5df8ab666e298afc746ab450ee42d1399a67226976a936926d4de5d87a23b6c5"
+    },
+    {
+      "path": "sysdep/GT-BE98_PRO/www/Advanced_WAdvanced_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 52,
+      "sha256": "5e5065af1b26dd96908820fda0556fe5068f60a99a8394f44736be8c058546ae"
+    },
+    {
+      "path": "sysdep/GT-BE98_PRO/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/GT-BE98_PRO/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/RT-AC3100/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/RT-AC3100/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/RT-AC5300/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/RT-AC5300/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/RT-AC68U/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/RT-AC68U/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/RT-AC86U/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/RT-AC86U/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/RT-AC86U/www/WiFi_Insight.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 38,
+      "sha256": "5df8ab666e298afc746ab450ee42d1399a67226976a936926d4de5d87a23b6c5"
+    },
+    {
+      "path": "sysdep/RT-AC88U/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/RT-AC88U/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/RT-AX56U/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/RT-AX56U/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/RT-AX56U/www/WiFi_Insight.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 38,
+      "sha256": "5df8ab666e298afc746ab450ee42d1399a67226976a936926d4de5d87a23b6c5"
+    },
+    {
+      "path": "sysdep/RT-AX58U/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/RT-AX58U/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/RT-AX58U/www/WiFi_Insight.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 38,
+      "sha256": "5df8ab666e298afc746ab450ee42d1399a67226976a936926d4de5d87a23b6c5"
+    },
+    {
+      "path": "sysdep/RT-AX68U/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/RT-AX68U/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/RT-AX68U/www/WiFi_Insight.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 38,
+      "sha256": "5df8ab666e298afc746ab450ee42d1399a67226976a936926d4de5d87a23b6c5"
+    },
+    {
+      "path": "sysdep/RT-AX86U/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/RT-AX86U/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/RT-AX86U/www/WiFi_Insight.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 38,
+      "sha256": "5df8ab666e298afc746ab450ee42d1399a67226976a936926d4de5d87a23b6c5"
+    },
+    {
+      "path": "sysdep/RT-AX86U_PRO/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/RT-AX86U_PRO/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/RT-AX86U_PRO/www/WiFi_Insight.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 38,
+      "sha256": "5df8ab666e298afc746ab450ee42d1399a67226976a936926d4de5d87a23b6c5"
+    },
+    {
+      "path": "sysdep/RT-AX88U/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/RT-AX88U/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/RT-AX88U/www/WiFi_Insight.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 38,
+      "sha256": "5df8ab666e298afc746ab450ee42d1399a67226976a936926d4de5d87a23b6c5"
+    },
+    {
+      "path": "sysdep/RT-AX88U_PRO/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/RT-AX88U_PRO/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/RT-AX88U_PRO/www/WiFi_Insight.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 38,
+      "sha256": "5df8ab666e298afc746ab450ee42d1399a67226976a936926d4de5d87a23b6c5"
+    },
+    {
+      "path": "sysdep/RT-AX9000/www/Advanced_WAdvanced_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_1_6#>",
+      "titleKeys": [
+        "menu5_1_6"
+      ],
+      "title": "Professional",
+      "menuKey": "menu5_1_6",
+      "isMobile": false,
+      "bytes": 71402,
+      "sha256": "8101a671d51d851bb3bab30d59a2b242e135a24e01a75aec572ec8546da2bfef"
+    },
+    {
+      "path": "sysdep/RT-AX9000/www/Advanced_Wireless_Content.asp",
+      "titleTemplate": "<#Web_Title#> - <#menu5_1_1#>",
+      "titleKeys": [
+        "menu5_1_1"
+      ],
+      "title": "General",
+      "menuKey": "menu5_1_1",
+      "isMobile": false,
+      "bytes": 138534,
+      "sha256": "3db03aa09578e0d0dc3910a3fdc9d8d015bcabd2731060fc6ce5c0b5ef4d6bbc"
+    },
+    {
+      "path": "sysdep/RT-BE58_GO/www/Advanced_WAdvanced_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 52,
+      "sha256": "5e5065af1b26dd96908820fda0556fe5068f60a99a8394f44736be8c058546ae"
+    },
+    {
+      "path": "sysdep/RT-BE58_GO/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/RT-BE58_GO/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/RT-BE86U/www/Advanced_WAdvanced_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 52,
+      "sha256": "5e5065af1b26dd96908820fda0556fe5068f60a99a8394f44736be8c058546ae"
+    },
+    {
+      "path": "sysdep/RT-BE86U/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/RT-BE86U/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/RT-BE88U/www/Advanced_WAdvanced_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 52,
+      "sha256": "5e5065af1b26dd96908820fda0556fe5068f60a99a8394f44736be8c058546ae"
+    },
+    {
+      "path": "sysdep/RT-BE88U/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/RT-BE88U/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/RT-BE92U/www/Advanced_WAdvanced_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 52,
+      "sha256": "5e5065af1b26dd96908820fda0556fe5068f60a99a8394f44736be8c058546ae"
+    },
+    {
+      "path": "sysdep/RT-BE92U/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/RT-BE92U/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/RT-BE96U/www/Advanced_WAdvanced_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 52,
+      "sha256": "5e5065af1b26dd96908820fda0556fe5068f60a99a8394f44736be8c058546ae"
+    },
+    {
+      "path": "sysdep/RT-BE96U/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/RT-BE96U/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/XT12/www/Main_Analysis_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 47,
+      "sha256": "725342eea44cf4edce7dba0e126c957ea6257a89d06d8c8774e54df7f05b37c9"
+    },
+    {
+      "path": "sysdep/XT12/www/Main_Netstat_Content.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 46,
+      "sha256": "10510ecfa4dd3acfc53a674d38ce2eac334f069a4b286c47920f6e76ab4b4bc6"
+    },
+    {
+      "path": "sysdep/XT12/www/WiFi_Insight.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 38,
+      "sha256": "5df8ab666e298afc746ab450ee42d1399a67226976a936926d4de5d87a23b6c5"
+    },
+    {
+      "path": "update_IPv6state.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 562,
+      "sha256": "5c329f59f4ea4b12547a779386922002614eef41b9f97d9a5b3dd6bc088336bc"
+    },
+    {
+      "path": "update_applist.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 136,
+      "sha256": "0069381692af0cd4e8fe1bfb1f3bddc709570cd123f32e3a4e9714d43e78e5bd"
+    },
+    {
+      "path": "update_appstate.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 25,
+      "sha256": "f4343ce352758fca49d49cdb17272847ee352c7228ad1a73a846dbca5d990076"
+    },
+    {
+      "path": "update_clients.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 270,
+      "sha256": "9acd370a61f92458f7f2706d5eeb6cd3c0b554ddc682f6a4390e6f695f6a9de0"
+    },
+    {
+      "path": "update_cloudstatus.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 21,
+      "sha256": "ca48adcec5d344450be014cbd4620188b2d1a674719fccba0f2721748082cd25"
+    },
+    {
+      "path": "update_customList.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 314,
+      "sha256": "ceb90a36c74596fcc0afaa6fc7f4b2a1e519e57686a19f5b3736b4074c10cb96"
+    },
+    {
+      "path": "ureip.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 44,
+      "sha256": "c6ace92136db071627c1c4f292af13fc56f182583d40d0814c193ea4ce8ce194"
+    },
+    {
+      "path": "wds_aplist_2g.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 38,
+      "sha256": "2740db30abd142fb0c363231f6924a793c00d77272766aa1a6bb6816d3868acf"
+    },
+    {
+      "path": "wds_aplist_5g.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 38,
+      "sha256": "0fa3f07327f17831e9ef602f193cf891c14ba56ac524ca48b6ddb391720a1d68"
+    },
+    {
+      "path": "wds_aplist_5g_2.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 41,
+      "sha256": "6789ca7c1ee4538dc23b40e19b46dbebddda08cf9c355856d7f5d1252c31b944"
+    },
+    {
+      "path": "wl_log.asp",
+      "titleTemplate": null,
+      "titleKeys": [],
+      "title": null,
+      "menuKey": null,
+      "isMobile": false,
+      "bytes": 43,
+      "sha256": "29b7085779b62f3db35374155b2957b03921baecdfd2a96ed914d44971466a5c"
+    }
+  ]
+}

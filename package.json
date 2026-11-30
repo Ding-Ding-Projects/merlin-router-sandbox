@@ -1,0 +1,17 @@
+{
+  "name": "merlin-router-sandbox",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A disposable Asuswrt-Merlin router you can break, built from the firmware's own settings data.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "test": "node --test tests/",
+    "site": "node scripts/build-site.mjs",
+    "extract": "node scripts/extract-merlin-source.mjs"
+  }
+}
