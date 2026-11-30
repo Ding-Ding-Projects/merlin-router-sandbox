@@ -36,7 +36,7 @@ namespace MerlinRouterSandbox.Desktop
         public static ProcessOutcome Shell(string commandLine, string workingDirectory,
             Action<string> stdOut, Action<string> stdErr, Func<bool> shouldStop, Action<int> onStarted)
         {
-            return Execute("cmd.exe", "/d /s /c \"" + commandLine + "\"", workingDirectory,
+            return Execute("cmd.exe", "/d /s /c \"chcp 65001>nul & " + commandLine + "\"", workingDirectory,
                 stdOut, stdErr, shouldStop, onStarted);
         }
 

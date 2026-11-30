@@ -77,16 +77,17 @@ That is the lockout, and it has its own article: [Recover from a
 lockout](recover-from-lockout.html). The short version is that the sandbox offers three routes the
 firmware does not: renew the lease, undo the last change, or reset.
 
-## The reset trap
+## If you need to start over
 
-Factory reset rebuilds the settings from the firmware's defaults table only. Values the firmware
-computes at first boot, such as `wl0_ssid`, `lan_ipaddr` and `dhcp_start`, are not part of that
-table, so after a reset they are absent. The LAN derivation then falls back to its display defaults
-and the radios disappear from the model entirely, because a radio only exists when its keys do.
+Factory reset rebuilds the settings from the firmware's defaults table and then re-seeds the values
+the firmware computes at first boot, so `wl0_ssid`, `lan_ipaddr`, `dhcp_start` and `dhcp_end` come
+back with the rest. After a reset you should see four radios, a `192.168.50.1` router and a pool of
+`.2` to `.254`, exactly as a fresh sandbox starts.
 
-This is a real limitation of the current engine, listed in the feature inventory as not built. If
-you reset to escape a lockout and the wireless section goes blank, recreate the sandbox (or set the
-derived keys again by hand) rather than assuming the wireless broke.
+History and snapshots survive a reset, and the reset itself appears in History as a `factory-reset`
+entry. The admin device also keeps the lease it already held, so if the restored subnet is not the
+one that address belongs to, use **Renew this device's address** once. That is the only step a reset
+does not do for you.
 
 ## Choosing an address range
 

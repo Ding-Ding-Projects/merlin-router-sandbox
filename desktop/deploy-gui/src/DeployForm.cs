@@ -21,6 +21,15 @@ namespace MerlinRouterSandbox.Desktop
         private static readonly Color Bad = Color.FromArgb(255, 107, 107);
         private static readonly Color Command = Color.FromArgb(240, 198, 116);
 
+        private static readonly Color AccentBack = Color.FromArgb(31, 111, 235);
+        private static readonly Color PurpleBack = Color.FromArgb(110, 76, 196);
+        private static readonly Color GreenBack = Color.FromArgb(38, 122, 84);
+        private static readonly Color AmberBack = Color.FromArgb(150, 110, 42);
+        private static readonly Color NeutralBack = Color.FromArgb(45, 55, 72);
+        private static readonly Color RedBack = Color.FromArgb(150, 62, 52);
+        private static readonly Color DisabledBack = Color.FromArgb(33, 38, 46);
+        private static readonly Color DisabledInk = Color.FromArgb(110, 120, 132);
+
         private const int Port = InstanceOps.DefaultPort;
         private const string HealthUrl = "http://127.0.0.1:8791/health";
 
@@ -42,6 +51,8 @@ namespace MerlinRouterSandbox.Desktop
         private readonly LinkLabel applianceLink;
         private readonly Label applianceEnv;
         private readonly Label ovaLabel;
+        private readonly Label imageLabel;
+        private readonly ToolTip tips;
 
         private readonly ListView diskList;
         private readonly Button refreshDisksButton;
@@ -179,7 +190,7 @@ namespace MerlinRouterSandbox.Desktop
             hostGrid.Controls.Add(hostIntro, 0, 0);
 
             FlowLayoutPanel hostActions = NewActionRow();
-            hostButton = MakeButton("Host on this computer", Accent, 220);
+            hostButton = MakeButton("Host on this computer", AccentBack, 220);
             hostButton.Click += delegate { HostOnThisComputer(); };
             hostActions.Controls.Add(hostButton);
             hostGrid.Controls.Add(hostActions, 0, 1);
@@ -209,14 +220,14 @@ namespace MerlinRouterSandbox.Desktop
             ovaLabel = NewPlainLabel("Appliance file: checking");
             applianceGrid.Controls.Add(ovaLabel, 0, 1);
 
-            Label imageLabel = NewPlainLabel("Disk images: checking");
+            imageLabel = NewPlainLabel("Disk images: checking");
             applianceGrid.Controls.Add(imageLabel, 0, 2);
 
             FlowLayoutPanel applianceActions = NewActionRow();
-            vboxButton = MakeButton("Import into VirtualBox", Accent, 210);
+            vboxButton = MakeButton("Import into VirtualBox", AccentBack, 210);
             vboxButton.Click += delegate { ImportIntoVirtualBox(); };
             applianceActions.Controls.Add(vboxButton);
-            vmwareButton = MakeButton("Import into VMware", Color.FromArgb(110, 76, 196), 200);
+            vmwareButton = MakeButton("Import into VMware", PurpleBack, 200);
             vmwareButton.Click += delegate { ImportIntoVmware(); };
             applianceActions.Controls.Add(vmwareButton);
             applianceGrid.Controls.Add(applianceActions, 0, 3);
@@ -263,7 +274,7 @@ namespace MerlinRouterSandbox.Desktop
             flashGrid.Controls.Add(diskList, 0, 1);
 
             FlowLayoutPanel imageRow = NewActionRow();
-            refreshDisksButton = MakeButton("Refresh disks", Color.FromArgb(45, 55, 72), 130);
+            refreshDisksButton = MakeButton("Refresh disks", NeutralBack, 130);
             refreshDisksButton.Click += delegate { RefreshDisks(); };
             imageRow.Controls.Add(refreshDisksButton);
 
@@ -322,7 +333,7 @@ namespace MerlinRouterSandbox.Desktop
             flashGrid.Controls.Add(confirmRow, 0, 4);
 
             FlowLayoutPanel flashActions = NewActionRow();
-            flashButton = MakeButton("Flash and verify", Color.FromArgb(150, 62, 52), 200);
+            flashButton = MakeButton("Flash and verify", RedBack, 200);
             flashButton.Click += delegate { FlashSelectedDisk(); };
             flashActions.Controls.Add(flashButton);
             flashGrid.Controls.Add(flashActions, 0, 5);
@@ -357,27 +368,27 @@ namespace MerlinRouterSandbox.Desktop
             instanceGrid.Controls.Add(instanceList, 0, 0);
 
             FlowLayoutPanel instanceActions = NewActionRow();
-            startButton = MakeButton("Start", Color.FromArgb(38, 122, 84), 90);
+            startButton = MakeButton("Start", GreenBack, 90);
             startButton.Click += delegate { StartSelectedInstance(); };
             instanceActions.Controls.Add(startButton);
 
-            stopButton = MakeButton("Stop", Color.FromArgb(150, 110, 42), 90);
+            stopButton = MakeButton("Stop", AmberBack, 90);
             stopButton.Click += delegate { StopSelectedInstance(); };
             instanceActions.Controls.Add(stopButton);
 
-            openButton = MakeButton("Open", Color.FromArgb(45, 55, 72), 90);
+            openButton = MakeButton("Open", NeutralBack, 90);
             openButton.Click += delegate { OpenSelectedInstance(); };
             instanceActions.Controls.Add(openButton);
 
-            copyButton = MakeButton("Copy link", Color.FromArgb(45, 55, 72), 100);
+            copyButton = MakeButton("Copy link", NeutralBack, 100);
             copyButton.Click += delegate { CopySelectedLink(); };
             instanceActions.Controls.Add(copyButton);
 
-            removeButton = MakeButton("Remove", Color.FromArgb(150, 62, 52), 100);
+            removeButton = MakeButton("Remove", RedBack, 100);
             removeButton.Click += delegate { RemoveSelectedInstance(); };
             instanceActions.Controls.Add(removeButton);
 
-            Button refreshInstances = MakeButton("Refresh", Color.FromArgb(45, 55, 72), 90);
+            Button refreshInstances = MakeButton("Refresh", NeutralBack, 90);
             refreshInstances.Click += delegate { RefreshInstances(); };
             instanceActions.Controls.Add(refreshInstances);
             instanceGrid.Controls.Add(instanceActions, 0, 1);
@@ -442,6 +453,10 @@ namespace MerlinRouterSandbox.Desktop
 
             Controls.Add(root);
 
+            tips = new ToolTip();
+            tips.AutoPopDelay = 20000;
+            tips.InitialDelay = 300;
+            tips.ReshowDelay = 100;
             log = new LogSink(output);
             log.Write("Ready. Actions run from " + (repoRoot ?? "an unknown repository"), Dim, false);
 
@@ -702,6 +717,9 @@ namespace MerlinRouterSandbox.Desktop
             arm.Path = Path.Combine(dist, "merlin-router-sandbox-arm64.img");
             imageBox.Items.Add(arm);
 
+            imageLabel.Text = "Disk images: x86_64 " + (File.Exists(x64.Path) ? "present" : "missing") +
+                              ", arm64 " + (File.Exists(arm.Path) ? "present" : "missing");
+
             for (int i = 0; i < imageBox.Items.Count; i++)
             {
                 ImageChoice choice = (ImageChoice)imageBox.Items[i];
@@ -751,39 +769,76 @@ namespace MerlinRouterSandbox.Desktop
             ApplyAvailability();
         }
 
+        private void SetActionState(Button button, bool available, Color back, string reason)
+        {
+            bool enabled = !busy && available;
+            button.Enabled = enabled;
+            button.BackColor = enabled ? back : DisabledBack;
+            button.ForeColor = enabled ? Color.White : DisabledInk;
+            if (tips != null)
+            {
+                string tip = enabled ? string.Empty : (busy ? "An action is already running." : (reason ?? string.Empty));
+                tips.SetToolTip(button, tip);
+            }
+        }
+
         private void ApplyAvailability()
         {
             bool known = repoRoot != null;
-            hostButton.Enabled = !busy && known && composePresent && dockerDetail != null;
-            vboxButton.Enabled = !busy && known && ovaPresent && vboxPath != null;
-            vmwareButton.Enabled = !busy && known && ovaPresent && ovftoolPath != null && vmrunPath != null;
-            refreshDisksButton.Enabled = !busy;
-            flashButton.Enabled = !busy && CanFlash();
+            SetActionState(hostButton, known && composePresent && dockerDetail != null, AccentBack,
+                composePresent ? "The Docker CLI was not found on PATH." : "compose.yaml is not present in the repository.");
+            SetActionState(vboxButton, known && ovaPresent && vboxPath != null, AccentBack,
+                vboxPath == null ? "VBoxManage was not found, so VirtualBox import is unavailable." : "The appliance file is missing: " + ApplianceOva());
+            SetActionState(vmwareButton, known && ovaPresent && ovftoolPath != null && vmrunPath != null, PurpleBack,
+                (ovftoolPath == null || vmrunPath == null) ? "VMware import needs both ovftool and vmrun." : "The appliance file is missing: " + ApplianceOva());
+            SetActionState(refreshDisksButton, true, NeutralBack, string.Empty);
+
+            string flashReason;
+            SetActionState(flashButton, FlashReady(out flashReason), RedBack, flashReason);
 
             InstanceRecord selected = SelectedInstance();
-            startButton.Enabled = !busy && selected != null;
-            stopButton.Enabled = !busy && selected != null;
-            openButton.Enabled = !busy && selected != null && !string.IsNullOrEmpty(selected.Url);
-            copyButton.Enabled = !busy && selected != null && !string.IsNullOrEmpty(selected.Url);
-            removeButton.Enabled = !busy && selected != null;
+            SetActionState(startButton, selected != null, GreenBack, "Select an instance first.");
+            SetActionState(stopButton, selected != null, AmberBack, "Select an instance first.");
+            SetActionState(openButton, selected != null && !string.IsNullOrEmpty(selected.Url), NeutralBack,
+                selected == null ? "Select an instance first." : "This instance has no recorded URL.");
+            SetActionState(copyButton, selected != null && !string.IsNullOrEmpty(selected.Url), NeutralBack,
+                selected == null ? "Select an instance first." : "This instance has no recorded URL.");
+            SetActionState(removeButton, selected != null, RedBack, "Select an instance first.");
         }
 
-        private bool CanFlash()
+        private bool FlashReady(out string reason)
         {
-            if (repoRoot == null) return false;
+            reason = string.Empty;
+            if (repoRoot == null) { reason = "The repository root was not found."; return false; }
             ImageChoice choice = imageBox.SelectedItem as ImageChoice;
-            if (choice == null || !File.Exists(choice.Path)) return false;
+            if (choice == null) { reason = "Choose an image."; return false; }
+            if (!File.Exists(choice.Path)) { reason = "The image is missing: " + choice.Path; return false; }
 
             int number;
-            if (!int.TryParse(diskNumberBox.Text.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out number)) return false;
-            if (!string.Equals(confirmBox.Text, "ERASE", StringComparison.Ordinal)) return false;
+            if (!int.TryParse(diskNumberBox.Text.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out number))
+            {
+                reason = "Type the disk number from the list.";
+                return false;
+            }
 
+            DiskInfo disk = null;
             List<DiskInfo> disks = Disks.Removable();
             for (int i = 0; i < disks.Count; i++)
             {
-                if (disks[i].Index == number) return true;
+                if (disks[i].Index == number) disk = disks[i];
             }
-            return false;
+            if (disk == null) { reason = "Disk " + number.ToString() + " is not a removable disk in the list."; return false; }
+            if (!string.Equals(confirmBox.Text, "ERASE", StringComparison.Ordinal))
+            {
+                reason = "Type ERASE to confirm that everything on the disk is erased.";
+                return false;
+            }
+            if (new FileInfo(choice.Path).Length > disk.Size)
+            {
+                reason = "The image is larger than disk " + number.ToString() + ".";
+                return false;
+            }
+            return true;
         }
 
         private void HostOnThisComputer()
@@ -1405,6 +1460,13 @@ namespace MerlinRouterSandbox.Desktop
             if (link == applianceLink) applianceUrl = url;
         }
 
+        public int TabCount { get { return tabs.TabPages.Count; } }
+
+        public void SelectTab(int index)
+        {
+            if (index >= 0 && index < tabs.TabPages.Count) tabs.SelectedIndex = index;
+        }
+
         public string ProbeReport()
         {
             StringBuilder report = new StringBuilder();
@@ -1435,4 +1497,6 @@ namespace MerlinRouterSandbox.Desktop
         }
     }
 }
+
+
 

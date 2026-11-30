@@ -29,8 +29,15 @@ jobs:
 
       - name: Build the image
         env:
+          # libguestfs 1.52 tries passt for user networking, which cannot start on
+          # these runners. The docker bridge is already present, so point the guest
+          # network there and keep the build off passt.
           LIBGUESTFS_BACKEND: direct
-        run: sudo -E ARCH=amd64 ./appliance/build-appliance.sh
+          LIBGUESTFS_BACKEND_SETTINGS: network_bridge=docker0
+          LIBGUESTFS_HV: qemu-system-x86_64
+        run: |
+          ip link show docker0 >/dev/null 2>&1 || sudo ip link add docker0 type bridge
+          sudo -E ARCH=amd64 ./appliance/build-appliance.sh
 
       - name: Record the artifacts
         run: |

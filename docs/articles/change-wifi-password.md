@@ -30,13 +30,24 @@ number:
 
 Guest networks add a dot and a slot number: `wl1.1_ssid`, `wl1.1_wpa_psk`,
 `wl1.1_auth_mode_x`, `wl1.1_ap_isolate`. Each radio has three guest slots (`wl0.1` to `wl0.3`, and
-so on). A radio only appears in the sandbox when its keys exist, which is why a freshly reset
-sandbox can look like it has no wireless at all.
+so on). A radio only appears in the sandbox when its keys exist, so a settings map without the `wl*`
+keys shows no wireless at all.
 
-The default security mode in the engine is `6`, which the interface labels WPA2/WPA3-Personal. The
-other values the sandbox understands are `0` and `1` for open, `2` for WPA2-Personal, `3` for
-WPA/WPA2-Personal, `4` for WPA2-Enterprise, `5` for WPA3-Personal, `8` for WPA3-Enterprise and `9`
-for OWE.
+The firmware's defaults table sets `wl0_auth_mode_x` to `0` on every radio and provides no
+passphrase, so a fresh sandbox starts with four open networks. That is not a sandbox choice: it is
+what the table says, and it is why Overview lists four open-network warnings at boot. The mode you
+want is usually `6`, WPA2/WPA3-Personal, or `5`, WPA3-Personal. The numeric values are:
+
+| Value | Mode | Offered in the interface |
+| --- | --- | --- |
+| `0`, `1` | Open | `0` is |
+| `2` | WPA2-Personal | yes |
+| `3` | WPA/WPA2-Personal | yes |
+| `4` | WPA2-Enterprise | yes |
+| `5` | WPA3-Personal | yes |
+| `6` | WPA2/WPA3-Personal | yes |
+| `8` | WPA3-Enterprise | no, key edit only |
+| `9` | OWE | no, key edit only |
 
 ## What the sandbox will refuse
 
@@ -58,8 +69,9 @@ Validation is all or nothing per patch.
 ## The order that works
 
 1. Open **Wireless** in the sandbox.
-2. Change `wl1_wpa_psk` (5 GHz) first if most of your devices use 5 GHz. Leave the security mode at
-   `6` unless you have a reason to change it.
+2. Change `wl1_wpa_psk` (5 GHz) first if most of your devices use 5 GHz. Set the security mode to `6`
+   (WPA2/WPA3-Personal) or `5` (WPA3-Personal) in the same patch, because the factory state is `0`,
+   which is open.
 3. Change the same password on every radio you actually use. The sandbox does not synchronize them
    for you, and neither does the firmware.
 4. Watch the apply preview: it lists every changed key with its before and after value, plus any

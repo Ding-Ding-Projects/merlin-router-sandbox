@@ -51,6 +51,15 @@ namespace MerlinRouterSandbox.Desktop
             form.Show();
             UiProbe.Pump(1400);
             UiProbe.Capture(form, args[1]);
+            string directory = Path.GetDirectoryName(args[1]);
+            string baseName = Path.GetFileNameWithoutExtension(args[1]);
+            for (int tab = 1; tab < form.TabCount; tab++)
+            {
+                form.SelectTab(tab);
+                UiProbe.Pump(400);
+                UiProbe.Capture(form, Path.Combine(directory, baseName + "-tab" + tab.ToString() + ".png"));
+            }
+            form.SelectTab(0);
 
             string report = form.ProbeReport();
             Console.WriteLine(report);

@@ -214,9 +214,13 @@ Build-Companion -Label 'Deploy companion' `
 
 if ($Run) {
     Write-Step 'Starting the server'
-    $env:PORT = '8791'
-    $env:BIND_ADDRESS = '0.0.0.0'
-    Write-Info 'Command: node server/index.mjs'
+    if (-not $env:PORT) { $env:PORT = '8791' }
+    if (-not $env:BIND_ADDRESS) { $env:BIND_ADDRESS = '0.0.0.0' }
+    if (-not $env:APP_VERSION) {
+        $package = Get-Content -LiteralPath (Join-Path $root 'package.json') -Raw | ConvertFrom-Json
+        if ($package.version) { $env:APP_VERSION = [string]$package.version }
+    }
+    Write-Info ("Command: node server/index.mjs (PORT={0}, BIND_ADDRESS={1})" -f $env:PORT, $env:BIND_ADDRESS)
     Write-Info 'Press Ctrl+C to stop the server.'
     Push-Location $root
     try {
