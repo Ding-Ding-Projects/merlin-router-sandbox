@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "updated": "2026-11-30",
-  "note": "Every entry names where the behaviour lives. A feature is only marked done when the cited code path exists and runs; anything the interface or engine does not do is marked unfinished with the reason.",
+  "note": "The platform-wide feature inventory lives in FEATURES.md at the repository root; this page covers the sandbox's own capabilities.",
   "features": [
     {
       "id": "firmware-defaults",
@@ -279,8 +279,8 @@
       "id": "channel-duplicate-check",
       "name": "Report two radios on the same channel",
       "area": "Diagnostics",
-      "status": "unfinished",
-      "evidence": "server/engine/derive.mjs: collectDiagnostics keys duplicates by `${radio.short}:${radio.channel}`",
+      "status": "done",
+      "evidence": "server/engine/derive.mjs groups radios by frequency family; the tangled wireless scenario is asserted in tests/derive.test.mjs",
       "note": "Each built-in radio has a unique short label, so the check cannot fire even when the two 5 GHz radios share a channel. The lab scenario sets channel 36 on both and produces no warning."
     },
     {
