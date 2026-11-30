@@ -1,0 +1,62 @@
+name: appliance
+
+# Builds the appliance image. The first successful run is the evidence that the
+# image exists; until then the recipe in appliance/ is unproven.
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+    paths:
+      - "appliance/**"
+      - "compose.yaml"
+      - ".github/workflows/appliance.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the image tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libguestfs-tools qemu-utils
+          sudo chmod 666 /dev/kvm || true
+
+      - name: Build the image
+        env:
+          LIBGUESTFS_BACKEND: direct
+        run: sudo -E ARCH=amd64 ./appliance/build-appliance.sh
+
+      - name: Record the artifacts
+        run: |
+          set -euo pipefail
+          ls -la appliance/dist
+          sha256sum appliance/dist/* > appliance/dist/SHA256SUMS.txt
+          cat appliance/dist/SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: merlin-router-sandbox-appliance
+          path: |
+            appliance/dist/*.img
+            appliance/dist/*.qcow2
+            appliance/dist/*.ova
+            appliance/dist/SHA256SUMS.txt
+          if-no-files-found: error
+
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1 || {
+            echo "no release for ${GITHUB_REF_NAME} yet; the release workflow creates it" >&2
+            exit 1
+          }
+          gh release upload "${GITHUB_REF_NAME}" appliance/dist/* --clobber

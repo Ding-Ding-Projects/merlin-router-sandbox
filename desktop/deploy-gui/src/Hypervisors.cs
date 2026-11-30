@@ -65,7 +65,7 @@ namespace MerlinRouterSandbox.Desktop
             string[] lines = text.ToString().Split(new char[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
             for (int i = 0; i < lines.Length; i++)
             {
-                Match match = Regex.Match(lines[i], "^\s*\"([^\"]+)\"");
+                Match match = Regex.Match(lines[i], "^\\s*\"([^\"]+)\"");
                 if (match.Success) names.Add(match.Groups[1].Value);
             }
             return names;

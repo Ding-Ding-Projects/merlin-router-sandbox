@@ -39,10 +39,21 @@ namespace MerlinRouterSandbox.Desktop
         public readonly string FilePath;
         public readonly List<InstanceRecord> Items = new List<InstanceRecord>();
 
-        public InstanceStore()
+        public InstanceStore() : this(null)
         {
-            string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-            FilePath = Path.Combine(appData, "MerlinRouterSandbox", "instances.json");
+        }
+
+        public InstanceStore(string overridePath)
+        {
+            if (string.IsNullOrEmpty(overridePath))
+            {
+                string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+                FilePath = Path.Combine(appData, "MerlinRouterSandbox", "instances.json");
+            }
+            else
+            {
+                FilePath = overridePath;
+            }
             Load();
         }
 

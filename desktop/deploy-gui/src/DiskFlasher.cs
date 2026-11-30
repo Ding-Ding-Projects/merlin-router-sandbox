@@ -465,15 +465,15 @@ namespace MerlinRouterSandbox.Desktop
         // result travel through files so the parent window can show them.
         public static int Worker(string[] args)
         {
-            if (args.Length < 6)
+            if (args.Length < 5)
             {
                 return 2;
             }
             int disk;
-            if (!int.TryParse(args[2], NumberStyles.Integer, CultureInfo.InvariantCulture, out disk)) return 2;
-            string image = args[3];
-            string resultFile = args[4];
-            string progressFile = args[5];
+            if (!int.TryParse(args[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out disk)) return 2;
+            string image = args[2];
+            string resultFile = args[3];
+            string progressFile = args[4];
 
             Action<string> log = delegate(string line)
             {

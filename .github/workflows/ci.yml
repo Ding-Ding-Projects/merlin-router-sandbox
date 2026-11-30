@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run the engine and API checks
+        run: node --test tests/
+      - name: Check every module parses
+        run: |
+          set -euo pipefail
+          find server public/js -name "*.mjs" -o -name "*.js" | while read -r file; do
+            node --check "$file" || { echo "syntax error in $file"; exit 1; }
+          done
+      - name: Confirm the extracted pack is present
+        run: |
+          set -euo pipefail
+          node -e "
+            const p = require('./source-data/merlin/provenance.json');
+            if (!p.tag || !p.commit) { console.error('provenance is incomplete'); process.exit(1); }
+            console.log('pack from', p.tag, p.commit.slice(0, 12), p.counts);
+          "

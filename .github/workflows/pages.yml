@@ -1,0 +1,92 @@
+name: pages
+
+# Publishes the documentation site to GitHub Pages.
+#
+# The site is generated from site-src/ and docs/ by scripts/build-site.mjs, then
+# uploaded as a Pages artifact. Nothing is committed back to the branch.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site-src/**"
+      - "docs/**"
+      - "scripts/build-site.mjs"
+      - "scripts/build-pdf.mjs"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Generate the site
+        run: node scripts/build-site.mjs
+
+      - name: Build the phone PDF
+        run: node scripts/build-pdf.mjs
+
+      - name: Check the output exists and links resolve
+        run: |
+          set -euo pipefail
+          test -f site/index.html
+          test -f site/search.json
+          node -e "const s=require('fs').readFileSync('site/search.json','utf8');JSON.parse(s);console.log('search index ok')"
+          # Every internal href must resolve to a file that exists.
+          node - <<'NODE'
+          const { readdirSync, readFileSync, statSync, existsSync } = require("node:fs");
+          const path = require("node:path");
+          const root = "site";
+          const files = [];
+          (function walk(dir) {
+            for (const entry of readdirSync(dir, { withFileTypes: true })) {
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) walk(full);
+              else files.push(full);
+            }
+          })(root);
+          const html = files.filter((f) => f.endsWith(".html"));
+          let broken = 0;
+          for (const file of html) {
+            const body = readFileSync(file, "utf8");
+            for (const match of body.matchAll(/href="([^"]+)"/g)) {
+              const href = match[1];
+              if (/^(https?:|mailto:|#)/.test(href)) continue;
+              const target = path.normalize(path.join(path.dirname(file), href.split("#")[0]));
+              if (!existsSync(target) && !existsSync(path.join(target, "index.html"))) {
+                console.error(`broken link in ${file}: ${href}`);
+                broken += 1;
+              }
+            }
+          }
+          if (broken) process.exit(1);
+          console.log(`${html.length} pages, no broken internal links`);
+          NODE
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

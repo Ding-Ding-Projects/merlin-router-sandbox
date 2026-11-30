@@ -1,0 +1,100 @@
+name: release
+
+# Publishes a normal release for a version tag. Drafts and prereleases are never
+# produced here; a release that cannot be read back as a normal release is a
+# failure, not a partial success.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to publish, for example v0.1.0"
+        required: true
+
+permissions:
+  contents: write
+  packages: read
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Resolve the version
+        id: version
+        run: |
+          set -euo pipefail
+          if [ -n "${{ inputs.tag }}" ]; then tag="${{ inputs.tag }}"; else tag="${GITHUB_REF_NAME}"; fi
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Run the checks
+        run: node --test tests/
+
+      - name: Generate the documentation site and the phone PDF
+        run: |
+          set -euo pipefail
+          if [ -f scripts/build-site.mjs ]; then node scripts/build-site.mjs; fi
+          if [ -f scripts/build-pdf.mjs ]; then node scripts/build-pdf.mjs; fi
+
+      - name: Collect the documentation bundle
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          if [ -d site ]; then
+            tar -czf "release/merlin-router-sandbox-docs-${GITHUB_RUN_NUMBER}.tar.gz" -C site .
+          fi
+          if [ -f site/merlin-router-sandbox-docs.pdf ]; then
+            cp site/merlin-router-sandbox-docs.pdf "release/merlin-router-sandbox-docs.pdf"
+          fi
+          (cd release && sha256sum * > SHA256SUMS.txt) || true
+          ls -la release
+
+      - name: Note any missing desktop packaging
+        run: |
+          set -euo pipefail
+          if [ ! -f build-installer.bat ]; then
+            echo "::warning::build-installer.bat is not present, so no desktop installer is attached to this release"
+          fi
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag="${{ steps.version.outputs.tag }}"
+          version="${{ steps.version.outputs.version }}"
+          gh release view "$tag" >/dev/null 2>&1 && {
+            echo "a release for $tag already exists; refusing to publish a second one" >&2
+            exit 1
+          }
+          notes="Merlin Router Sandbox $version.\n\nSee CHANGELOG.md and FEATURES.md for what is finished and what is not."
+          if compgen -G "release/*" > /dev/null; then
+            gh release create "$tag" --title "Merlin Router Sandbox $version" --notes "$notes" release/*
+          else
+            gh release create "$tag" --title "Merlin Router Sandbox $version" --notes "$notes"
+          fi
+
+      - name: Read the release back
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag="${{ steps.version.outputs.tag }}"
+          gh release view "$tag" --json tagName,isDraft,isPrerelease,assets,url > release.json
+          node -e "
+            const r = require('./release.json');
+            if (r.isDraft || r.isPrerelease) { console.error('release is a draft or prerelease'); process.exit(1); }
+            if (r.tagName !== process.argv[1]) { console.error('tag mismatch'); process.exit(1); }
+            console.log('published', r.url, 'with', r.assets.length, 'assets');
+            for (const asset of r.assets) console.log(' -', asset.name, asset.size);
+          " "$tag"

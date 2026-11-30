@@ -1,0 +1,82 @@
+name: image
+
+# Builds the container-hosted form and publishes it to the GitHub Container
+# Registry. The tag is immutable per commit; `latest` follows the default branch.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "server/**"
+      - "public/**"
+      - "source-data/**"
+      - "Dockerfile"
+      - "package.json"
+      - ".github/workflows/image.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/ding-ding-projects/merlin-router-sandbox
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Sign in to the registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and load for the smoke test
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: ${{ env.IMAGE }}:ci
+          build-args: |
+            APP_VERSION=${{ github.run_number }}
+            SOURCE_REVISION=${{ github.sha }}
+            BUILD_DATE=${{ github.event.repository.updated_at }}
+
+      - name: Start the container and check it answers
+        run: |
+          set -euo pipefail
+          docker run -d --name sandbox -p 8791:8791 "$IMAGE:ci"
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8791/health > /tmp/health.json; then
+              cat /tmp/health.json
+              echo
+              test "$(cat /tmp/health.json | grep -o '"ok":true')" = '"ok":true'
+              docker rm -f sandbox
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "the container never answered its health check" >&2
+          docker logs sandbox >&2
+          docker rm -f sandbox
+          exit 1
+
+      - name: Publish the image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:${{ github.sha }}
+            ${{ env.IMAGE }}:latest
+          build-args: |
+            APP_VERSION=${{ github.run_number }}
+            SOURCE_REVISION=${{ github.sha }}
+            BUILD_DATE=${{ github.event.repository.updated_at }}

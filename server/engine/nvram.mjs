@@ -51,7 +51,7 @@ export function loadEnglishStrings() {
 export function evaluateCondition(expression, symbols, numbers = {}) {
   if (!expression) return { value: true, unresolved: [] };
   const unresolved = [];
-  const tokens = expression.match(/defined\s*\(\s*[A-Za-z0-9_]+\s*\)|[A-Za-z_][A-Za-z0-9_]*|\d+|==|!=|>=|<=|&&|\|\||[!()<>]/g);
+  const tokens = expression.match(/[A-Za-z_][A-Za-z0-9_]*|\d+|==|!=|>=|<=|&&|\|\||[!()<>]/g);
   if (!tokens) return { value: false, unresolved: [expression] };
   let index = 0;
 
@@ -291,14 +291,16 @@ export function validateValue(name, value) {
   }
 
   const key = name.toLowerCase();
-  const ipv4Keys = /(^|_)(ipaddr|ip|gateway|dns|start|end|netmask|from|to|remote|local|server|client|router|ap_ip|lan_ip|pool_start|pool_end)$/;
-  if (ipv4Keys.test(key) && !/(enable|mode|x)$/.test(key) && text !== "") {
-    if (/(netmask)$/.test(key)) {
-      if (!isMask(text) && text !== "255.255.255.0") {
+  // Several firmware keys end in a word that looks like an address ("_client",
+  // "_router", "_local") but holds a flag. Address checking therefore needs an
+  // explicit shape: an address suffix, and a value that contains a dot.
+  const addressSuffix = /(_ipaddr|_ip|_gateway|_netmask|_dns1|_dns2|_dns_x|_dns|_pool_start|_pool_end|_ap_ip|_lan_ip|_start|_end)$/;
+  const looksLikeFlag = /^(0|1|-1)$/.test(text);
+  if (addressSuffix.test(key) && text !== "" && !looksLikeFlag) {
+    if (/_netmask$/.test(key)) {
+      if (!isMask(text)) {
         return { ok: false, error: "Enter a valid subnet mask such as 255.255.255.0." };
       }
-    } else if (/(dns|domain)$/.test(key) && !isIpv4(text)) {
-      return { ok: false, error: "Enter a valid IPv4 address." };
     } else if (!isIpv4(text)) {
       return { ok: false, error: "Enter a valid IPv4 address." };
     }
