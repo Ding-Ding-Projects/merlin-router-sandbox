@@ -19,3 +19,13 @@ First build.
   wording files, action sounds, a motion editor, density and accent choices.
 - Added the container definition, compose file, interactive setup command and host launcher.
 - Added the appliance image build definition and the release workflow for it.
+- Added the documentation site with 13 articles, 6 wiki pages, a feature status page, a search
+  index with a regex builder, and a 73 page phone PDF with a tappable contents and internal links.
+- Added the Windows build entrypoints and two desktop companions: one that runs Build, Build and
+  run, and Build installer with streamed output, one that hosts the container, imports an appliance
+  and manages instances.
+- Added a Squirrel.Windows package (2.0.1) plus a reproducible unsigned bundle, with the installer
+  installed and uninstalled during verification.
+- Added a three step first-run tour, bulk device actions, inline setting explanations, preference
+  export and import, and replacement and saved patterns in the regex builder.
+- Fixed the duplicate channel diagnostic, which keyed on a per-band label and could never fire.
