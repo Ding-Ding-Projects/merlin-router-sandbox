@@ -60,7 +60,7 @@
   --line-2: rgb(255 255 255 / 13%);
   --ink: #eef2f8;
   --ink-2: #a8b3c4;
-  --ink-3: #6e7b8f;
+  --ink-3: #8492a8;
 
   --shadow-1: 0 1px 0 rgb(255 255 255 / 5%) inset, 0 12px 30px -18px rgb(0 0 0 / 80%);
   --shadow-2: 0 1px 0 rgb(255 255 255 / 6%) inset, 0 30px 60px -30px rgb(0 0 0 / 85%);
@@ -96,7 +96,7 @@
   --line-2: rgb(9 20 40 / 16%);
   --ink: #0c1420;
   --ink-2: #48607c;
-  --ink-3: #7688a0;
+  --ink-3: #5f718a;
 
   --shadow-1: 0 1px 0 rgb(255 255 255 / 70%) inset, 0 10px 26px -18px rgb(12 20 32 / 35%);
   --shadow-2: 0 1px 0 rgb(255 255 255 / 80%) inset, 0 26px 50px -30px rgb(12 20 32 / 30%);
