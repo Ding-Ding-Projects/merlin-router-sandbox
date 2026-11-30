@@ -25,10 +25,27 @@ Verified in the hui:
 - The documentation site is live at https://ding-ding-projects.github.io/merlin-router-sandbox/ and
   the repository homepage points at it.
 
+- `v0.1.0` is published as a normal release with the docs bundle, the 363 KB PDF, the Squirrel
+  installer, the unsigned fallback and both checksum files.
+- The Windows build entrypoints run to exit 0, the checks pass at 49, and the two desktop
+  companions were captured and driven off screen.
+
 Written but not verified here:
 
 - `host.bat` and `deploy/host.mjs`: no Docker daemon was running on the build machine, so the local
   launcher and the LAN address it prints are unproven.
+
+## The appliance blocker
+
+Three workflows attempted it. The base image downloads and verifies, then libguestfs stops:
+
+```
+virt-customize: error: libguestfs error: passt exited with status 1
+```
+
+Tried: the docker bridge for the guest network, an explicit hypervisor, and installing the `passt`
+package. The user network helper still exits. The next move is a Linux host where libguestfs
+networking works, or a hand-built rootfs with `debootstrap` and no libguestfs at all.
 - `appliance/` and its workflow. No appliance image has been produced.
 - `desktop/`, `build.bat`, `build-installer.bat`. Built in a separate lane; see that lane's
   report in `desktop/README.md` and `updater/README.md`.

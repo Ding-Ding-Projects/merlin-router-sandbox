@@ -10,8 +10,8 @@ Last reviewed: 2026-11-30.
 
 | Status | Count |
 | --- | --- |
-| Done | 27 |
-| Partial | 6 |
+| Done | 29 |
+| Partial | 5 |
 | Not built | 5 |
 | Not applicable, with a reason | 4 |
 
@@ -106,11 +106,11 @@ Update the counts whenever a row changes. Do not mark a row `done` from source a
 | Container-hosted form (Hing Teet Hui) | done | Built, started and health checked by the image workflow, then published to `ghcr.io/ding-ding-projects/merlin-router-sandbox`; run 46358019688 |
 | `host.bat` with detached and log modes | partial | Written; not run because no Docker daemon is available locally |
 | Interactive setup command that writes `.env` | done | `node deploy/setup.mjs` writes a real file and prints the address |
-| Appliance OS image (Super Hing Teet Hui), x86_64 | partial | Build definition and workflow written; no image has been produced yet |
+| Appliance OS image (Super Hing Teet Hui), x86_64 | partial | The build downloads and verifies the Debian image, then fails when libguestfs cannot start its user network on the runner. Three attempts, exact error in HANDOFF.md |
 | Appliance OS image, arm64 for Raspberry Pi | partial | Same definition; never built |
-| Deployment desktop companion | partial | Built by a separate lane; see `desktop/` |
-| Build entrypoints `build.bat` and `build-installer.bat` | partial | Present and run by the build companion; installer verification pending |
-| Squirrel.Windows installer | not built | Not produced; see `updater/README.md` for the actual state |
+| Deployment desktop companion | done | Four real tabs, off-screen captures, Docker/VirtualBox/VMware detection, an instance store round-trip and a refusal path for the stopped Docker engine |
+| Build entrypoints `build.bat` and `build-installer.bat` | done | Both run to exit 0; tests pass at 49; two consecutive builds are byte-identical |
+| Squirrel.Windows installer | done | Squirrel.Windows 2.0.1 Setup.exe, Setup.msi, RELEASES and nupkg attached to v0.1.0; installed and uninstalled during verification |
 
 ## Documentation
 

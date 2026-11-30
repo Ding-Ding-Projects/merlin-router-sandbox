@@ -22,7 +22,7 @@
 ## Next
 
 - [x] Build, start and health check the container image in the image workflow, and publish it to the registry
-- [ ] Produce the appliance image for x86_64 and arm64, boot it, and record the health check
+- [ ] Produce the appliance image for x86_64 and arm64, boot it, and record the health check (blocked: libguestfs user networking, see HANDOFF.md)
 - [ ] Add the Minecraft server creator and manager surface
 - [ ] Vendor dockview for split panes and saved layouts
 - [ ] Extend the regex builder to RegexBuddy parity: comparison, conversion, collections, file grep
@@ -40,6 +40,6 @@
 ## Known gaps
 
 - The container image is built and health checked in the workflow, but no LAN address has been recorded from a host running it.
-- The appliance image is defined and wired to a workflow but no image exists yet.
+- The appliance image is defined and wired to a workflow, but libguestfs cannot start its user network on the runner, so no image exists yet.
 - The GitHub wiki has not been created; its pages live inside the deployed site and are staged in `docs/wiki/pending/`.
 - The Squirrel.Windows installer was not produced.
