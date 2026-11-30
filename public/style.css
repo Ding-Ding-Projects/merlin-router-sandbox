@@ -1315,3 +1315,50 @@ dialog::backdrop { background: rgb(3 6 10 / 62%); backdrop-filter: blur(8px); }
 
 .node__glyph { font-size: 20px; line-height: 1; filter: saturate(0.85); }
 .node--off .node__glyph { opacity: 0.5; }
+
+/* ------------------------------------------------------------------ help */
+
+.info { position: relative; display: inline-flex; margin-left: 6px; }
+.info__button {
+  width: 17px; height: 17px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  background: none;
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-style: italic;
+  cursor: pointer;
+  padding: 0;
+}
+.info__button:hover, .info__button[aria-expanded="true"] { color: var(--accent); border-color: var(--accent-line); }
+.info__bubble {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 300px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-2);
+  background: var(--bg-2);
+  color: var(--ink-2);
+  font-size: var(--t-1);
+  line-height: 1.45;
+  font-weight: 400;
+  box-shadow: var(--shadow-2);
+  z-index: 30;
+}
+
+.saved-patterns { display: flex; flex-wrap: wrap; gap: 6px; }
+.saved-pattern { display: inline-flex; align-items: center; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--bg-2); overflow: hidden; }
+.saved-pattern__load { border: 0; background: none; color: var(--ink-2); font-family: var(--font-mono); font-size: var(--t-0); padding: 4px 10px; cursor: pointer; }
+.saved-pattern__load:hover { color: var(--accent); }
+.saved-pattern__remove { border: 0; background: none; color: var(--ink-3); padding: 4px 8px; cursor: pointer; }
+.saved-pattern__remove:hover { color: var(--bad); }
+
+/* A bulk bar sits beside the staged-edit bar, so it keeps the same shape but its
+   own accent so the two are never confused. */
+.bulkbar { border-color: color-mix(in oklab, var(--warn) 55%, transparent); box-shadow: var(--shadow-2), 0 0 40px -20px var(--warn); }

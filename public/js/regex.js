@@ -71,6 +71,20 @@ export function matchAll(regex, text, { budgetMs = 40, limit = 200 } = {}) {
   return { matches, truncated: false, timedOut: false };
 }
 
+const SAVED_KEY = "merlin-sandbox.patterns.v1";
+
+function readSaved() {
+  try {
+    return JSON.parse(localStorage.getItem(SAVED_KEY) ?? "[]");
+  } catch {
+    return [];
+  }
+}
+
+function writeSaved(list) {
+  localStorage.setItem(SAVED_KEY, JSON.stringify(list.slice(0, 40)));
+}
+
 export function createRegexBuilder({ id, getQuery, onPattern, onFlags, onMode, initialPattern = "", initialFlags = "gi" }) {
   const pattern = h("input", {
     type: "text",
@@ -125,6 +139,94 @@ export function createRegexBuilder({ id, getQuery, onPattern, onFlags, onMode, i
       value === "plain" ? "Plain" : "Regex",
     ),
   );
+
+  const replaceInput = h("input", {
+    type: "text",
+    placeholder: "Replacement, for example $1 or a name",
+    "aria-label": "Replacement text",
+    spellcheck: "false",
+  });
+  const replaceOut = h("div", { class: "regex__matches", "aria-live": "off" });
+  const savedList = h("div", { class: "saved-patterns" });
+  const copyStatus = h("span", { class: "regex__status" });
+
+  function currentSample() {
+    return getQuery?.() ?? "";
+  }
+
+  function renderReplace() {
+    const compiled = compile(pattern.value, flags);
+    if (!compiled.ok || !compiled.regex || !replaceInput.value) {
+      replaceOut.textContent = "";
+      return;
+    }
+    try {
+      const sample = currentSample();
+      const replaced = sample.replace(compiled.regex, replaceInput.value);
+      replaceOut.textContent = replaced.slice(0, 400);
+    } catch (error) {
+      replaceOut.textContent = String(error.message);
+    }
+  }
+
+  function renderSaved() {
+    const list = readSaved();
+    savedList.replaceChildren(
+      ...(list.length
+        ? list.map((entry) =>
+            h(
+              "span",
+              { class: "saved-pattern" },
+              h(
+                "button",
+                {
+                  type: "button",
+                  class: "saved-pattern__load",
+                  title: "Load this pattern",
+                  onclick: () => {
+                    pattern.value = entry.pattern;
+                    flags = entry.flags;
+                    for (const [flag, button] of flagButtons) {
+                      button.setAttribute("aria-pressed", String(flags.includes(flag)));
+                    }
+                    update();
+                  },
+                },
+                entry.pattern,
+              ),
+              h(
+                "button",
+                {
+                  type: "button",
+                  class: "saved-pattern__remove",
+                  "aria-label": `Remove ${entry.pattern}`,
+                  onclick: () => {
+                    writeSaved(readSaved().filter((item) => item.pattern !== entry.pattern));
+                    renderSaved();
+                  },
+                },
+                "×",
+              ),
+            ),
+          )
+        : [h("span", { class: "faint" }, "No saved patterns yet.")]),
+    );
+  }
+
+  function copy(text, label) {
+    navigator.clipboard
+      ?.writeText(text)
+      .then(() => {
+        copyStatus.textContent = `${label} copied.`;
+        copyStatus.className = "regex__status is-ok";
+      })
+      .catch(() => {
+        copyStatus.textContent = "The clipboard is not available here.";
+        copyStatus.className = "regex__status is-bad";
+      });
+  }
+
+  replaceInput.addEventListener("input", renderReplace);
 
   const tokens = h(
     "details",
@@ -200,10 +302,69 @@ export function createRegexBuilder({ id, getQuery, onPattern, onFlags, onMode, i
     h("div", { class: "regex__row" }, pattern),
     status,
     preview,
+    h(
+      "details",
+      { class: "regex__tokens" },
+      h("summary", {}, "Replace and reuse"),
+      h(
+        "div",
+        { class: "stack--tight", style: { paddingTop: "8px" } },
+        replaceInput,
+        replaceOut,
+        h(
+          "div",
+          { class: "regex__row" },
+          h(
+            "button",
+            {
+              type: "button",
+              class: "btn btn--sm",
+              onclick: () => {
+                writeSaved([{ pattern: pattern.value, flags }, ...readSaved().filter((entry) => entry.pattern !== pattern.value)]);
+                renderSaved();
+                copyStatus.textContent = "Pattern saved in this browser.";
+                copyStatus.className = "regex__status is-ok";
+              },
+            },
+            "Save pattern",
+          ),
+          h(
+            "button",
+            {
+              type: "button",
+              class: "btn btn--ghost btn--sm",
+              onclick: () => copy(`/${pattern.value}/${flags}`, "Pattern"),
+            },
+            "Copy pattern",
+          ),
+          h(
+            "button",
+            {
+              type: "button",
+              class: "btn btn--ghost btn--sm",
+              onclick: () => copy(`new RegExp(${JSON.stringify(pattern.value)}, ${JSON.stringify(flags)})`, "JavaScript"),
+            },
+            "Copy as JavaScript",
+          ),
+          h(
+            "button",
+            {
+              type: "button",
+              class: "btn btn--ghost btn--sm",
+              onclick: () => copy(`re.compile(r${JSON.stringify(pattern.value)})`, "Python"),
+            },
+            "Copy as Python",
+          ),
+          copyStatus,
+        ),
+        savedList,
+      ),
+    ),
     tokens,
   );
 
   pattern.disabled = true;
+  renderSaved();
 
   return {
     root,

@@ -13,6 +13,8 @@ namespace MerlinRouterSandbox.Desktop
         [STAThread]
         public static int Main(string[] args)
         {
+            if (SquirrelLifecycle.ShouldExit(args)) return 0;
+
             if (args.Length >= 1 && args[0] == "--flash")
             {
                 return DiskFlasher.Worker(args);

@@ -505,9 +505,24 @@ namespace MerlinRouterSandbox.Desktop
         }
     }
 
-    public static class Elevation
+    public static class SquirrelLifecycle
     {
-        public static bool IsElevated()
+        // Squirrel.Windows passes lifecycle arguments such as --squirrel-install
+        // and --squirrel-firstrun. The companions exit quietly for those, so an
+        // install or an update never forces a window open.
+        public static bool ShouldExit(string[] args)
+        {
+            if (args == null) return false;
+            for (int i = 0; i < args.Length; i++)
+            {
+                if (args[i] != null && args[i].StartsWith("--squirrel-", StringComparison.OrdinalIgnoreCase)) return true;
+            }
+            return false;
+        }
+    }
+
+    public static class Elevation
+    {        public static bool IsElevated()
         {
             try
             {

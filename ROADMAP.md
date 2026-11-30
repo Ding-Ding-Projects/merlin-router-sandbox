@@ -26,8 +26,8 @@
 - [ ] Add the Minecraft server creator and manager surface
 - [ ] Vendor dockview for split panes and saved layouts
 - [ ] Extend the regex builder to RegexBuddy parity: comparison, conversion, collections, file grep
-- [ ] Add a bulk-action surface for devices
-- [ ] Add preference export and import
+- [x] Add a bulk-action surface for devices
+- [x] Add preference export and import
 - [ ] Verify the 360 px layout on every view and record it
 
 ## Deliberately out of scope

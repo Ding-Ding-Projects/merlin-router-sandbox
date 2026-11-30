@@ -14,7 +14,7 @@ import { createRegexBuilder, compile, matchAll } from "../regex.js";
 import { sound } from "../sound.js";
 import { applyWording, currentWording, restoreWording, validateWording, celebrate } from "../vocab.js";
 import { FUNNY_LABELS, line } from "../voice.js";
-import { panel } from "./form.js";
+import { info, panel } from "./form.js";
 
 export default {
   id: "settings",
@@ -321,7 +321,12 @@ export default {
           h(
             "label",
             { class: "field" },
-            h("span", {}, t("app.density")),
+            h(
+              "span",
+              {},
+              t("app.density"),
+              info("Dense removes about a sixth of the vertical spacing. Nothing is hidden, only tightened."),
+            ),
             h(
               "select",
               {
@@ -392,6 +397,61 @@ export default {
               class: "btn btn--ghost btn--sm",
               type: "button",
               onclick: () => {
+                const payload = {
+                  kind: "merlin-router-sandbox-preferences",
+                  version: 1,
+                  prefs: getPrefs(),
+                  wording: currentWording() ?? {},
+                };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+                const link = document.createElement("a");
+                link.href = URL.createObjectURL(blob);
+                link.download = "merlin-sandbox-preferences.json";
+                link.click();
+                URL.revokeObjectURL(link.href);
+              },
+            },
+            "Export preferences",
+          ),
+          h(
+            "label",
+            { class: "btn btn--ghost btn--sm", style: { cursor: "pointer" } },
+            "Import preferences",
+            h("input", {
+              type: "file",
+              accept: "application/json,.json",
+              style: { display: "none" },
+              onchange: async (event) => {
+                const chosen = event.target.files?.[0];
+                if (!chosen) return;
+                try {
+                  const parsed = JSON.parse(await chosen.text());
+                  if (parsed.kind !== "merlin-router-sandbox-preferences" || !parsed.prefs) {
+                    throw new Error("That file is not a preferences export.");
+                  }
+                  setPref(parsed.prefs);
+                  if (parsed.wording && Object.keys(parsed.wording).length) {
+                    applyWording(parsed.wording, { silent: true });
+                  }
+                  applyTheme();
+                  setLanguage(parsed.prefs.language ?? "en");
+                  refresh({ nav: true });
+                  toast("Preferences imported.", { tone: "ok" });
+                } catch (error) {
+                  sound.failed();
+                  toast(error.message, { tone: "bad" });
+                } finally {
+                  event.target.value = "";
+                }
+              },
+            }),
+          ),
+          h(
+            "button",
+            {
+              class: "btn btn--ghost btn--sm",
+              type: "button",
+              onclick: () => {
                 resetPrefs();
                 applyTheme();
                 setLanguage("en");
@@ -426,7 +486,16 @@ export default {
         ),
         h("p", { class: "muted", "aria-live": "polite" }, line("diagnostics.clear")),
       ),
-      panel(t("settings.motion"), "Every kind can be tuned, and reduced-motion overrides all of it.", motionHost),
+      panel(
+        t("settings.motion"),
+        "Every kind can be tuned, and reduced-motion overrides all of it.",
+        h(
+          "p",
+          { class: "faint" },
+          "The operating system preference always wins. If it asks for reduced motion, the switches here cannot re-enable it.",
+        ),
+        motionHost,
+      ),
       panel(
         t("settings.sounds"),
         t("settings.soundsHelp"),

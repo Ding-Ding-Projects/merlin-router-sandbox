@@ -193,7 +193,33 @@ export function createEditor({ getState, refresh }) {
 }
 
 // A labelled input bound to one NVRAM key.
-export function field({ key, label, value, type = "text", help, placeholder, options, onChange, disabled }) {
+// A small help bubble beside a label. It is a real button so it reaches the help
+// text by keyboard, and the text is always present in the accessibility tree.
+export function info(text) {
+  const id = `info-${Math.random().toString(36).slice(2, 9)}`;
+  const bubble = h("span", { class: "info__bubble", id, role: "note", hidden: true }, text);
+  const button = h(
+    "button",
+    {
+      class: "info__button",
+      type: "button",
+      "aria-label": "More about this setting",
+      "aria-expanded": "false",
+      "aria-controls": id,
+      onclick: (event) => {
+        event.preventDefault();
+        const open = bubble.hidden;
+        bubble.hidden = !open;
+        button.setAttribute("aria-expanded", String(open));
+        button.closest(".field")?.classList.toggle("is-explained", open);
+      },
+    },
+    "i",
+  );
+  return h("span", { class: "info" }, button, bubble);
+}
+
+export function field({ key, label, value, type = "text", help, placeholder, options, onChange, disabled, explain }) {
   let control;
   if (options) {
     control = h(
@@ -222,7 +248,7 @@ export function field({ key, label, value, type = "text", help, placeholder, opt
   return h(
     "label",
     { class: "field", for: `f-${key}` },
-    h("span", {}, label),
+    h("span", {}, label, explain ? info(explain) : null),
     control,
     help ? h("small", {}, help) : null,
   );

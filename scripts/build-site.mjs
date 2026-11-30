@@ -4,7 +4,7 @@
 // No dependencies, no network, no timestamp: the same input always produces the
 // same bytes. Everything is escaped; the only trusted HTML is site-src/home.html.
 
-import { copyFile, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -567,7 +567,7 @@ function tocMarkup(headings) {
 
 function featureChip(status) {
   const done = status === "done";
-  return `<span class="chip chip--${done ? "done" : "unfinished"}">${done ? "Built" : "Not built"}</span>`;
+  return `<span class="chip chip--${done ? "done" : "unfinished"}" data-i18n="${done ? "features.statusDone" : "features.statusUnfinished"}">${done ? "Built" : "Not built"}</span>`;
 }
 
 function featureCounts(features) {
@@ -595,7 +595,7 @@ function featuresPage(site, base) {
       <thead><tr><th>Feature</th><th>Status</th><th>Evidence</th><th>Status note</th></tr></thead>
       <tbody>${area.items
         .map(
-          (feature) => `<tr>
+          (feature) => `<tr id="feature-${escapeHtml(feature.id)}">
         <td><strong>${escapeHtml(feature.name)}</strong></td>
         <td>${featureChip(feature.status)}</td>
         <td><code>${escapeHtml(feature.evidence)}</code></td>
@@ -616,7 +616,7 @@ ${pageHead({
   lede: "Every capability this documentation describes, with the code that proves it and an honest status. Anything not built says so.",
   meta: `<span>${counts.done} built</span><span>${counts.unfinished} not built</span><span>${counts.total} entries</span>`,
 })}
-<p class="status-line"><span class="chip chip--done">Built ${counts.done}</span><span class="chip chip--unfinished">Not built ${counts.unfinished}</span></p>
+<p class="status-line"><span class="chip chip--done"><span data-i18n="features.statusDone">Built</span> ${counts.done}</span><span class="chip chip--unfinished"><span data-i18n="features.statusUnfinished">Not built</span> ${counts.unfinished}</span></p>
 ${sections}
 <p class="meta">Source: <code>site-src/features.json</code>. Status is a claim about code that exists in this repository, not about hardware.</p>`;
 }
@@ -755,7 +755,7 @@ ${
 
   // ---------------------------------------------------------- group pages
   for (const { group, items } of groupSections) {
-    const content = `${breadcrumb("", [
+    const content = `${breadcrumb("../", [
       { label: "Home", href: "index.html" },
       { label: "Guides", href: "guides.html" },
       { label: group.title },
@@ -833,9 +833,10 @@ ${pageHead({
     ])}
 <article class="article" lang="${article.lang === "zh-HK" ? "zh-Hant-HK" : "en"}">
   <p class="eyebrow">${escapeHtml(article.category || "Reference")} · ${isTranslation ? "繁體中文（香港）" : "Guide"}</p>
+  <h1>${escapeHtml(article.title)}</h1>
   <p class="meta">
-    <span data-i18n="article.updated">Updated ${escapeHtml(article.updated)}</span>
-    <span data-i18n="article.readingTime">About ${minutes} minutes to read</span>
+    <span><span data-i18n="meta.updated">Updated</span> ${escapeHtml(article.updated)}</span>
+    <span><span data-i18n="meta.reading">About</span> ${minutes} <span data-i18n="meta.minutes">minutes to read</span></span>
     ${translationNote}
   </p>
   ${tocMarkup(article.headings)}
@@ -928,9 +929,10 @@ ${wikiSorted
     ])}
 <article class="article">
   <p class="eyebrow">Reference</p>
+  <h1>${escapeHtml(page.title)}</h1>
   <p class="meta">
-    <span data-i18n="article.updated">Updated ${escapeHtml(page.updated)}</span>
-    <span data-i18n="article.readingTime">About ${Math.max(1, Math.round(page.words / 220))} minutes to read</span>
+    <span><span data-i18n="meta.updated">Updated</span> ${escapeHtml(page.updated)}</span>
+    <span><span data-i18n="meta.reading">About</span> ${Math.max(1, Math.round(page.words / 220))} <span data-i18n="meta.minutes">minutes to read</span></span>
   </p>
   ${tocMarkup(page.headings)}
   ${page.html}

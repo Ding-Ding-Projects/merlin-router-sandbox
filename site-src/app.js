@@ -88,7 +88,14 @@
     for (var k = 0; k < labels.length; k += 1) {
       labels[k].setAttribute("aria-label", t(labels[k].getAttribute("data-i18n-label")));
     }
-    document.documentElement.setAttribute("lang", languageMeta(prefs.language).htmlLang);
+  }
+
+  function applyContentLanguage() {
+    // A Chinese article keeps its own lang attribute; the interface language
+    // must not relabel the content. English pages follow the interface choice.
+    if (document.documentElement.getAttribute("data-content-lang") === "en") {
+      document.documentElement.setAttribute("lang", languageMeta(prefs.language).htmlLang);
+    }
   }
 
   // ---------------------------------------------------------------- search
@@ -472,6 +479,7 @@
         prefs.language = languageSelect.value;
         writePrefs();
         applyI18n();
+        applyContentLanguage();
         run();
       });
     }
@@ -499,6 +507,7 @@
   applyTheme();
   applyMotion();
   applyI18n();
+  applyContentLanguage();
   wireControls();
   if (patternInput) patternInput.disabled = state.mode !== "regex";
   if (status) status.textContent = t("search.hint");

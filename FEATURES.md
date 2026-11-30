@@ -10,9 +10,9 @@ Last reviewed: 2026-11-30.
 
 | Status | Count |
 | --- | --- |
-| Done | 18 |
-| Partial | 9 |
-| Not built | 7 |
+| Done | 24 |
+| Partial | 7 |
+| Not built | 5 |
 | Not applicable, with a reason | 4 |
 
 Update the counts whenever a row changes. Do not mark a row `done` from source alone.
@@ -54,11 +54,11 @@ Update the counts whenever a row changes. Do not mark a row `done` from source a
 | New tab catalogue with its own search | done | Same file; every destination listed |
 | Open every tab, and closed tabs stay closed | done | Stored in `prefs.openTabs` and `prefs.closedTabs` |
 | Search across settings, devices, pages and scenarios | done | `public/js/search.js` |
-| Adjacent regex builder with flags, validation and match preview | partial | Works and is bounded, but not RegexBuddy parity; see below |
+| Adjacent regex builder with flags, validation and match preview | partial | Also does replacement preview, saved patterns and copy as JavaScript or Python; still not full parity |
 | Command palette shortcut | done | `Ctrl K` |
 | Keyboard shortcut reference | done | `?` opens the list |
 | Staged edits with a diff preview before applying | done | `public/js/views/form.js` |
-| Bulk actions | not built | Devices are acted on one at a time |
+| Bulk actions | done | Devices view: select several rows and block them in one patch |
 | Context menus | not built | No right-click surface yet |
 
 ## Settings
@@ -67,9 +67,9 @@ Update the counts whenever a row changes. Do not mark a row `done` from source a
 | --- | --- | --- |
 | Search inside every setting, with the regex builder beside it | done | Settings view |
 | Every NVRAM setting editable in place | done | Settings view table |
-| Explanations beside settings | partial | Present for connection, DHCP, wireless and firewall fields; not every key |
+| Explanations beside settings | partial | Help bubbles on the fields that cause lockouts and outages; not every key yet |
 | Reset this browser's preferences | done | Settings view |
-| Export and import of preferences | not built | Only wording has a file route |
+| Export and import of preferences | done | Settings: one JSON file with preferences and wording |
 | Locks and element-level locks | not built | No surface yet |
 
 ## Data and export
@@ -130,7 +130,7 @@ gap is visible rather than assumed.
 | --- | --- | --- |
 | Minecraft server creator and manager with four targets | not built | A large separate surface; not started |
 | dockview-based workspace with split panes and saved layouts | not built | The tab shelf is hand-written; dockview is not vendored yet |
-| Full RegexBuddy parity in the regex builder | partial | Construction, validation and bounded testing work; comparison, conversion, collections, file grep and debugging do not |
+| Full RegexBuddy parity in the regex builder | partial | Construction, validation, bounded testing, replacement, saved patterns and code export work; flavour comparison, conversion rules, collections and file grep do not |
 | Rich text editor (TinyMCE) | not applicable | This app has no rich text field; every text input is a firmware value |
 | Day Teet Hui Designer canvas and its Stageshow record | not applicable here | The design tool is unavailable in this environment; the interface was designed in code and captured |
 | Fow Shan Yow Hay server manager | not built | Same gap as the Minecraft entry |

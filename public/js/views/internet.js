@@ -59,6 +59,8 @@ export default {
             value: nvram.wan0_proto ?? "dhcp",
             options: PROTOCOLS,
             onChange: patch("wan0_proto"),
+            explain:
+              "The firmware only brings the WAN up when the fields this mode needs are filled. Switch to a mode and the missing fields appear as a diagnostic.",
           }),
           field({
             key: "wan0_hostname",
@@ -74,6 +76,8 @@ export default {
             type: "number",
             onChange: patch("wan0_mtu"),
             help: "1492 for PPPoE. Lower values often fix a stuck video call.",
+            explain:
+              "A packet larger than the path allows is dropped rather than fragmented on some providers, which shows up as a page that half-loads.",
           }),
         ),
         panel(
@@ -112,6 +116,8 @@ export default {
           value: nvram.misc_http_x ?? "0",
           help: "A real router warns hard about this. The sandbox lets you do it and shows the result.",
           onChange: patch("misc_http_x"),
+          explain:
+            "Opening the page to the internet exposes the sign-in to every scanner on the network. The sandbox reports it as a diagnostic, not a suggestion.",
         }),
         field({
           key: "http_wanport",

@@ -3,6 +3,7 @@ import { h, openDialog, toast, formatBytes } from "../core.js";
 import { t } from "../i18n.js";
 import { sound } from "../sound.js";
 import { panel, statusChip } from "./form.js";
+import { announce } from "../core.js";
 
 function blockKeyFor(state, mac) {
   for (let index = 1; index <= 16; index += 1) {
@@ -16,12 +17,65 @@ function blockKeyFor(state, mac) {
 
 export default {
   id: "devices",
+  bulk: true,
   label: "devices",
   icon: "◍",
   description: "The simulated household",
   render(ctx) {
     const { state, refresh } = ctx;
     const devices = state.world.devices;
+    const selected = new Set();
+
+    function bulkBar() {
+      return h(
+        "div",
+        { class: "applybar bulkbar", hidden: selected.size === 0 },
+        h("span", { "data-count": true }, `${selected.size} selected`),
+        h("span", { class: "spacer" }),
+        h(
+          "button",
+          {
+            class: "btn btn--ghost btn--sm",
+            type: "button",
+            onclick: () => {
+              selected.clear();
+              refresh();
+            },
+          },
+          "Clear",
+        ),
+        h(
+          "button",
+          {
+            class: "btn btn--danger btn--sm",
+            type: "button",
+            onclick: async () => {
+              const patch = {};
+              let slot = 1;
+              for (const device of devices) {
+                if (!selected.has(device.id)) continue;
+                if (slot > 16) break;
+                patch[`fw_lw_enable_x${slot}`] = device.mac;
+                slot += 1;
+              }
+              if (!Object.keys(patch).length) return;
+              patch.fw_enable_x = "1";
+              try {
+                await api.apply(patch, `Blocked ${Object.keys(patch).length - 1} devices`);
+                sound.saved();
+                announce("Devices blocked");
+                toast("Selected devices are blocked.", { tone: "ok" });
+                refresh();
+              } catch (error) {
+                sound.failed();
+                toast(error.message, { tone: "bad" });
+              }
+            },
+          },
+          `${t("devices.block")} selected`,
+        ),
+      );
+    }
 
     async function block(device) {
       const key = blockKeyFor(state, device.mac);
@@ -81,6 +135,23 @@ export default {
       h(
         "tr",
         {},
+        h("td", {},
+          h("input", {
+            type: "checkbox",
+            "aria-label": `Select ${device.name}`,
+            checked: selected.has(device.id),
+            onchange: (event) => {
+              if (event.target.checked) selected.add(device.id);
+              else selected.delete(device.id);
+              const bar = document.querySelector(".bulkbar");
+              if (bar) {
+                bar.hidden = selected.size === 0;
+                const count = bar.querySelector("[data-count]");
+                if (count) count.textContent = `${selected.size} selected`;
+              }
+            },
+          }),
+        ),
         h(
           "td",
           {},
@@ -131,9 +202,10 @@ export default {
           h("p", {}, t("devices.subtitle")),
         ),
       ),
+      bulkBar(),
       panel(
         "Devices",
-        `${devices.filter((d) => d.online).length} of ${devices.length} are online.`,
+        `${devices.filter((d) => d.online).length} of ${devices.length} are online. Select several to act at once.`,
         h(
           "div",
           { class: "table-wrap" },
@@ -146,6 +218,7 @@ export default {
               h(
                 "tr",
                 {},
+                h("th", {}, h("span", { class: "sr-only" }, "Select")),
                 h("th", {}, t("devices.name")),
                 h("th", {}, t("devices.address")),
                 h("th", {}, "MAC"),

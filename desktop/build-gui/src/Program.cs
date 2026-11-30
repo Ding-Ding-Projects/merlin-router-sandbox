@@ -10,6 +10,8 @@ namespace MerlinRouterSandbox.Desktop
         [STAThread]
         public static int Main(string[] args)
         {
+            if (SquirrelLifecycle.ShouldExit(args)) return 0;
+
             if (args.Length >= 2 && args[0] == "--probe")
             {
                 return Probe(args);

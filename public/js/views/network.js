@@ -58,6 +58,8 @@ export default {
             label: t("network.lanIp"),
             value: nvram.lan_ipaddr ?? lan.ip,
             onChange: patch("lan_ipaddr"),
+            explain:
+              "Devices keep the address they already hold. Changing this moves the router away from them until each one renews, which is why the preview warns before it applies.",
           }),
           field({
             key: "lan_netmask",
