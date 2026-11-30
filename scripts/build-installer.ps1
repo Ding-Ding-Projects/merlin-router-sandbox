@@ -148,7 +148,7 @@ if ($SkipSquirrel) {
     Write-Warn $squirrelReport
 } else {
     try {
-        $tools = Join-Path $root '.tools'
+        $tools = Join-Path $root 'dist\tools'
         New-Item -ItemType Directory -Force -Path $tools | Out-Null
 
         $nuget = Join-Path $tools 'nuget.exe'
@@ -347,5 +347,3 @@ Write-Host '  Unsigned bundle: produced' -ForegroundColor Green
 Write-Host ''
 Write-Host 'Installer build complete.' -ForegroundColor Green
 exit 0
-
-

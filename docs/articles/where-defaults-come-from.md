@@ -99,8 +99,8 @@ Examples with their rules:
 
 At creation the engine merges them in this order: runtime values first, then the table's values,
 where a table row wins if both provide the key. The keys that came only from the runtime pass are
-recorded as `derivedKeys` so the interface can mark them. They are also the keys a factory reset
-loses, which is documented in the limits article and in the feature status page.
+recorded as `derivedKeys` so the interface can mark them. A factory reset runs the same two steps
+again, so the derived values come back with the table values.
 
 ## The household is derived, not stored
 

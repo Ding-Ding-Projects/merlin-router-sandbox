@@ -31,7 +31,7 @@ counted.
 | `wan-fields-missing` | error | The selected WAN mode is missing required keys | Filling the keys the message names, or choosing DHCP |
 | `wifi-<unit>` | warning | Any of the five radio warnings below | Changing the channel, width, mode or password |
 | `wifi-guest-not-isolated-<unit>` | warning | A guest network is enabled and `ap_isolate` is not set | Setting `wl<unit>.<slot>_ap_isolate` to `1` |
-| `channel-duplicate` | warning | Two enabled radios share a fixed band and channel | Setting one radio to automatic or another channel |
+| `channel-duplicate` | warning | Two enabled radios share both the band label and the channel | Not reachable with the four built-in radios, whose labels all differ; see the note below |
 | `dmz-open` | warning | `dmz_ipaddr` is set and not `0.0.0.0` | Clearing the DMZ or setting it to `0.0.0.0` |
 | `wan-admin` | warning | `misc_http_x` is `1` | Setting `misc_http_x` to `0` |
 | `upnp-off` | info | `upnp_enable_x` is not `1` | Setting it to `1`, if you want UPnP |
@@ -49,6 +49,14 @@ These appear both in the diagnostics list (prefixed with the band) and on the ra
 | Secured network with a short password | Auth mode is 2 or above, not OWE, and the PSK is shorter than 8 characters |
 | Open network | Auth mode is 0 or 1 |
 | 40 MHz on 2.4 GHz | Unit `wl0` with width 40 |
+
+## The duplicate-channel gap
+
+`channel-duplicate` is computed from a map keyed by the radio's short band label plus its channel.
+The labels are `2.4G`, `5G`, `5G-2` and `6G`, one per radio, so no two enabled radios can produce
+the same key. The warning is present in the engine and cannot fire with the built-in profiles. Two
+5 GHz radios on channel 36 is a real overlap that the current check does not report. It is recorded
+as not built in the feature status page.
 
 ## Exact message shapes
 

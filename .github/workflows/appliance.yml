@@ -24,7 +24,7 @@ jobs:
       - name: Install the image tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libguestfs-tools qemu-utils
+          sudo apt-get install -y --no-install-recommends libguestfs-tools qemu-utils qemu-system-x86
           sudo chmod 666 /dev/kvm || true
 
       - name: Build the image
@@ -34,7 +34,6 @@ jobs:
           # network there and keep the build off passt.
           LIBGUESTFS_BACKEND: direct
           LIBGUESTFS_BACKEND_SETTINGS: network_bridge=docker0
-          LIBGUESTFS_HV: qemu-system-x86_64
         run: |
           ip link show docker0 >/dev/null 2>&1 || sudo ip link add docker0 type bridge
           sudo -E ARCH=amd64 ./appliance/build-appliance.sh

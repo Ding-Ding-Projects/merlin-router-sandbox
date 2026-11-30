@@ -51,7 +51,7 @@ Read the notice. It names the cause, and the fix depends on it:
 | Device blocked by a rule | Reset | Undo, or clear the rule |
 | Firewall off | Reset | Undo |
 
-A reset works for all four, and it is also the route that loses the most state. Use it last.
+A reset works for all four, and it is also the route that discards the most settings. Use it last.
 
 ## Route 1: renew this device's address
 
@@ -83,23 +83,18 @@ walks back one at a time.
 
 **Rescue**, then **Factory reset**.
 
-This rebuilds the settings from the firmware's defaults table. Read the next section before using it.
+This rebuilds the settings from the firmware's defaults table and re-seeds the values the firmware
+computes at first boot, so the radios, the LAN address and the DHCP pool come back as they are on a
+fresh sandbox. History and snapshots are kept, and the reset is recorded as its own entry.
 
-## The reset caveat
+Two things it does not do:
 
-`factoryReset` calls `seedFromProfile`, which returns only the values the defaults table contains.
-The firmware-computed values that `runtimeDefaults` supplies at creation time are not re-seeded. After
-a reset you should expect:
+- It does not restore any setting you changed. A reset is a return to the baseline, not a repair of
+  the specific mistake.
+- It does not move the admin device. The lease it already held is kept, so if the restored subnet
+  does not contain that address, use **Renew this device's address** once after the reset.
 
-- No radios in the wireless view, because `wl0_ssid` and its siblings are gone and a radio only
-  exists when its keys do.
-- A DHCP pool error, because the LAN derivation falls back to `192.168.50.1` with a pool start equal
-  to the network address and an empty pool end.
-- An empty household, because devices derive their addresses from the subnet.
-
-Recreating the sandbox restores everything. The reset is still the right last resort for a state you
-cannot reason about, but it is not a clean "back to new" in the current build. This is recorded in the
-feature status page as not built, not as intended behaviour.
+That is why a reset settles all four causes and still costs you every change. Use it last.
 
 ## Prevention
 

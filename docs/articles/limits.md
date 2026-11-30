@@ -1,6 +1,6 @@
 ---
 title: Understand what the sandbox does not simulate
-summary: A complete list of the gaps, from client re-authentication and NAT to the encrypted backup format and the reset behaviour, with what the model does instead.
+summary: A complete list of the gaps, from client re-authentication and NAT to the encrypted backup format and the parts of the interface that are still missing, with what the model does instead.
 group: reference
 category: Limits
 order: 6
@@ -95,20 +95,19 @@ is out of reach even when the setting is modelled.
 
 ## Reset and profile behaviour
 
-This one is a defect rather than a design choice, and it is listed as not built:
+Factory reset rebuilds the settings from the defaults table and then merges `runtimeDefaults` back
+in, so the firmware-computed keys (`wl0_ssid`, `lan_ipaddr`, `dhcp_start`, `dhcp_end` and the rest)
+return with the table values. History, snapshots and the owner account survive, and the reset is
+recorded as a `factory-reset` entry.
 
-`factoryReset` and `factoryResetToProfile` rebuild the settings from the defaults table alone, using
-`seedFromProfile`. Values the firmware computes at first boot are produced by `runtimeDefaults` and
-are not in that table. After a reset, keys such as `wl0_ssid`, `lan_ipaddr`, `dhcp_start` and
-`dhcp_end` are absent. The consequences:
+Two details remain:
 
-- The wireless section shows no radios, because a radio exists only when its keys do.
-- The LAN derivation falls back to `192.168.50.1` with a pool start equal to the network address and
-  an empty pool end, which raises `dhcp-pool-outside-subnet`.
-- Devices have no addresses to derive from, so the household is empty.
-
-Recreating the sandbox restores the full baseline. Until then, do not read a blank wireless page as a
-wireless fault.
+- The admin device keeps the lease it already held across a reset. If the restored subnet does not
+  contain that address, the page is unreachable until you renew the device address.
+- Switching the model profile is available through `POST /api/sandbox/profile`, but no screen
+  exposes it. It also rebuilds the map the same way, and the rebuilt `baseline` does not carry the
+  `derivedKeys` list, so the settings table stops marking derived rows until the sandbox is
+  recreated.
 
 ## Access and deployment
 

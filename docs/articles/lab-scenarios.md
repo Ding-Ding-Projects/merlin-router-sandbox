@@ -107,10 +107,14 @@ and diagnostics: the values are well formed, and the configuration is still wron
 
 **Patch:** `wl0_channel` to `6`, `wl1_channel` to `36`, `wl2_channel` to `36`.
 
-**Expected:** one warning, `channel-duplicate`: "Two radios use 5G:36." The 2.4 GHz radio at channel 6
-is fine. The scenario only fires the warning when both radios are enabled and neither is on automatic.
+**Expected:** no diagnostic. The scenario sets both 5 GHz radios to channel 36, and the duplicate check
+keys on the radio's band label plus its channel. The labels are `5G` and `5G-2`, so the two entries
+never share a key and the warning does not appear. The channels do change, and both radios stay
+online. Two 5 GHz radios on the same channel is a real overlap, and the current check does not catch
+it; that gap is listed as not built in the feature status page.
 
-**Way back:** set one of the two 5 GHz radios to automatic (`0`) or to a different channel.
+**Way back:** undo. Setting one radio to automatic (`0`) or another channel avoids the overlap on
+hardware, even though the sandbox does not report it.
 
 ## Practising with intent
 

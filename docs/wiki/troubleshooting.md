@@ -23,27 +23,40 @@ are in the same subnet, plus the engine's own reason string.
 
 - Address moved: **Renew this device's address**.
 - Anything else: **Undo last change**.
-- Nothing sensible left: **Factory reset**, then read the reset caveat below.
+- Nothing sensible left: **Factory reset**, then read what a reset does below.
 
-## The wireless section is empty after a reset
+## The page is still unreachable after a factory reset
 
-**Cause:** factory reset rebuilds from the defaults table only. `wl0_ssid` and siblings are
-firmware-computed and are not in that table, so no radio exists.
+**Cause:** a reset restores the baseline subnet, but the admin device keeps the lease it held before
+the reset. If that address belongs to a different subnet, it cannot reach the restored router.
 
-**Check:** open Settings and search `wl0_`. If `wl0_ssid` is missing, this is the known reset
-behaviour.
+**Check:** Rescue shows this device's address and the router address. If they are in different
+subnets, this is the case.
 
-**Act:** restore a snapshot if you have one, or stop the server and delete `data/sandbox.json` to
-create a fresh sandbox. Then set the wireless keys you need.
+**Act:** press **Renew this device's address**. If they are already in the same subnet, read the
+reason string instead, because the cause is one of the other three.
 
-## A DHCP pool error after a reset
+## The radios are missing from the wireless view
 
-**Cause:** the same reset path. `lan_ipaddr` is absent, so the LAN derivation falls back to
-`192.168.50.1`, and the pool start becomes the network address with an empty end.
+**Cause:** a radio appears only when its `wl<unit>_ssid`, `wl<unit>_nband` or `wl<unit>_radio` keys
+exist. A reset re-seeds them, so a missing radio usually means the settings map was rewritten by
+something other than the sandbox, such as a hand-edited `data/sandbox.json` or an import from a very
+small export.
 
-**Check:** Network screen, computed subnet panel. The pool shows `192.168.50.1` to an empty value.
+**Check:** Settings, search `wl0_ssid`. If the key is absent, the map has lost the radio block.
 
-**Act:** set `dhcp_start` to `192.168.50.2` and `dhcp_end` to `192.168.50.254`, or restore a snapshot.
+**Act:** restore a snapshot, or reset, or stop the server and delete `data/sandbox.json` to create a
+fresh sandbox.
+
+## A DHCP pool error appears
+
+**Cause:** `dhcp_start` or `dhcp_end` is outside the subnet defined by `lan_ipaddr` and
+`lan_netmask`, or one of them is not an address at all.
+
+**Check:** Network, computed subnet. The diagnostic message names both the pool and the subnet.
+
+**Act:** move the pool inside the subnet. A reset restores the default pool, but it also discards
+your other changes, so fix the two values first.
 
 ## Internet shows down
 
@@ -120,9 +133,9 @@ from an origin that blocks sibling script loads.
 **Act:** confirm `site/search-index.js` exists (rebuild with `node scripts/build-site.mjs`), then
 serve the folder over HTTP, for example `npx serve site` or any static file server, and reload.
 
-## Reset caveat, in one place
+## What a reset does, in one place
 
-Factory reset keeps the owner account, the history and the snapshots. It drops firmware-computed
-NVRAM keys and therefore the radios, the LAN address and the pool. Snapshots are outside the reset
-path, so restoring one is the cheap way back. This is recorded as not built in the feature status
-page; it is not intended behaviour.
+Factory reset keeps the owner account, the history and the snapshots. It rebuilds the settings from
+the defaults table and re-seeds the firmware-computed values, so the radios, the LAN address and the
+pool return. The admin device keeps its old lease, so renew the address once if the restored subnet
+does not contain it. The reset is recorded in History as a `factory-reset` entry.

@@ -90,6 +90,13 @@ export." The import is applied through the same validation as a typed edit, whic
 
 The JSON is not a Merlin settings backup and cannot be loaded by the firmware.
 
+## A fourth file that is not a router export
+
+Settings also has **Export preferences**, which writes `merlin-sandbox-preferences.json` with kind
+`merlin-router-sandbox-preferences`. That file holds browser preferences and any personal wording you
+loaded. It is not NVRAM, it will not restore a router, and the import on **Export & import** refuses
+it. Keep the two routes separate in your own notes.
+
 ## The format that does not exist here
 
 Asuswrt-Merlin's own **Restore/Save/Upload Setting** page produces an encrypted backup file. The

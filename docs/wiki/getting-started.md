@@ -73,9 +73,11 @@ further attempts until the window passes.
 The left rail groups the screens into three sections:
 
 **Router**
-- **Overview**: health, address, internet state, diagnostics, recent changes, radio summary, changes
-  from the factory defaults.
-- **Devices**: the twelve simulated devices, their leases, signal and traffic, with block and unblock.
+- **Overview**: a live topology of the household, health, address, internet state, diagnostics,
+  recent changes, radio summary and changes from the factory defaults. Selecting a device opens its
+  lease, signal and traffic.
+- **Devices**: the twelve simulated devices, their leases, signal and traffic. Block or unblock one
+  device, or select several and block them in one patch.
 - **Internet**: WAN mode, DNS mode, MTU, exposure switches, dual WAN summary.
 - **Network**: LAN address, mask, DHCP pool and lease, active leases, computed subnet.
 - **Wireless**: one card per radio, guest networks, per-radio warnings.
@@ -91,7 +93,8 @@ The left rail groups the screens into three sections:
 - **Export & import**: the three exports and the import control.
 
 **App**
-- **Settings**: appearance, motion, sound, wording import, and the searchable settings table.
+- **Settings**: theme, density, accent, motion, sound, writing level, notifications, personal wording,
+  preferences export and import, and the searchable settings table.
 - **Source & about**: provenance, counts, unresolved conditions, and the honest limits list.
 
 Tabs are per browser: a fresh install opens every page once, a tab you close stays closed, and

@@ -47,9 +47,8 @@ computes at first boot. The set is recorded in `baseline.derivedKeys`. Examples:
 | `http_lanport` | `80` |
 | `sshport` | `22` |
 
-Stored values win where both exist. A factory reset keeps only stored values, which is why derived
-keys disappear and why the radios vanish from the model afterwards. Snapshots store the full map, so
-restoring one brings the derived keys back.
+Stored values win where both exist. A factory reset rebuilds the table and re-runs the runtime pass,
+so derived keys come back; a snapshot carries an exact map if you want a particular earlier state.
 
 The settings table marks derived rows with a small **derived** chip when the key is in
 `baseline.derivedKeys`.

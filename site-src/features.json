@@ -84,6 +84,22 @@
       "note": "16 local-rule slots. A blocked device is offline in the model and loses access to the router page."
     },
     {
+      "id": "bulk-device-block",
+      "name": "Select several devices and block them at once",
+      "area": "Firewall",
+      "status": "done",
+      "evidence": "public/js/views/devices.js: selected set, bulk bar, one patch for every checked device",
+      "note": "The bulk action writes one fw_lw_enable_x<N> slot per selected device, so it is bounded by the same 16 slots."
+    },
+    {
+      "id": "live-topology",
+      "name": "Live topology on the overview",
+      "area": "Interface",
+      "status": "done",
+      "evidence": "public/js/views/overview.js: layout, SVG links, per-device inspection dialog",
+      "note": "Positions are computed from the device list on every read. Selecting a device opens its lease, signal and traffic, with a route to the Devices screen."
+    },
+    {
       "id": "wan-config",
       "name": "WAN modes, DNS mode and MTU",
       "area": "Editing",
@@ -255,9 +271,17 @@
       "id": "reset-runtime-defaults",
       "name": "Factory reset restores firmware-computed values",
       "area": "Recovery",
+      "status": "done",
+      "evidence": "server/engine/sandbox.mjs: factoryReset and factoryResetToProfile merge runtimeDefaults into the table values",
+      "note": "A reset returns the radios, LAN address and pool, and keeps history, snapshots and the owner. The admin lease is kept, so a restored subnet that does not contain it needs one address renewal."
+    },
+    {
+      "id": "channel-duplicate-check",
+      "name": "Report two radios on the same channel",
+      "area": "Diagnostics",
       "status": "unfinished",
-      "evidence": "server/engine/sandbox.mjs: factoryReset and factoryResetToProfile assign baseline.values, which do not include runtimeDefaults keys",
-      "note": "After a reset, wl0_ssid, lan_ipaddr, dhcp_start and the other derived keys are absent, so radios disappear from the model until the sandbox is recreated."
+      "evidence": "server/engine/derive.mjs: collectDiagnostics keys duplicates by `${radio.short}:${radio.channel}`",
+      "note": "Each built-in radio has a unique short label, so the check cannot fire even when the two 5 GHz radios share a channel. The lab scenario sets channel 36 on both and produces no warning."
     },
     {
       "id": "rescue-console",
@@ -317,11 +341,35 @@
     },
     {
       "id": "appearance",
-      "name": "Theme, motion editor, sound cues and personal wording",
+      "name": "Theme, density, accent, motion editor, sound cues and personal wording",
       "area": "Interface",
       "status": "done",
       "evidence": "public/js/prefs.js, public/js/sound.js, public/js/vocab.js, public/js/views/settings.js",
-      "note": "Stored in the browser. Reduced-motion overrides the motion editor."
+      "note": "Stored in the browser. Density tightens spacing without hiding anything. Reduced-motion overrides the motion editor."
+    },
+    {
+      "id": "preferences-transfer",
+      "name": "Export, import and reset browser preferences",
+      "area": "Interface",
+      "status": "done",
+      "evidence": "public/js/views/settings.js: kind merlin-router-sandbox-preferences, version 1",
+      "note": "The file includes preferences and any loaded personal wording, so treat it as private. This is separate from the NVRAM exports."
+    },
+    {
+      "id": "funny-levels",
+      "name": "Four writing levels for the app's own lines",
+      "area": "Interface",
+      "status": "done",
+      "evidence": "public/js/voice.js: LINES with four variants per key; settings panel selects the level",
+      "note": "The level changes short status lines only. Facts, labels, diagnostics and exported text are not affected."
+    },
+    {
+      "id": "notification-panel",
+      "name": "Notification panel in the top bar",
+      "area": "Interface",
+      "status": "done",
+      "evidence": "public/js/app.js: openNotifications, prefs.notifications",
+      "note": "Shows the current items that need attention, and can be hidden behind a preference."
     },
     {
       "id": "ipv6",

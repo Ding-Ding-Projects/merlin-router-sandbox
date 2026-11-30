@@ -64,6 +64,13 @@ Content type `application/json; charset=utf-8`. This file is for the sandbox onl
 The import is applied as one revision of kind `import`. A refused import changes nothing. An import
 with no differences reports `unchanged` and does not create a revision.
 
+## A second export you may meet
+
+Settings also offers **Export preferences**, which writes a file of kind
+`merlin-router-sandbox-preferences`. It contains browser preferences and any personal wording you
+loaded, not router settings. Do not confuse it with `sandbox-export.json`: the preferences file is
+accepted only by the preferences importer, and the NVRAM importer rejects it.
+
 ## What all three share
 
 - **Plain text passphrases.** `wl*_wpa_psk`, VPN credentials and every other secret are visible.

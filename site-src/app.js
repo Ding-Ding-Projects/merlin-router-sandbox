@@ -91,10 +91,13 @@
   }
 
   function applyContentLanguage() {
-    // A Chinese article keeps its own lang attribute; the interface language
-    // must not relabel the content. English pages follow the interface choice.
-    if (document.documentElement.getAttribute("data-content-lang") === "en") {
-      document.documentElement.setAttribute("lang", languageMeta(prefs.language).htmlLang);
+    // The document language describes the article, not the interface. Chrome
+    // elements carry the interface language so a screen reader pronounces the
+    // navigation correctly without relabelling the page content.
+    var meta = languageMeta(prefs.language);
+    var chrome = document.querySelectorAll(".site-header, .site-footer");
+    for (var i = 0; i < chrome.length; i += 1) {
+      chrome[i].setAttribute("lang", meta.htmlLang);
     }
   }
 

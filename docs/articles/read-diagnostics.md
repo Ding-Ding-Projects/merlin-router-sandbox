@@ -71,8 +71,12 @@ network. This is exactly the state the add-guest button creates, because the fir
 is not isolated.
 
 **`channel-duplicate`**
-Two enabled radios with a fixed channel share the same band and channel. The message reads
-"Two radios use 5G:36." It only fires for fixed channels; automatic (channel 0) is skipped because
+The engine groups enabled radios that have a fixed channel by their band label and channel, and warns
+when two share both. The message would read "Two radios use 5G:36." The four built-in radios have
+four different labels (`2.4G`, `5G`, `5G-2`, `6G`), so two of them can never share a key and the
+warning does not fire in the current build. Setting channel 36 on both 5 GHz radios produces no
+diagnostic. That is a real gap between the check and the overlap it is meant to catch, and it is
+listed as not built in the feature status page. Automatic channels (0) are skipped as well, because
 the sandbox cannot know what the radio would pick.
 
 **`dmz-open`**
