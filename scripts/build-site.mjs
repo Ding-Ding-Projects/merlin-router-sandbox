@@ -445,7 +445,8 @@ function searchMarkup(base) {
       data-i18n-placeholder="search.placeholder"
       placeholder="Search titles and page text, for example dhcp or port forward"
       aria-controls="site-search-results" aria-describedby="site-search-status" />
-    <button class="search__clear" id="site-search-clear" type="button" data-i18n="search.clear">Clear the search</button>
+    <button class="search__clear" id="site-search-clear" type="button"
+      data-i18n-label="search.clear" aria-label="Clear the search" title="Clear the search">&#215;</button>
   </div>
   <p class="search__status" id="site-search-status" role="status" aria-live="polite" data-i18n="search.hint">Type to search every page. Press Control and K to jump here.</p>
   <div class="search__results" id="site-search-results" aria-label="Search results"></div>

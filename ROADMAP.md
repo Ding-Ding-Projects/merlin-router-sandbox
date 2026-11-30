@@ -21,7 +21,7 @@
 
 ## Next
 
-- [ ] Build and smoke-test the container image on a machine with a running Docker daemon, then record the LAN address
+- [x] Build, start and health check the container image in the image workflow, and publish it to the registry
 - [ ] Produce the appliance image for x86_64 and arm64, boot it, and record the health check
 - [ ] Add the Minecraft server creator and manager surface
 - [ ] Vendor dockview for split panes and saved layouts
@@ -29,6 +29,7 @@
 - [x] Add a bulk-action surface for devices
 - [x] Add preference export and import
 - [ ] Verify the 360 px layout on every view and record it
+- [ ] Record a LAN address from a real host running the published image
 
 ## Deliberately out of scope
 
@@ -38,8 +39,7 @@
 
 ## Known gaps
 
-- The container image has not been built here: Docker Desktop was not running on this machine.
+- The container image is built and health checked in the workflow, but no LAN address has been recorded from a host running it.
 - The appliance image is defined and wired to a workflow but no image exists yet.
-- The documentation site is generated but not yet deployed to GitHub Pages.
-- The GitHub wiki has not been created; prepared pages sit in `docs/wiki/pending/`.
+- The GitHub wiki has not been created; its pages live inside the deployed site and are staged in `docs/wiki/pending/`.
 - The Squirrel.Windows installer was not produced.

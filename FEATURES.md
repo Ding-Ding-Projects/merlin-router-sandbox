@@ -10,8 +10,8 @@ Last reviewed: 2026-11-30.
 
 | Status | Count |
 | --- | --- |
-| Done | 25 |
-| Partial | 7 |
+| Done | 27 |
+| Partial | 6 |
 | Not built | 5 |
 | Not applicable, with a reason | 4 |
 
@@ -103,23 +103,23 @@ Update the counts whenever a row changes. Do not mark a row `done` from source a
 | Feature | Status | Evidence or reason |
 | --- | --- | --- |
 | Desktop web app (`node server/index.mjs`) | done | Local run verified |
-| Container-hosted form (Hing Teet Hui) | partial | Dockerfile and compose written; the local Docker daemon was not running, so no image build or LAN check has run here |
+| Container-hosted form (Hing Teet Hui) | done | Built, started and health checked by the image workflow, then published to `ghcr.io/ding-ding-projects/merlin-router-sandbox`; run 46358019688 |
 | `host.bat` with detached and log modes | partial | Written; not run because no Docker daemon is available locally |
 | Interactive setup command that writes `.env` | done | `node deploy/setup.mjs` writes a real file and prints the address |
 | Appliance OS image (Super Hing Teet Hui), x86_64 | partial | Build definition and workflow written; no image has been produced yet |
 | Appliance OS image, arm64 for Raspberry Pi | partial | Same definition; never built |
 | Deployment desktop companion | partial | Built by a separate lane; see `desktop/` |
-| Build entrypoints `build.bat` and `build-installer.bat` | partial | Written by a separate lane; runtime verification pending |
+| Build entrypoints `build.bat` and `build-installer.bat` | partial | Present and run by the build companion; installer verification pending |
 | Squirrel.Windows installer | not built | Not produced; see `updater/README.md` for the actual state |
 
 ## Documentation
 
 | Feature | Status | Evidence or reason |
 | --- | --- | --- |
-| Static documentation site with complete articles | partial | Generated site exists; hosted deployment not yet published |
-| Complete wiki content inside the site | partial | Pages authored; GitHub wiki not created, staged in `docs/wiki/pending/` |
-| Interactive, task-led documentation | partial | Search, language and theme work; guided walkthroughs are text only |
-| Phone-sized PDF edition with working internal links | partial | Built by a separate lane; link annotations need a reader check |
+| Static documentation site with complete articles | done | Live at https://ding-ding-projects.github.io/merlin-router-sandbox/ with 13 articles, 6 wiki pages, a search index and the phone PDF |
+| Complete wiki content inside the site | done | 6 wiki pages are inside the deployed site; the GitHub wiki itself is not created yet |
+| Interactive, task-led documentation | partial | Search, the regex builder, language, theme and reduced motion work live; the guided walkthroughs are still text |
+| Phone-sized PDF edition with working internal links | partial | Built and served (351 KB); outline and internal link annotations need a reader check |
 | About page with real provenance | done | `about` view reads `source-data/merlin/provenance.json` |
 
 ## Required platform features

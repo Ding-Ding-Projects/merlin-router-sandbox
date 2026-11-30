@@ -61,8 +61,36 @@ function Write-Artifact {
     Write-Host ("    size   {0} bytes" -f $Artifact.Size) -ForegroundColor DarkGray
 }
 
-function New-DeterministicZip {
-    param([string]$ZipPath, [string[]]$Files)
+function Set-DeterministicPackageTimestamps {
+    param([string]$Path)
+
+    Add-Type -AssemblyName System.IO.Compression | Out-Null
+    Add-Type -AssemblyName System.IO.Compression.FileSystem | Out-Null
+
+    $temporary = $Path + '.det'
+    if (Test-Path -LiteralPath $temporary) { Remove-Item -LiteralPath $temporary -Force }
+    $fixed = New-Object System.DateTimeOffset(1980, 1, 1, 0, 0, 0, ([TimeSpan]::Zero))
+
+    $source = [System.IO.Compression.ZipFile]::OpenRead($Path)
+    try {
+        $destination = [System.IO.Compression.ZipFile]::Open($temporary, [System.IO.Compression.ZipArchiveMode]::Create)
+        try {
+            $names = @($source.Entries | ForEach-Object { $_.FullName } | Sort-Object)
+            foreach ($name in $names) {
+                $entry = $source.GetEntry($name)
+                $copy = $destination.CreateEntry($name, [System.IO.Compression.CompressionLevel]::Optimal)
+                $copy.LastWriteTime = $fixed
+                $input = $entry.Open()
+                $output = $copy.Open()
+                try { $input.CopyTo($output) } finally { $output.Dispose(); $input.Dispose() }
+            }
+        } finally { $destination.Dispose() }
+    } finally { $source.Dispose() }
+
+    Move-Item -LiteralPath $temporary -Destination $Path -Force
+}
+
+function New-DeterministicZip {    param([string]$ZipPath, [string[]]$Files)
 
     Add-Type -AssemblyName System.IO.Compression | Out-Null
     Add-Type -AssemblyName System.IO.Compression.FileSystem | Out-Null
@@ -161,8 +189,9 @@ if ($SkipSquirrel) {
   <metadata>
     <id>MerlinRouterSandbox</id>
     <version>$version</version>
-    <authors>Merlin Router Sandbox contributors</authors>
-    <description>Build and deployment companions for the Merlin Router Sandbox.</description>
+    <authors>Merlin Router Sandbox</authors>
+    <description>Merlin Router Sandbox</description>
+    <summary>Build and deployment companions for the Merlin Router Sandbox.</summary>
   </metadata>
   <files>
     <file src="lib\net45\**" target="lib\net45" />
@@ -178,6 +207,7 @@ if ($SkipSquirrel) {
 
         $nupkg = Join-Path $stage ("MerlinRouterSandbox.{0}.nupkg" -f $version)
         if (-not (Test-Path -LiteralPath $nupkg)) { throw "Expected package not found: $nupkg" }
+        Set-DeterministicPackageTimestamps -Path $nupkg
 
         $release = Join-Path $dist 'squirrel\release'
         New-Item -ItemType Directory -Force -Path $release | Out-Null
@@ -186,11 +216,21 @@ if ($SkipSquirrel) {
         if ($LASTEXITCODE -ne 0) { throw "Squirrel --releasify exited with code $LASTEXITCODE." }
 
         $squirrelSetup = Join-Path $release 'Setup.exe'
-        $deadline = (Get-Date).AddSeconds(20)
-        while (-not (Test-Path -LiteralPath $squirrelSetup) -and (Get-Date) -lt $deadline) {
-            Start-Sleep -Milliseconds 250
+        # Squirrel copies its 223 KB template and then patches it up to the final
+        # size, so wait until the size stops changing before trusting the file.
+        $deadline = (Get-Date).AddSeconds(90)
+        $lastSize = -1
+        $stableChecks = 0
+        while ((Get-Date) -lt $deadline) {
+            if (Test-Path -LiteralPath $squirrelSetup) {
+                $size = (Get-Item -LiteralPath $squirrelSetup).Length
+                if ($size -eq $lastSize -and $size -gt 0) { $stableChecks++ } else { $stableChecks = 0; $lastSize = $size }
+                if ($stableChecks -ge 4) { break }
+            }
+            Start-Sleep -Milliseconds 500
         }
         if (-not (Test-Path -LiteralPath $squirrelSetup)) { throw 'Squirrel did not produce Setup.exe.' }
+        if ($stableChecks -lt 4) { throw 'Squirrel Setup.exe never reached a stable size.' }
 
         $squirrelOk = $true
         $squirrelReport = "Produced with Squirrel.Windows 2.0.1."
@@ -307,4 +347,5 @@ Write-Host '  Unsigned bundle: produced' -ForegroundColor Green
 Write-Host ''
 Write-Host 'Installer build complete.' -ForegroundColor Green
 exit 0
+
 

@@ -159,6 +159,13 @@ namespace MerlinRouterSandbox.Setup
                     Directory.Delete(app, true);
                 }
 
+                string parent = Path.GetDirectoryName(app);
+                if (!string.IsNullOrEmpty(parent) && Directory.Exists(parent) && Directory.GetFileSystemEntries(parent).Length == 0)
+                {
+                    log("Deleting the empty folder " + parent);
+                    Directory.Delete(parent);
+                }
+
                 if (string.IsNullOrEmpty(sandboxRoot))
                 {
                     log("Removing the uninstall entry.");

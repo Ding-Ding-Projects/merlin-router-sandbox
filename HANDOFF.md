@@ -18,10 +18,17 @@ Working and checked here:
   accent.
 - `node deploy/setup.mjs` writes a real `.env` and prints the address it will use.
 
+Verified in the hui:
+
+- The container image builds, starts, answers its health check and publishes to
+  `ghcr.io/ding-ding-projects/merlin-router-sandbox` (image workflow, run 46358019688).
+- The documentation site is live at https://ding-ding-projects.github.io/merlin-router-sandbox/ and
+  the repository homepage points at it.
+
 Written but not verified here:
 
-- `Dockerfile`, `compose.yaml`, `host.bat`, `deploy/host.mjs`. The Docker daemon was not running on
-  the machine this was built on, so no image build, no container start and no LAN check.
+- `host.bat` and `deploy/host.mjs`: no Docker daemon was running on the build machine, so the local
+  launcher and the LAN address it prints are unproven.
 - `appliance/` and its workflow. No appliance image has been produced.
 - `desktop/`, `build.bat`, `build-installer.bat`. Built in a separate lane; see that lane's
   report in `desktop/README.md` and `updater/README.md`.

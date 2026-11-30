@@ -390,9 +390,27 @@ function flowRuns(runs, width, size) {
         if (current.runs.length) append({ ...run, text: " " }, measure(" ", run.style, size));
         continue;
       }
-      const w = measure(part, run.style, size);
-      if (current.width + w > width && current.runs.length) flush();
-      append({ ...run, text: part }, w);
+      let remaining = part;
+      while (remaining) {
+        const w = measure(remaining, run.style, size);
+        if (w <= width - current.width) {
+          append({ ...run, text: remaining }, w);
+          remaining = "";
+          continue;
+        }
+        if (current.runs.length) {
+          flush();
+          continue;
+        }
+        // A single unbroken token wider than the line (a hash, a path, a URL):
+        // split it at the last character that still fits.
+        let take = remaining.length - 1;
+        while (take > 1 && measure(remaining.slice(0, take), run.style, size) > width) take -= 1;
+        const piece = remaining.slice(0, Math.max(1, take));
+        append({ ...run, text: piece }, measure(piece, run.style, size));
+        remaining = remaining.slice(piece.length);
+        if (remaining) flush();
+      }
     }
   }
   if (current.runs.length) flush();

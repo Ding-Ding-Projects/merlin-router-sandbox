@@ -212,6 +212,18 @@ namespace MerlinRouterSandbox.Desktop
         }
 
         private string currentLabel = string.Empty;
+        private int lastExitCode;
+
+        public bool IsBusy { get { return busy; } }
+        public string LogText { get { return output.Text; } }
+        public string ExitText { get { return exitLabel.Text; } }
+        public int LastExitCode { get { return lastExitCode; } }
+
+        // Used by the --action harness to run one real action without a click.
+        public void RunActionForTest(string scriptName, string arguments)
+        {
+            StartAction("Build", scriptName, arguments);
+        }
 
         private Button MakeButton(string text, Color back)
         {
@@ -295,6 +307,7 @@ namespace MerlinRouterSandbox.Desktop
 
             string elapsed = Pretty.Duration(outcome.Elapsed);
             elapsedLabel.Text = "Elapsed: " + elapsed;
+            lastExitCode = outcome.ExitCode;
 
             if (outcome.Canceled)
             {

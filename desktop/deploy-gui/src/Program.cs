@@ -27,6 +27,10 @@ namespace MerlinRouterSandbox.Desktop
             {
                 return SelfTest();
             }
+            if (args.Length >= 1 && args[0] == "--host-selftest")
+            {
+                return HostSelfTest(args);
+            }
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
@@ -57,6 +61,59 @@ namespace MerlinRouterSandbox.Desktop
                       report.IndexOf("tabs=4", StringComparison.Ordinal) >= 0;
             Console.WriteLine("probe=" + (ok ? "ok" : "failed"));
             return ok ? 0 : 1;
+        }
+
+        // Exercises the exact Docker and health helpers the Host button uses.
+        // Cleans up the containers it started unless --keep is passed.
+        private static int HostSelfTest(string[] args)
+        {
+            UiProbe.AttachToParentConsole();
+            bool keep = false;
+            for (int i = 0; i < args.Length; i++) { if (args[i] == "--keep") keep = true; }
+
+            string repo = Repo.Find(AppDomain.CurrentDomain.BaseDirectory);
+            if (repo == null)
+            {
+                Console.WriteLine("repo-root=missing");
+                return 1;
+            }
+            string compose = Path.Combine(repo, "compose.yaml");
+            Console.WriteLine("repo-root=found");
+            Console.WriteLine("repo=" + repo);
+            Console.WriteLine("compose=" + File.Exists(compose).ToString());
+            if (!File.Exists(compose)) return 1;
+
+            string project = Docker.ComposeProject(repo, compose);
+            Console.WriteLine("project=" + project);
+            Console.WriteLine("command=docker compose -f compose.yaml up -d");
+
+            ProcessOutcome up = Docker.Compose(repo, string.Empty, "up -d",
+                delegate(string line) { Console.WriteLine("  " + line); },
+                delegate(string line) { Console.WriteLine("  ! " + line); });
+            Console.WriteLine("compose-exit=" + up.ExitCode.ToString());
+            if (!string.IsNullOrEmpty(up.Failure)) Console.WriteLine("compose-failure=" + up.Failure);
+            if (up.ExitCode != 0)
+            {
+                Console.WriteLine("result=failed-before-health");
+                return 1;
+            }
+
+            bool healthy = Docker.WaitForHealthy("http://127.0.0.1:8791/health", 180,
+                delegate(string line) { Console.WriteLine(line); }, null);
+            Console.WriteLine("health=" + healthy.ToString().ToLowerInvariant());
+            Net.Address lan = Net.LanAddress();
+            Console.WriteLine("lan=" + (lan == null ? "none" : "http://" + lan.IPv4 + ":8791/"));
+
+            if (!keep)
+            {
+                Console.WriteLine("Cleaning up with docker compose down.");
+                Docker.Compose(repo, string.Empty, "down --remove-orphans",
+                    delegate(string line) { Console.WriteLine("  " + line); },
+                    delegate(string line) { Console.WriteLine("  ! " + line); });
+            }
+
+            Console.WriteLine("result=" + (healthy ? "healthy" : "unhealthy"));
+            return healthy ? 0 : 1;
         }
 
         // Headless environment and persistence check. Reads only, plus a temporary
