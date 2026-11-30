@@ -1,10 +1,19 @@
 // Small DOM helpers. No framework, no build step.
 
+const SVG_NS = "http://www.w3.org/2000/svg";
+
 export function h(tag, props = {}, ...children) {
-  const element = document.createElement(tag);
+  // An SVG element built with createElement() is an unknown HTML element that
+  // serialises like SVG and renders nothing, so the namespace has to be explicit.
+  const namespace = props.ns === "svg" ? SVG_NS : null;
+  const element = namespace ? document.createElementNS(namespace, tag) : document.createElement(tag);
   for (const [key, value] of Object.entries(props ?? {})) {
+    if (key === "ns") continue;
     if (value === null || value === undefined || value === false) continue;
-    if (key === "class") element.className = value;
+    if (key === "class") {
+      if (namespace) element.setAttribute("class", value);
+      else element.className = value;
+    }
     else if (key === "html") element.innerHTML = value;
     else if (key === "dataset") Object.assign(element.dataset, value);
     else if (key === "style" && typeof value === "object") Object.assign(element.style, value);

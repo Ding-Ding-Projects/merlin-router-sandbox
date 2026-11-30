@@ -1,18 +1,19 @@
 import { api } from "../api.js";
 import { h, mount, toast } from "../core.js";
-import { LANGUAGES, language, setLanguage, t } from "../i18n.js";
+import { LANGUAGES, setLanguage, t } from "../i18n.js";
 import {
   EASINGS,
   MOTION_KINDS,
   MOTION_PROFILES,
   applyTheme,
   getPrefs,
+  resetPrefs,
   setPref,
-  subscribe,
 } from "../prefs.js";
 import { createRegexBuilder, compile, matchAll } from "../regex.js";
 import { sound } from "../sound.js";
 import { applyWording, currentWording, restoreWording, validateWording, celebrate } from "../vocab.js";
+import { FUNNY_LABELS, line } from "../voice.js";
 import { panel } from "./form.js";
 
 export default {
@@ -317,7 +318,113 @@ export default {
               ...LANGUAGES.map((entry) => h("option", { value: entry.code, selected: prefs.language === entry.code }, entry.label)),
             ),
           ),
+          h(
+            "label",
+            { class: "field" },
+            h("span", {}, t("app.density")),
+            h(
+              "select",
+              {
+                onchange: (event) => {
+                  setPref({ density: event.target.value });
+                  applyTheme();
+                },
+              },
+              h("option", { value: "comfortable", selected: getPrefs().density === "comfortable" }, "Comfortable"),
+              h("option", { value: "dense", selected: getPrefs().density === "dense" }, "Dense"),
+            ),
+          ),
         ),
+        h(
+          "div",
+          { class: "field" },
+          h("span", {}, t("app.accent")),
+          h(
+            "div",
+            { class: "row" },
+            h("input", {
+              type: "range",
+              min: "0",
+              max: "359",
+              step: "1",
+              value: String(getPrefs().accentHue),
+              "aria-label": t("app.accent"),
+              style: { flex: "1" },
+              oninput: (event) => {
+                setPref({ accentHue: Number(event.target.value) });
+                applyTheme();
+                document.body.style.background = "";
+              },
+            }),
+            h("span", { class: "faint mono" }, String(getPrefs().accentHue)),
+            ...[0, 60, 120, 205, 280, 330].map((hue) =>
+              h("button", {
+                class: "flag",
+                type: "button",
+                title: "Accent " + hue,
+                style: { background: "oklch(0.72 0.16 " + hue + ")", width: "22px", minWidth: "22px", height: "22px", padding: "0" },
+                "aria-label": "Accent hue " + hue,
+                onclick: () => {
+                  setPref({ accentHue: hue });
+                  applyTheme();
+                  refresh();
+                },
+              }),
+            ),
+          ),
+        ),
+        h(
+          "label",
+          { class: "check" },
+          h("input", {
+            type: "checkbox",
+            checked: getPrefs().notifications,
+            onchange: (event) => setPref({ notifications: event.target.checked }),
+          }),
+          h("span", {}, "Show the notification count in the top bar"),
+        ),
+        h(
+          "div",
+          { class: "row" },
+          h(
+            "button",
+            {
+              class: "btn btn--ghost btn--sm",
+              type: "button",
+              onclick: () => {
+                resetPrefs();
+                applyTheme();
+                setLanguage("en");
+                refresh({ nav: true });
+                toast("Preferences reset.", { tone: "ok" });
+              },
+            },
+            t("app.resetPreferences"),
+          ),
+        ),
+      ),
+      panel(
+        t("app.funny"),
+        "Changes the small lines the app writes, never the facts.",
+        h(
+          "div",
+          { class: "row" },
+          h("input", {
+            type: "range",
+            min: "0",
+            max: "3",
+            step: "1",
+            value: String(getPrefs().funny),
+            "aria-label": t("app.funny"),
+            style: { flex: "1" },
+            oninput: (event) => {
+              setPref({ funny: Number(event.target.value) });
+              refresh();
+            },
+          }),
+          h("span", { class: "chip" }, FUNNY_LABELS[Math.min(3, Math.max(0, Number(getPrefs().funny) || 0))]),
+        ),
+        h("p", { class: "muted", "aria-live": "polite" }, line("diagnostics.clear")),
       ),
       panel(t("settings.motion"), "Every kind can be tuned, and reduced-motion overrides all of it.", motionHost),
       panel(

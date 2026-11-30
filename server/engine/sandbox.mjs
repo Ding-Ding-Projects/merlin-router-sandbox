@@ -262,6 +262,12 @@ export class Sandbox {
   factoryResetToProfile(profileName) {
     if (!PROFILES[profileName]) return { ok: false, error: "Unknown profile." };
     const baseline = seedFromProfile(profileName);
+    const runtime = runtimeDefaults({
+      mac: bootstrapMac(this.state.seed),
+      lanIp: baseline.values.lan_ipaddr ?? "192.168.50.1",
+    });
+    baseline.values = { ...runtime, ...baseline.values };
+    baseline.derivedKeys = Object.keys(runtime).filter((key) => !(key in seedFromProfile(profileName).values));
     const before = { ...this.state.nvram };
     this.state.profile = profileName;
     this.state.baseline = {
@@ -294,8 +300,14 @@ export class Sandbox {
 
   factoryReset() {
     const baseline = seedFromProfile(this.state.profile);
+    const runtime = runtimeDefaults({
+      mac: bootstrapMac(this.state.seed),
+      lanIp: baseline.values.lan_ipaddr ?? "192.168.50.1",
+    });
+    baseline.values = { ...runtime, ...baseline.values };
     const before = { ...this.state.nvram };
     this.state.nvram = { ...baseline.values };
+    this.state.baselineSnapshot = { ...baseline.values };
     this.state.revision += 1;
     const now = new Date().toISOString();
     this.state.updatedAt = now;

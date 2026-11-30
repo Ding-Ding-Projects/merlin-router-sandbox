@@ -6,3 +6,13 @@ dist/
 .DS_Store
 Thumbs.db
 .env
+
+# Build output and compiled companions are release assets, never tracked source.
+desktop/**/bin/
+desktop/**/obj/
+appliance/dist/
+*.exe
+*.msi
+*.ova
+*.img
+*.qcow2

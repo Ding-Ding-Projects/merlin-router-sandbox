@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-11-30",
+  "note": "Every entry names where the behaviour lives. A feature is only marked done when the cited code path exists and runs; anything the interface or engine does not do is marked unfinished with the reason.",
+  "features": [
+    {
+      "id": "firmware-defaults",
+      "name": "Baseline from the firmware's own defaults table",
+      "area": "Simulation",
+      "status": "done",
+      "evidence": "server/engine/nvram.mjs: seedFromProfile reads source-data/merlin/nvram-defaults.json and evaluates each row's preprocessor condition",
+      "note": "4600 rows are evaluated for the RT-BE88U profile. A row whose condition cannot be decided is skipped, not guessed."
+    },
+    {
+      "id": "runtime-defaults",
+      "name": "Values the firmware computes at first boot",
+      "area": "Simulation",
+      "status": "done",
+      "evidence": "server/engine/nvram.mjs: runtimeDefaults, RUNTIME_DEFAULTS_SOURCE",
+      "note": "SSIDs derived from the last MAC octet, LAN address 192.168.50.1, pool .2 to .254, one day lease. These are marked derived, not stored."
+    },
+    {
+      "id": "model-profiles",
+      "name": "Three model profiles with explicit preprocessor symbols",
+      "area": "Simulation",
+      "status": "done",
+      "evidence": "server/engine/nvram.mjs: PROFILES (RT-BE88U, RT-AX88U, GT-AX11000)",
+      "note": "The profile is chosen at process start with SANDBOX_PROFILE, defaulting to RT-BE88U."
+    },
+    {
+      "id": "profile-switch-ui",
+      "name": "Switch the model profile from the interface",
+      "area": "Interface",
+      "status": "unfinished",
+      "evidence": "server/engine/sandbox.mjs: factoryResetToProfile exists and POST /api/sandbox/profile calls it, but no view exposes the control",
+      "note": "The HTTP route works. A person cannot reach it from the sandbox screens yet."
+    },
+    {
+      "id": "owner-account",
+      "name": "First-run owner account with scrypt password hashing",
+      "area": "Access",
+      "status": "done",
+      "evidence": "server/auth.mjs: claimOwner, hashPassword; POST /api/auth/claim",
+      "note": "Name 3 to 32 characters, password at least 12 characters. One owner only; later claims are refused."
+    },
+    {
+      "id": "sign-in-throttle",
+      "name": "Sign-in throttled after repeated failures",
+      "area": "Access",
+      "status": "done",
+      "evidence": "server/auth.mjs: signIn counts attempts per address and refuses after 8 within 15 minutes",
+      "note": "The counter is stored in data/auth.json and cleared by a successful sign-in."
+    },
+    {
+      "id": "session-cookie",
+      "name": "Signed-in sessions with an HttpOnly cookie",
+      "area": "Access",
+      "status": "done",
+      "evidence": "server/auth.mjs: session lifetime 12 hours, SameSite=Lax, HttpOnly",
+      "note": "There is no CSRF token on state-changing requests; the cookie is SameSite=Lax and the API expects JSON bodies."
+    },
+    {
+      "id": "overview-health",
+      "name": "Overview with health, address, internet state and recent changes",
+      "area": "Interface",
+      "status": "done",
+      "evidence": "public/js/views/overview.js, server/engine/world.mjs: healthSummary",
+      "note": "Health is broken when any diagnostic is an error, attention when any is a warning, healthy otherwise."
+    },
+    {
+      "id": "device-household",
+      "name": "Twelve simulated household devices with leases and traffic",
+      "area": "Simulation",
+      "status": "done",
+      "evidence": "server/engine/world.mjs: DEVICE_CAST, buildDevices, simulate",
+      "note": "Addresses, MACs and traffic are derived from the sandbox seed and the current subnet, not stored."
+    },
+    {
+      "id": "device-block",
+      "name": "Block and unblock one device from the router",
+      "area": "Firewall",
+      "status": "done",
+      "evidence": "public/js/views/devices.js writes fw_lw_enable_x<N>; server/engine/world.mjs: deviceBlocked",
+      "note": "16 local-rule slots. A blocked device is offline in the model and loses access to the router page."
+    },
+    {
+      "id": "wan-config",
+      "name": "WAN modes, DNS mode and MTU",
+      "area": "Editing",
+      "status": "done",
+      "evidence": "public/js/views/internet.js; server/engine/derive.mjs: deriveWan, WAN_PROTOCOLS",
+      "note": "DHCP, static, PPPoE, PPTP and L2TP. Static and tunnel modes report the exact keys they still need."
+    },
+    {
+      "id": "wan-exposure",
+      "name": "Administration from the WAN side, with diagnostics",
+      "area": "Firewall",
+      "status": "done",
+      "evidence": "server/engine/derive.mjs: misc_http_x, http_wanport; diagnostic code wan-admin",
+      "note": "The sandbox opens no real port. It reports what the firmware would expose."
+    },
+    {
+      "id": "lan-addressing",
+      "name": "LAN address, netmask, DHCP pool and computed subnet",
+      "area": "Editing",
+      "status": "done",
+      "evidence": "server/engine/derive.mjs: deriveLan, subnetOf; public/js/views/network.js",
+      "note": "Pool and router-inside-pool mistakes are reported as errors before anything is applied."
+    },
+    {
+      "id": "dhcp-leases",
+      "name": "Lease table for online devices",
+      "area": "Simulation",
+      "status": "done",
+      "evidence": "server/engine/world.mjs: simulate builds leases with expiresAt from dhcp_lease",
+      "note": "The lease time is displayed and used for the expiry timestamp. The sandbox does not run a DHCP server, so nothing is actually reclaimed."
+    },
+    {
+      "id": "static-leases",
+      "name": "Create a static DHCP reservation from the interface",
+      "area": "Editing",
+      "status": "unfinished",
+      "evidence": "server/engine/world.mjs reads dhcp_staticlist, but no view writes it",
+      "note": "A reservation placed in the settings browser by hand is honoured by the device model. There is no purpose-built control for it."
+    },
+    {
+      "id": "wireless-radios",
+      "name": "Per-band radios with SSID, password, security mode, channel and width",
+      "area": "Wireless",
+      "status": "done",
+      "evidence": "public/js/views/wireless.js; server/engine/derive.mjs: deriveRadios, BANDS, SECURITY",
+      "note": "2.4 GHz, 5 GHz, 5 GHz-2 and 6 GHz use wl0 to wl3. A radio appears only when its keys exist."
+    },
+    {
+      "id": "guest-networks",
+      "name": "Up to three guest networks per radio, with isolation",
+      "area": "Wireless",
+      "status": "done",
+      "evidence": "server/engine/derive.mjs: guests from wl<N>.<1-3>_*; public/js/views/wireless.js: guestSection",
+      "note": "A guest network that is enabled but not isolated raises wifi-guest-not-isolated-<unit>."
+    },
+    {
+      "id": "radio-warnings",
+      "name": "Wireless warnings for impossible or risky settings",
+      "area": "Wireless",
+      "status": "done",
+      "evidence": "server/engine/derive.mjs: radioWarnings",
+      "note": "Covers invalid channels, a wide channel at the top of the band, short passwords, open networks and 40 MHz on 2.4 GHz."
+    },
+    {
+      "id": "port-forwards",
+      "name": "32 port forward slots with protocol and port ranges",
+      "area": "Firewall",
+      "status": "done",
+      "evidence": "server/engine/derive.mjs: deriveFirewall vts_*; server/engine/world.mjs: testInbound, portMatches",
+      "note": "Ports accept a number, a comma list or a from:to range. A forward beats the DMZ, and the DMZ beats the default drop."
+    },
+    {
+      "id": "port-test",
+      "name": "Inbound port test",
+      "area": "Diagnostics",
+      "status": "done",
+      "evidence": "POST /api/sandbox/test-port, public/js/views/firewall.js",
+      "note": "This evaluates the rule table. No packet leaves the process."
+    },
+    {
+      "id": "dmz",
+      "name": "DMZ target with an open-port warning",
+      "area": "Firewall",
+      "status": "done",
+      "evidence": "server/engine/derive.mjs: dmz_ipaddr; diagnostic code dmz-open",
+      "note": "The DMZ address receives every unsolicited inbound port that no forward claims."
+    },
+    {
+      "id": "url-keyword-filters",
+      "name": "URL and keyword filter settings",
+      "area": "Firewall",
+      "status": "done",
+      "evidence": "server/engine/derive.mjs: url_list, keyword_list split on < and newlines",
+      "note": "The sandbox stores and displays the lists. It does not filter any simulated traffic with them."
+    },
+    {
+      "id": "vpn-settings",
+      "name": "OpenVPN server and clients, WireGuard server and peers",
+      "area": "VPNS",
+      "status": "done",
+      "evidence": "server/engine/derive.mjs: deriveVpn; public/js/views/vpn.js",
+      "note": "Settings are modelled and editable. No tunnel is built and no key material is generated."
+    },
+    {
+      "id": "qos-settings",
+      "name": "QoS engine, bandwidth ceilings and four priority rules",
+      "area": "Editing",
+      "status": "done",
+      "evidence": "server/engine/derive.mjs: deriveQos; public/js/views/qos.js",
+      "note": "Traffic is not shaped. The engine name is derived from qos_enable and qos_type."
+    },
+    {
+      "id": "parental-controls",
+      "name": "Parental control entries and the DNS filter flag",
+      "area": "Editing",
+      "status": "done",
+      "evidence": "server/engine/derive.mjs: deriveParental (MULTIFILTER_*), public/js/views/parental.js",
+      "note": "Schedules are stored and listed. No schedule is enforced against the simulated devices."
+    },
+    {
+      "id": "staged-editor",
+      "name": "Staged editing with a preview of changes and world effects",
+      "area": "Editing",
+      "status": "done",
+      "evidence": "public/js/views/form.js: createEditor; POST /api/sandbox/preview",
+      "note": "A field only writes into a patch. The preview lists key changes, derived differences and diagnostics."
+    },
+    {
+      "id": "validation",
+      "name": "Value validation before anything is applied",
+      "area": "Editing",
+      "status": "done",
+      "evidence": "server/engine/nvram.mjs: validateValue, maxLength; server/engine/derive.mjs: validatePatch",
+      "note": "IPv4, subnet mask, MAC, port range, SSID byte length, password length, channel range, enum values and key syntax."
+    },
+    {
+      "id": "history",
+      "name": "Change history with per-key before and after values",
+      "area": "History",
+      "status": "done",
+      "evidence": "server/engine/sandbox.mjs: state.history, MAX_HISTORY 500",
+      "note": "The oldest entries are dropped once 500 are reached. The interface shows the newest 40."
+    },
+    {
+      "id": "snapshots",
+      "name": "Snapshots and restore",
+      "area": "History",
+      "status": "done",
+      "evidence": "server/engine/sandbox.mjs: snapshot, restore, MAX_SNAPSHOTS 40",
+      "note": "The oldest snapshot is dropped when a 41st is taken. A restore is recorded as its own history entry."
+    },
+    {
+      "id": "undo",
+      "name": "Undo the last applied change set",
+      "area": "Recovery",
+      "status": "done",
+      "evidence": "server/engine/sandbox.mjs: undoLast",
+      "note": "Only the most recent apply entry with changes is undone, and the undo is itself an apply, so it can be undone again."
+    },
+    {
+      "id": "factory-reset",
+      "name": "Factory reset to the defaults table",
+      "area": "Recovery",
+      "status": "done",
+      "evidence": "server/engine/sandbox.mjs: factoryReset",
+      "note": "Resets to seedFromProfile values only. See the unfinished entry below for what that leaves out."
+    },
+    {
+      "id": "reset-runtime-defaults",
+      "name": "Factory reset restores firmware-computed values",
+      "area": "Recovery",
+      "status": "unfinished",
+      "evidence": "server/engine/sandbox.mjs: factoryReset and factoryResetToProfile assign baseline.values, which do not include runtimeDefaults keys",
+      "note": "After a reset, wl0_ssid, lan_ipaddr, dhcp_start and the other derived keys are absent, so radios disappear from the model until the sandbox is recreated."
+    },
+    {
+      "id": "rescue-console",
+      "name": "Rescue console with three routes back",
+      "area": "Recovery",
+      "status": "done",
+      "evidence": "public/js/views/rescue.js; POST /api/sandbox/renew-lease, /undo, /reset",
+      "note": "Renew the admin lease, undo the last change, or reset. Each route is described in the recovery article."
+    },
+    {
+      "id": "lab-scenarios",
+      "name": "Eight documented failure scenarios",
+      "area": "Lab",
+      "status": "done",
+      "evidence": "server/engine/sandbox.mjs: buildScenarios",
+      "note": "Each scenario is a named patch applied through the normal path and recorded in history."
+    },
+    {
+      "id": "exports",
+      "name": "Export as NVRAM text, shell script or sandbox JSON",
+      "area": "Data",
+      "status": "done",
+      "evidence": "server/engine/sandbox.mjs: exportNvram, exportShellScript, exportJson; GET /api/sandbox/export",
+      "note": "The shell script skips keys the firmware writes for itself and ends with nvram commit."
+    },
+    {
+      "id": "import",
+      "name": "Import a sandbox JSON export",
+      "area": "Data",
+      "status": "done",
+      "evidence": "server/engine/sandbox.mjs: importJson; POST /api/sandbox/import",
+      "note": "Only a file whose kind is merlin-router-sandbox is accepted. It is applied through the same validation as any edit."
+    },
+    {
+      "id": "merlin-backup",
+      "name": "Read or write an encrypted Merlin settings backup",
+      "area": "Data",
+      "status": "unfinished",
+      "evidence": "server/engine/sandbox.mjs exports three plaintext formats only",
+      "note": "The firmware's own backup file is encrypted and is not reproduced. Plain NVRAM values are not a substitute."
+    },
+    {
+      "id": "settings-browser",
+      "name": "Search every NVRAM key, with a regex filter",
+      "area": "Interface",
+      "status": "done",
+      "evidence": "public/js/views/settings.js; GET /api/settings; public/js/regex.js",
+      "note": "Filters key and value text, shows up to 300 rows, and marks values that are derived rather than stored."
+    },
+    {
+      "id": "command-search",
+      "name": "Search across pages, settings keys, devices and scenarios",
+      "area": "Interface",
+      "status": "done",
+      "evidence": "public/js/search.js, Control or Command plus K",
+      "note": "Plain text by default. The builder beside it can take over with a pattern."
+    },
+    {
+      "id": "appearance",
+      "name": "Theme, motion editor, sound cues and personal wording",
+      "area": "Interface",
+      "status": "done",
+      "evidence": "public/js/prefs.js, public/js/sound.js, public/js/vocab.js, public/js/views/settings.js",
+      "note": "Stored in the browser. Reduced-motion overrides the motion editor."
+    },
+    {
+      "id": "ipv6",
+      "name": "IPv6 addressing and firewall behaviour",
+      "area": "Not simulated",
+      "status": "unfinished",
+      "evidence": "derive.mjs reads ipv6_fw_enable only; no IPv6 model exists",
+      "note": "IPv6 settings are stored like any other key. Nothing is derived from them."
+    },
+    {
+      "id": "usb-services",
+      "name": "USB shares, FTP, Samba, DDNS and AiMesh editing",
+      "area": "Not simulated",
+      "status": "unfinished",
+      "evidence": "source-data/merlin/pages.json lists the pages; no view or derivation exists",
+      "note": "The page inventory records these firmware pages for reference. The sandbox does not model their services."
+    },
+    {
+      "id": "real-router-link",
+      "name": "Read from or write to a physical router",
+      "area": "Not simulated",
+      "status": "unfinished",
+      "evidence": "no SSH, HTTP or serial client exists in the repository",
+      "note": "By design. Exports are text a person can review and copy; the sandbox never contacts hardware."
+    },
+    {
+      "id": "firmware-execution",
+      "name": "Run the router firmware itself",
+      "area": "Not simulated",
+      "status": "unfinished",
+      "evidence": "the engine reproduces the settings model in JavaScript",
+      "note": "The sandbox models what the settings mean. It does not run compiled firmware or a network stack."
+    },
+    {
+      "id": "docs-site",
+      "name": "Documentation site with search, translations and a PDF edition",
+      "area": "Documentation",
+      "status": "done",
+      "evidence": "scripts/build-site.mjs, scripts/build-pdf.mjs, docs/articles, docs/wiki",
+      "note": "Generated with no dependencies. The PDF carries the English articles and every wiki page; the three Chinese translations are web-only because no CJK font is embedded."
+    }
+  ]
+}

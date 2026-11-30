@@ -1,6 +1,6 @@
 import { api, setUnauthorizedHandler } from "./api.js";
 import { announce, clear, h, mount, toast } from "./core.js";
-import { language, setLanguage, t } from "./i18n.js";
+import { setLanguage, t } from "./i18n.js";
 import { applyTheme, getPrefs, setPref, subscribe } from "./prefs.js";
 import { createSearchPanel, configureSearch, openSearch } from "./search.js";
 import { setWordingChangeHandler, installDropTarget, loadStoredWording } from "./vocab.js";
@@ -24,21 +24,8 @@ import about from "./views/about.js";
 import rescue from "./views/rescue.js";
 
 const VIEWS = [
-  overview,
-  devices,
-  internet,
-  network,
-  wireless,
-  firewall,
-  vpn,
-  qos,
-  parental,
-  lab,
-  rescue,
-  history,
-  move,
-  settings,
-  about,
+  overview, devices, internet, network, wireless, firewall, vpn, qos, parental,
+  lab, rescue, history, move, settings, about,
 ];
 
 const GROUPS = [
@@ -62,6 +49,7 @@ let railEl;
 let tabsEl;
 let contentEl;
 let titleEl;
+let pulseEl;
 
 function tabTitle(id) {
   const view = viewById.get(id);
@@ -71,7 +59,6 @@ function tabTitle(id) {
 function initialTabs() {
   const prefs = getPrefs();
   if (Array.isArray(prefs.openTabs)) return prefs.openTabs.filter((id) => viewById.has(id));
-  // A fresh install opens every page once; a closed tab stays closed.
   return VIEWS.map((view) => view.id).filter((id) => !prefs.closedTabs.includes(id));
 }
 
@@ -80,13 +67,14 @@ function buildShell() {
   tabsEl = h("div", { class: "tabs", role: "tablist", "aria-label": "Open pages" });
   contentEl = h("main", { class: "content", id: "main", tabindex: "-1" });
   titleEl = h("div", { class: "topbar__title" }, h("strong", {}, t("app.name")), h("span", {}, t("app.tagline")));
+  pulseEl = h("span", { class: "pulse", "aria-live": "polite" }, h("i", { class: "pulse__dot" }), h("span", {}, "…"));
 
   const searchButton = h(
     "button",
-    { class: "searchbar", type: "button", onclick: () => openSearch(), "aria-label": "Search the sandbox" },
+    { class: "searchbar", type: "button", onclick: () => openSearch(), "aria-label": t("action.search") },
     h("span", { "aria-hidden": "true" }, "⌕"),
-    h("span", { class: "faint" }, "Search settings, devices, pages…"),
-    h("kbd", { class: "faint" }, "Ctrl K"),
+    h("span", {}, "Search settings, devices, pages…"),
+    h("kbd", {}, "Ctrl K"),
   );
 
   const topbar = h(
@@ -98,20 +86,22 @@ function buildShell() {
       "☰",
     ),
     titleEl,
-    searchButton,
     h("span", { class: "spacer" }),
+    pulseEl,
+    searchButton,
     h(
       "button",
-      { class: "btn btn--sm", type: "button", onclick: () => navigate("rescue") },
-      "Rescue",
+      { class: "icon-btn", type: "button", "aria-label": t("app.notifications"), onclick: () => openNotifications() },
+      "🔔",
+    ),
+    h(
+      "button",
+      { class: "icon-btn", type: "button", "aria-label": t("app.shortcuts"), onclick: () => openShortcuts() },
+      "?",
     ),
   );
 
-  mount(
-    app,
-    railEl,
-    h("div", { class: "main" }, topbar, tabsEl, contentEl),
-  );
+  mount(app, railEl, h("div", { class: "main" }, topbar, tabsEl, contentEl));
   app.dataset.rail = "closed";
 }
 
@@ -120,19 +110,14 @@ function toggleRail() {
 }
 
 function renderRail() {
-  const state_ = state.sandbox;
-  const warningCount = state_?.config?.diagnostics?.filter((d) => d.level === "error").length ?? 0;
+  const sandbox = state.sandbox;
+  const errors = sandbox?.config?.diagnostics?.filter((d) => d.level === "error").length ?? 0;
   clear(railEl).append(
     h(
       "div",
       { class: "brand" },
       h("span", { class: "brand__mark", "aria-hidden": "true" }, "MS"),
-      h(
-        "span",
-        { class: "brand__text" },
-        h("strong", {}, t("app.name")),
-        h("span", {}, state_?.profile ?? t("app.tagline")),
-      ),
+      h("span", { class: "brand__text" }, h("strong", {}, t("app.name")), h("span", {}, t("app.tagline"))),
     ),
     ...GROUPS.map((group) =>
       h(
@@ -141,19 +126,19 @@ function renderRail() {
         h("p", { class: "nav-group__label" }, t(group.label)),
         ...group.items.map((id) => {
           const view = viewById.get(id);
-          const current = state.activeTab === id;
           return h(
             "button",
             {
               class: "nav-item",
               type: "button",
-              "aria-current": current ? "page" : null,
+              "aria-current": state.activeTab === id ? "page" : null,
+              "aria-label": t(`nav.${view.label}`, view.label),
               onclick: () => navigate(id),
             },
             h("span", { class: "nav-item__icon", "aria-hidden": "true" }, view.icon),
             h("span", {}, t(`nav.${view.label}`, view.label)),
-            id === "rescue" && warningCount
-              ? h("span", { class: "nav-item__badge", "aria-label": `${warningCount} errors` }, String(warningCount))
+            id === "rescue" && errors
+              ? h("span", { class: "nav-item__badge", "aria-label": `${errors} errors` }, String(errors))
               : null,
           );
         }),
@@ -164,21 +149,28 @@ function renderRail() {
       { class: "rail__foot" },
       h(
         "button",
-        { class: "nav-item", type: "button", onclick: () => navigate("history") },
+        {
+          class: "nav-item",
+          type: "button",
+          "aria-label": t("action.undo"),
+          onclick: () => navigate("history"),
+        },
         h("span", { class: "nav-item__icon", "aria-hidden": "true" }, "↺"),
-        h("span", {}, t("action.undo")),
-        h(
-          "span",
-          { class: "faint mono", style: { marginLeft: "auto" } },
-          `r${state_?.revision ?? "—"}`,
-        ),
-      ),
-      h(
-        "p",
-        { class: "rail__note" },
-        state_ ? `${state_.world.totals.online} devices online` : "",
+        h("span", {}, `${t("action.undo")} · r${sandbox?.revision ?? "—"}`),
       ),
     ),
+  );
+}
+
+function renderPulse() {
+  if (!pulseEl || !state.sandbox) return;
+  const { health, world } = state.sandbox;
+  const bad = health.state === "broken" || !world.admin.reachable;
+  const warn = health.state === "attention";
+  pulseEl.className = `pulse ${bad ? "pulse--bad" : warn ? "pulse--warn" : ""}`;
+  pulseEl.replaceChildren(
+    h("i", { class: "pulse__dot" }),
+    h("span", {}, bad ? t("status.broken") : warn ? t("status.attention") : t("status.healthy")),
   );
 }
 
@@ -231,26 +223,22 @@ function closeTab(id) {
   state.tabs = state.tabs.filter((entry) => entry !== id);
   const prefs = getPrefs();
   setPref({ openTabs: state.tabs, closedTabs: [...new Set([...prefs.closedTabs, id])] });
-  if (state.activeTab === id) {
-    state.activeTab = state.tabs[Math.max(0, index - 1)];
-  }
+  if (state.activeTab === id) state.activeTab = state.tabs[Math.max(0, index - 1)];
   renderTabs();
   renderView();
 }
 
 function openCatalog() {
-  const input = h("input", {
-    type: "search",
-    placeholder: "Search the catalogue",
-    "aria-label": "Search the catalogue",
-  });
+  const input = h("input", { type: "search", placeholder: "Search the catalogue", "aria-label": "Search the catalogue" });
   const list = h("div", { class: "stack--tight" });
   const labelFor = (view) => t(`nav.${view.label}`, view.label);
   function filter() {
     const needle = input.value.toLowerCase();
     mount(
       list,
-      ...VIEWS.filter((view) => !needle || labelFor(view).toLowerCase().includes(needle) || view.description.toLowerCase().includes(needle)).map((view) =>
+      ...VIEWS.filter(
+        (view) => !needle || labelFor(view).toLowerCase().includes(needle) || view.description.toLowerCase().includes(needle),
+      ).map((view) =>
         h(
           "button",
           {
@@ -297,16 +285,83 @@ function openCatalog() {
         "Open every tab",
       ),
     ),
-    h(
-      "div",
-      { class: "dialog__foot" },
-      h("button", { class: "btn", type: "button", onclick: () => dialog.close() }, t("action.close")),
-    ),
+    h("div", { class: "dialog__foot" }, h("button", { class: "btn", type: "button", onclick: () => dialog.close() }, t("action.close"))),
   );
   document.body.append(dialog);
   dialog.addEventListener("close", () => dialog.remove());
   dialog.showModal();
   input.focus();
+}
+
+function openNotifications() {
+  const sandbox = state.sandbox;
+  const items = [
+    ...(sandbox?.config?.diagnostics ?? []).map((diag) => ({
+      tone: diag.level === "error" ? "bad" : diag.level === "warning" ? "warn" : "info",
+      title: diag.message,
+      detail: diag.code,
+    })),
+    ...(sandbox?.history ?? []).slice(0, 6).map((entry) => ({
+      tone: "info",
+      title: entry.reason || `${entry.changes.length} settings`,
+      detail: entry.kind,
+    })),
+  ];
+  const body = items.length
+    ? h(
+        "div",
+        { class: "stack--tight" },
+        ...items.map((item) =>
+          h(
+            "div",
+            { class: `notice notice--${item.tone === "bad" ? "bad" : item.tone === "warn" ? "warn" : ""}` },
+            h("span", { class: "notice__icon" }, item.tone === "bad" ? "✕" : item.tone === "warn" ? "!" : "i"),
+            h("span", { class: "notice__text" }, h("strong", {}, item.title), h("span", {}, item.detail)),
+          ),
+        ),
+      )
+    : h("p", { class: "muted" }, t("app.noNotifications"));
+  const dialog = h(
+    "dialog",
+    { "aria-label": t("app.notifications") },
+    h("div", { class: "dialog__head" }, h("h2", {}, t("app.notifications"))),
+    h("div", { class: "dialog__body" }, body),
+    h("div", { class: "dialog__foot" }, h("button", { class: "btn", type: "button", onclick: () => dialog.close() }, t("action.close"))),
+  );
+  document.body.append(dialog);
+  dialog.addEventListener("close", () => dialog.remove());
+  dialog.showModal();
+}
+
+function openShortcuts() {
+  const rows = [
+    ["Ctrl K", t("shortcuts.search")],
+    ["↑ ↓", t("shortcuts.nav")],
+    ["Enter", t("action.open")],
+    ["Esc", t("shortcuts.cancel")],
+    ["Ctrl Shift B", t("shortcuts.tabs")],
+    ["?", t("shortcuts.help")],
+  ];
+  const dialog = h(
+    "dialog",
+    { "aria-label": t("shortcuts.title") },
+    h("div", { class: "dialog__head" }, h("h2", {}, t("shortcuts.title"))),
+    h(
+      "div",
+      { class: "dialog__body" },
+      h(
+        "dl",
+        { class: "kv" },
+        ...rows.map(([keys, label]) =>
+          h("div", { class: "kv__row" }, h("dt", {}, label), h("dd", {}, h("kbd", {}, keys))),
+        ),
+      ),
+    ),
+    h("div", { class: "dialog__foot" }, h("button", { class: "btn", type: "button", onclick: () => dialog.close() }, t("shortcuts.close"))),
+  );
+  document.body.append(dialog);
+  dialog.addEventListener("close", () => dialog.remove());
+  dialog.showModal();
 }
 
 async function renderView() {
@@ -326,6 +381,7 @@ async function renderView() {
   const node = await view.render(ctx);
   mount(contentEl, state.editor.bar, node);
   state.editor.refresh();
+  renderPulse();
   document.title = `${t(`nav.${view.label}`, view.label)} · ${t("app.name")}`;
   announce(`${t(`nav.${view.label}`, view.label)} opened`);
 }
@@ -337,13 +393,13 @@ function navigate(id) {
     setPref({ openTabs: state.tabs, closedTabs: getPrefs().closedTabs.filter((entry) => entry !== id) });
   }
   state.activeTab = id;
-  if (window.innerWidth <= 900) app.dataset.rail = "closed";
+  if (window.innerWidth <= 1000) app.dataset.rail = "closed";
   renderTabs();
   renderRail();
   renderView();
 }
 
-async function reload({ keepEditor = false, nav = false } = {}) {
+async function reload({ nav = true } = {}) {
   try {
     const [sandbox, scenarios] = await Promise.all([
       api.state(),
@@ -351,13 +407,16 @@ async function reload({ keepEditor = false, nav = false } = {}) {
     ]);
     state.sandbox = sandbox;
     state.scenarios = scenarios.scenarios ?? state.scenarios;
-    state.editor = createEditor({
-      getState: () => state.sandbox,
-      refresh: (options) => reload(options),
+    state.editor = createEditor({ getState: () => state.sandbox, refresh: (options) => reload(options) });
+    configureSearch({
+      state: sandbox,
+      views: VIEWS.map((view) => ({ ...view, label: tabTitle(view.id) })),
+      scenarios: state.scenarios,
     });
-    configureSearch({ state: sandbox, views: VIEWS.map((view) => ({ ...view, label: tabTitle(view.id) })), scenarios: state.scenarios });
-    if (nav) renderRail();
-    else renderRail();
+    if (nav) {
+      renderRail();
+      renderPulse();
+    }
     state.activeTab ??= initialTabs()[0] ?? "overview";
     if (!state.tabs.includes(state.activeTab)) state.tabs.push(state.activeTab);
     renderTabs();
@@ -410,12 +469,26 @@ async function boot() {
   if (!state.tabs.length) state.tabs = ["overview"];
 
   window.addEventListener("keydown", (event) => {
+    const openDialog = document.querySelector("dialog[open]");
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
       openSearch();
+      return;
     }
-    if (event.key === "Escape" && document.querySelector(".searchpanel:not([hidden])")) {
-      document.querySelector(".searchpanel").hidden = true;
+    if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === "b") {
+      event.preventDefault();
+      openCatalog();
+      return;
+    }
+    if (event.key === "Escape") {
+      const panel = document.querySelector(".searchpanel:not([hidden])");
+      if (panel) panel.hidden = true;
+    }
+    if (event.key === "?" && !openDialog) {
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      event.preventDefault();
+      openShortcuts();
     }
   });
 
@@ -430,7 +503,7 @@ async function boot() {
         const input = contentEl.querySelector(`input[aria-label="${CSS.escape(item.action)}"]`);
         input?.focus();
         input?.scrollIntoView({ block: "center" });
-      }, 120);
+      }, 160);
     }
   });
 
@@ -439,7 +512,6 @@ async function boot() {
   window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", applyTheme);
 
   await reload();
-  renderRail();
 }
 
 boot();

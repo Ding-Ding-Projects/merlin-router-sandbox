@@ -89,6 +89,9 @@ export async function readJson(request, limit = 1_000_000) {
 export function createStatic(root) {
   const base = path.resolve(root);
   const etags = new Map();
+  // During development an ES module edited on disk must not be served from the
+  // browser's module cache, so the whole static surface opts out of caching.
+  const development = process.env.NODE_ENV !== "production";
 
   return async function serve(request, response, pathname) {
     const relative = decodeURIComponent(pathname).replace(/^\/+/, "");
@@ -121,7 +124,7 @@ export function createStatic(root) {
       ...SECURITY_HEADERS,
       "Content-Type": TYPES[extension] ?? "application/octet-stream",
       ETag: etag,
-      "Cache-Control": isHtml ? "no-cache" : "public, max-age=300, must-revalidate",
+      "Cache-Control": development ? "no-store" : isHtml ? "no-cache" : "public, max-age=300, must-revalidate",
       "Last-Modified": new Date(info.mtimeMs).toUTCString(),
     };
 

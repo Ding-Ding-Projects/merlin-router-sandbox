@@ -20,6 +20,35 @@ const strings = {
     "nav.qos": "Bandwidth",
     "nav.parental": "Parental controls",
     "nav.rescue": "Rescue",
+    "app.health": "Health",
+    "app.notifications": "Notifications",
+    "app.shortcuts": "Keyboard shortcuts",
+    "app.noNotifications": "Nothing needs you right now.",
+    "app.notificationCount": "items",
+    "app.density": "Density",
+    "app.accent": "Accent colour",
+    "app.funny": "Writing style",
+    "app.funny0": "Plain",
+    "app.funny1": "Light",
+    "app.funny2": "Dry",
+    "app.funny3": "Playful",
+    "app.resetPreferences": "Reset this browser's preferences",
+    "app.bilingual": "English and Chinese together",
+    "overview.live": "Live topology",
+    "overview.liveHelp": "Every device the sandbox simulates. Select one to see what the router knows about it.",
+    "overview.tapHint": "Select a device",
+    "overview.flowIn": "Down",
+    "overview.flowOut": "Up",
+    "shortcuts.title": "Keyboard shortcuts",
+    "shortcuts.search": "Open search",
+    "shortcuts.nav": "Move through results",
+    "shortcuts.apply": "Apply the staged changes",
+    "shortcuts.cancel": "Close a dialog or the search",
+    "shortcuts.tabs": "Open the tab catalogue",
+    "shortcuts.help": "Show this list",
+    "shortcuts.close": "Close",
+    "status.stale": "Needs a new address",
+    "devices.stale": "This device still holds an address from the network the router left. Renew its lease or change the router back.",
     "nav.lab": "Break it lab",
     "nav.history": "History",
     "nav.move": "Export & import",
@@ -402,6 +431,10 @@ let current = "en";
 const overrides = new Map();
 
 export function setLanguage(code) {
+  if (code === "bilingual") {
+    current = "bilingual";
+    return;
+  }
   current = strings[code] ? code : "en";
 }
 
@@ -410,7 +443,14 @@ export function language() {
 }
 
 export function t(key, fallback) {
-  return overrides.get(key) ?? strings[current]?.[key] ?? strings.en[key] ?? fallback ?? key;
+  const override = overrides.get(key);
+  if (override) return override;
+  if (current === "bilingual") {
+    const en = strings.en[key] ?? fallback ?? key;
+    const zh = strings["zh-HK"][key];
+    return zh && zh !== en ? `${en} · ${zh}` : en;
+  }
+  return strings[current]?.[key] ?? strings.en[key] ?? fallback ?? key;
 }
 
 // Personal wording replaces whole phrases, never partial words, and is applied

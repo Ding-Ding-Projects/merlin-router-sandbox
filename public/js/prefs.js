@@ -1,35 +1,39 @@
 // Preferences live in this browser only. Nothing here reaches the server.
 
-const KEY = "merlin-sandbox.prefs.v1";
+const KEY = "merlin-sandbox.prefs.v2";
 
 export const DEFAULT_PREFS = {
-  theme: "system", // system | dark | light
-  language: "en",
+  theme: "dark", // dark | light | system
+  language: "en", // en | zh-HK | bilingual
+  accentHue: 205,
+  density: "comfortable", // comfortable | dense
+  funny: 2, // 0 plain, 1 light, 2 dry, 3 playful
   motion: {
     enabled: true,
     speed: 1,
     kinds: {
-      "page-entry": { on: true, duration: 320, delay: 0, easing: "standard" },
+      "page-entry": { on: true, duration: 380, delay: 0, easing: "standard" },
       "list-stagger": { on: true, duration: 240, delay: 30, easing: "standard" },
-      cards: { on: true, duration: 260, delay: 0, easing: "emphasized" },
-      dialog: { on: true, duration: 220, delay: 0, easing: "emphasized" },
-      toast: { on: true, duration: 220, delay: 0, easing: "standard" },
-      "live-pulse": { on: true, duration: 1800, delay: 0, easing: "standard" },
-      "hover-lift": { on: true, duration: 120, delay: 0, easing: "standard" },
+      cards: { on: true, duration: 280, delay: 0, easing: "emphasized" },
+      dialog: { on: true, duration: 280, delay: 0, easing: "spring" },
+      toast: { on: true, duration: 260, delay: 0, easing: "spring" },
+      "live-pulse": { on: true, duration: 2400, delay: 0, easing: "standard" },
+      "hover-lift": { on: true, duration: 130, delay: 0, easing: "emphasized" },
     },
   },
   sounds: { enabled: true, volume: 0.35 },
-  openTabs: null, // null means "offer every tab" on first run
+  notifications: true,
+  openTabs: null,
   closedTabs: [],
-  railCollapsed: false,
 };
+
+const LEGACY_KEY = "merlin-sandbox.prefs.v1";
 
 function read() {
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = localStorage.getItem(KEY) ?? localStorage.getItem(LEGACY_KEY);
     if (!raw) return structuredClone(DEFAULT_PREFS);
-    const parsed = JSON.parse(raw);
-    return merge(structuredClone(DEFAULT_PREFS), parsed);
+    return merge(structuredClone(DEFAULT_PREFS), JSON.parse(raw));
   } catch {
     return structuredClone(DEFAULT_PREFS);
   }
@@ -37,7 +41,10 @@ function read() {
 
 function merge(base, patch) {
   for (const [key, value] of Object.entries(patch ?? {})) {
-    if (value && typeof value === "object" && !Array.isArray(value) && base[key] && typeof base[key] === "object" && !Array.isArray(base[key])) {
+    if (
+      value && typeof value === "object" && !Array.isArray(value) &&
+      base[key] && typeof base[key] === "object" && !Array.isArray(base[key])
+    ) {
       base[key] = merge(base[key], value);
     } else if (value !== undefined) {
       base[key] = value;
@@ -78,24 +85,27 @@ export function resolvedTheme() {
 }
 
 export function applyTheme() {
-  document.documentElement.dataset.theme = resolvedTheme();
-  document.documentElement.dataset.motion = prefs.motion.enabled ? "on" : "off";
+  const root = document.documentElement;
+  root.dataset.theme = resolvedTheme();
+  root.dataset.motion = prefs.motion.enabled ? "on" : "off";
+  root.dataset.density = prefs.density === "dense" ? "dense" : "comfortable";
+  root.style.setProperty("--hue", String(prefs.accentHue));
   const speed = prefs.motion.enabled ? Math.min(3, Math.max(0.2, Number(prefs.motion.speed) || 1)) : 0.2;
-  document.documentElement.style.setProperty("--speed", String(speed));
+  root.style.setProperty("--speed", String(speed));
   for (const [kind, value] of Object.entries(prefs.motion.kinds ?? {})) {
     if (!value?.on) {
-      document.documentElement.style.setProperty(`--anim-${kind}`, "0ms");
+      root.style.setProperty(`--anim-${kind}`, "0ms");
       continue;
     }
-    document.documentElement.style.setProperty(`--anim-${kind}`, `${value.duration}ms`);
-    document.documentElement.style.setProperty(`--anim-${kind}-delay`, `${value.delay}ms`);
+    root.style.setProperty(`--anim-${kind}`, `${value.duration}ms`);
+    root.style.setProperty(`--anim-${kind}-delay`, `${value.delay}ms`);
   }
 }
 
 export const EASINGS = {
-  standard: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+  standard: "cubic-bezier(0.22, 0.9, 0.24, 1)",
   emphasized: "cubic-bezier(0.05, 0.7, 0.1, 1)",
-  spring: "cubic-bezier(0.34, 1.56, 0.64, 1)",
+  spring: "cubic-bezier(0.34, 1.4, 0.64, 1)",
   linear: "linear",
 };
 
@@ -105,7 +115,7 @@ export const MOTION_KINDS = [
   { id: "cards", label: "Cards" },
   { id: "dialog", label: "Dialogs" },
   { id: "toast", label: "Toasts" },
-  { id: "live-pulse", label: "Live values" },
+  { id: "live-pulse", label: "Live pulses" },
   { id: "hover-lift", label: "Hover lift" },
 ];
 

@@ -1,0 +1,142 @@
+<section class="page-head">
+  <p class="eyebrow">Documentation</p>
+  <h1>Merlin Router Sandbox</h1>
+  <p class="lede">
+    A disposable Asuswrt-Merlin router you can break on purpose. The sandbox does not run the
+    firmware. It reads the firmware's own settings table, models the router those settings describe,
+    and shows what a change would do to a small household before you make it on hardware.
+  </p>
+  <p class="meta">
+    <span>{{generated}}</span>
+    <span>{{feature-summary}}</span>
+    <span>No external assets</span>
+  </p>
+</section>
+
+<div class="card-grid">
+  <a class="card" href="guides.html">
+    <span class="card__title">Start with a task</span>
+    <p class="card__text">
+      Ten guided articles: change a Wi-Fi password, publish one port, move the router address,
+      recover from a lockout, export settings, read the diagnostics.
+    </p>
+    <span class="card__meta">Guides</span>
+  </a>
+  <a class="card" href="wiki.html">
+    <span class="card__title">Look something up</span>
+    <p class="card__text">
+      Six reference pages: getting started, NVRAM key basics, diagnostic codes, export formats,
+      troubleshooting, and the architecture behind the defaults.
+    </p>
+    <span class="card__meta">Wiki</span>
+  </a>
+  <a class="card" href="features.html">
+    <span class="card__title">Check what is real</span>
+    <p class="card__text">
+      Every documented feature with its status and the file that proves it. Anything the sandbox
+      does not do is listed as not built, with the reason.
+    </p>
+    <span class="card__meta">Feature status</span>
+  </a>
+  <a class="card" href="wiki/architecture-and-provenance.html">
+    <span class="card__title">See where the values come from</span>
+    <p class="card__text">
+      Upstream tag, commit, licence and the two source files the defaults and interface strings are
+      extracted from, with SHA-256 hashes.
+    </p>
+    <span class="card__meta">Provenance</span>
+  </a>
+</div>
+
+<section class="section">
+  <h2>What the sandbox is</h2>
+  <p class="intro">
+    The application is a local Node process with a browser interface. These pages are its
+    documentation, generated as plain HTML so they open without a server.
+  </p>
+  <div class="article">
+    <p>
+      The baseline is not invented. <code>scripts/extract-merlin-source.mjs</code> reads
+      <code>release/src/router/shared/defaults.c</code> from Asuswrt-Merlin 3006.102.9 and writes a
+      table of 4600 conditional rows. At start-up the engine evaluates those conditions against one
+      of three model profiles and keeps the values the real firmware would have compiled in. Values
+      the firmware computes rather than stores, such as the default SSIDs and the LAN address, are
+      reproduced from the same rules and marked as derived.
+    </p>
+    <p>
+      On top of that baseline the sandbox models a household of twelve devices, four wireless radios,
+      a DHCP pool, a firewall rule table, VPN and QoS settings, and the diagnostics a person needs to
+      notice a mistake. Every edit is staged, previewed as a list of key changes and world effects,
+      then applied as one revision that can be undone.
+    </p>
+    <div class="callout callout--limit">
+      <strong>What it does not do</strong>
+      It does not run compiled firmware, send a packet, open a port on your network, or read from a
+      real router. The encrypted Merlin settings backup format is not reproduced. The article
+      <a href="articles/limits.html">Understand what the sandbox does not simulate</a> lists each
+      limit and what the model does instead.
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>How to use this site</h2>
+  <p class="intro">Three things work on every page, including this one.</p>
+  <div class="card-grid">
+    <div class="card">
+      <span class="card__title">Search, with a regex builder</span>
+      <p class="card__text">
+        The box at the top filters every article and wiki page by title and body text. The builder
+        under it takes a pattern, validates it live, counts matches, and stays in step with the plain
+        query in both directions.
+      </p>
+    </div>
+    <div class="card">
+      <span class="card__title">Language</span>
+      <p class="card__text">
+        The interface switches between English and Traditional Chinese (Hong Kong). Three articles
+        have full translations; the rest say plainly that only English exists, rather than pretending
+        otherwise.
+      </p>
+    </div>
+    <div class="card">
+      <span class="card__title">Theme and motion</span>
+      <p class="card__text">
+        Follow the device, or force light or dark. A reduce-motion switch turns off animation, and
+        the operating system setting is respected even when the switch is off.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Where to go next</h2>
+  <div class="card-grid">
+    <a class="card" href="articles/change-wifi-password.html">
+      <span class="card__title">Change your Wi-Fi password</span>
+      <p class="card__text">Which keys change, what validation refuses, and what the model does not show you.</p>
+      <span class="card__meta">Guide</span>
+    </a>
+    <a class="card" href="articles/port-forward.html">
+      <span class="card__title">Make a port forward that works</span>
+      <p class="card__text">The 32 slots, the port syntax, and the order the router checks rules in.</p>
+      <span class="card__meta">Guide</span>
+    </a>
+    <a class="card" href="articles/recover-from-lockout.html">
+      <span class="card__title">Recover from a lockout</span>
+      <p class="card__text">Three routes back, and the one that quietly drops firmware-computed values.</p>
+      <span class="card__meta">Guide</span>
+    </a>
+    <a class="card" href="wiki/troubleshooting.html">
+      <span class="card__title">Troubleshooting</span>
+      <p class="card__text">Symptom, likely cause, exact check, and the action that fixes it.</p>
+      <span class="card__meta">Wiki</span>
+    </a>
+  </div>
+</section>
+
+<p class="meta">
+  Source: <code>site-src/home.html</code> and <code>docs/</code>. Built by
+  <code>scripts/build-site.mjs</code>; the PDF edition is built by <code>scripts/build-pdf.mjs</code>.
+  Captures of the running sandbox are to be captured; this page contains no screenshots.
+</p>

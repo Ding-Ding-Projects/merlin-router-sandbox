@@ -5,6 +5,7 @@ import { api } from "../api.js";
 import { h, mount, openDialog, toast } from "../core.js";
 import { t } from "../i18n.js";
 import { sound } from "../sound.js";
+import { line } from "../voice.js";
 
 export function createEditor({ getState, refresh }) {
   const patch = new Map();
@@ -64,7 +65,7 @@ export function createEditor({ getState, refresh }) {
       return;
     }
     if (!preview.changes.length) {
-      toast("Nothing to apply.");
+      toast(line("save.nothing"));
       patch.clear();
       updateBar();
       return;
@@ -154,7 +155,7 @@ export function createEditor({ getState, refresh }) {
               patch.clear();
               updateBar();
               sound.saved();
-              toast(`Applied ${result.applied} change${result.applied === 1 ? "" : "s"}.`, { tone: "ok" });
+              toast(line("apply.saved"), { tone: "ok" });
               refresh();
             } catch (error) {
               sound.failed();
