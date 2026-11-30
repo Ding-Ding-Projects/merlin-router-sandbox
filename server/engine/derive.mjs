@@ -429,15 +429,26 @@ export function collectDiagnostics({ nvram, lan, wan, radios, firewall }) {
     }
   }
 
+  // Two radios interfere only when they share a frequency range and a channel.
+  // Keying on the band label made every radio unique, so this check never fired.
+  const FAMILY = { wl0: "2.4 GHz", wl1: "5 GHz", wl2: "5 GHz", wl3: "6 GHz" };
   const activeChannels = new Map();
   for (const radio of radios) {
     if (!radio.enabled || radio.channel === 0) continue;
-    const key = `${radio.short}:${radio.channel}`;
-    activeChannels.set(key, (activeChannels.get(key) ?? 0) + 1);
+    const family = FAMILY[radio.unit] ?? radio.band;
+    const key = `${family}:${radio.channel}`;
+    const entry = activeChannels.get(key) ?? { count: 0, units: [] };
+    entry.count += 1;
+    entry.units.push(radio.unit);
+    activeChannels.set(key, entry);
   }
-  for (const [key, count] of activeChannels) {
-    if (count > 1) {
-      out.push({ level: "warning", code: "channel-duplicate", message: `Two radios use ${key}.` });
+  for (const [key, entry] of activeChannels) {
+    if (entry.count > 1) {
+      out.push({
+        level: "warning",
+        code: "channel-duplicate",
+        message: `${entry.units.join(" and ")} both use channel ${key.split(":")[1]} on ${key.split(":")[0]}.`,
+      });
     }
   }
 

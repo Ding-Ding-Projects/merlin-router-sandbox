@@ -131,7 +131,7 @@ function htmlToText(html) {
 
 // ------------------------------------------------------------------ markdown
 
-function inline(text, usedIds) {
+function inline(text) {
   const codes = [];
   let s = text.replace(/`([^`]+)`/g, (match, code) => {
     codes.push(code);
@@ -413,7 +413,7 @@ function toolsMarkup(i18n) {
 </div>`;
 }
 
-function searchMarkup(base) {
+function searchMarkup() {
   const flags = ["g", "i", "m", "s", "u"]
     .map(
       (flag) =>
@@ -504,7 +504,7 @@ function layout({ title, description, base, current, content, site, contentLang 
       <nav class="nav" aria-label="Sections" data-i18n-label="nav.label">${navMarkup(base, current)}</nav>
       ${toolsMarkup(site.i18n)}
     </div>
-    ${searchMarkup(base)}
+    ${searchMarkup()}
   </div>
 </header>
 <main id="main">
@@ -641,8 +641,6 @@ async function main() {
     if (article.translation) {
       const target = byFile.get(article.translation);
       if (!target) throw new Error(`${article.file}: translation points at missing file ${article.translation}`);
-      target.translationPage = article;
-      article.translationPage = target;
     }
   }
 
@@ -650,7 +648,27 @@ async function main() {
   site.contentDate = contentDates.at(-1) || "unknown";
   const counts = featureCounts(site.features.features);
 
-  await rm(OUT, { recursive: true, force: true });
+  // Clean only the paths this script owns. The PDF is written by
+  // scripts/build-pdf.mjs into the same directory and must survive a rebuild of
+  // the HTML, so it is deliberately not removed here.
+  for (const dir of ["articles", "wiki", "guides"]) {
+    await rm(path.join(OUT, dir), { recursive: true, force: true });
+  }
+  for (const file of [
+    "index.html",
+    "guides.html",
+    "wiki.html",
+    "features.html",
+    "style.css",
+    "app.js",
+    "i18n.js",
+    "favicon.svg",
+    "search.json",
+    "search-index.js",
+    "sitemap.xml",
+  ]) {
+    await rm(path.join(OUT, file), { force: true });
+  }
   await mkdir(OUT, { recursive: true });
   await mkdir(path.join(OUT, "articles"), { recursive: true });
   await mkdir(path.join(OUT, "wiki"), { recursive: true });

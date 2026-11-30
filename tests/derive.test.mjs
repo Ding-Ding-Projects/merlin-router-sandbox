@@ -109,3 +109,18 @@ test("a patch is validated as a whole before anything changes", () => {
   assert.equal(result.errors.length, 2);
   assert.equal(JSON.stringify(box.nvram), before);
 });
+
+test("two radios on one channel are reported, and the scenario proves it", () => {
+  const box = makeSandbox();
+  const applied = box.runScenario("tangled-wifi");
+  assert.equal(applied.ok, true);
+  const codes = box.view().config.diagnostics.map((diag) => diag.code);
+  assert.ok(codes.includes("channel-duplicate"), "the check must fire when two 5 GHz radios share a channel");
+});
+
+test("radios on different channels are not reported as duplicates", () => {
+  const box = makeSandbox();
+  applyOrThrow(box, { wl1_channel: "36", wl2_channel: "149" });
+  const codes = box.view().config.diagnostics.map((diag) => diag.code);
+  assert.ok(!codes.includes("channel-duplicate"));
+});

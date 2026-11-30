@@ -741,7 +741,7 @@ function layoutBody(articles, wiki, resolveLinks) {
     sections.set(page.key, doc.pages.length);
     drawSectionHeader(doc, page, `Guide  |  ${page.category}`);
     if (page.summary) {
-      drawParagraph(doc, page.summary, { size: 8, leading: 11, after: 7, italics: false });
+      drawParagraph(doc, page.summary, { size: 8, leading: 11, after: 7 });
     }
     for (const block of page.blocks) {
       drawBlock(doc, block, resolveLinks);

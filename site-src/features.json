@@ -198,7 +198,7 @@
     {
       "id": "vpn-settings",
       "name": "OpenVPN server and clients, WireGuard server and peers",
-      "area": "VPNS",
+      "area": "VPN",
       "status": "done",
       "evidence": "server/engine/derive.mjs: deriveVpn; public/js/views/vpn.js",
       "note": "Settings are modelled and editable. No tunnel is built and no key material is generated."

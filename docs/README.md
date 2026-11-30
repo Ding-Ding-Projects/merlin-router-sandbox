@@ -9,6 +9,7 @@ docs/
   README.md                 this file
   articles/                 task-led English guides
     *.zh-HK.md              Traditional Chinese (Hong Kong) translations of three guides
+  captures/README.md        capture plan and its honest pending state
   wiki/                     reference pages
     README.md               wiki index (not built as a page)
     pending/README.md       publication status while the GitHub wiki does not exist
