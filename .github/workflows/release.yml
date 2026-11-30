@@ -38,7 +38,7 @@ jobs:
           echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
 
       - name: Run the checks
-        run: node --test tests/
+        run: node --test tests/*.test.mjs
 
       - name: Generate the documentation site and the phone PDF
         run: |

@@ -1105,13 +1105,6 @@ async function main() {
   }
 }
 
-// A thin wrapper so the page map can be injected without changing serialize()'s
-// signature used above.
-function serializeWithMap({ pages, outline, info, pageKeyToIndex }) {
-  const original = pageKeyToIndex;
-  return serialize({ pages, outline, info, pageKeyToIndex: original });
-}
-
 main().catch((error) => {
   console.error(`build-pdf failed: ${error.message}`);
   process.exitCode = 1;

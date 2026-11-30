@@ -186,6 +186,10 @@ if ($SkipSquirrel) {
         if ($LASTEXITCODE -ne 0) { throw "Squirrel --releasify exited with code $LASTEXITCODE." }
 
         $squirrelSetup = Join-Path $release 'Setup.exe'
+        $deadline = (Get-Date).AddSeconds(20)
+        while (-not (Test-Path -LiteralPath $squirrelSetup) -and (Get-Date) -lt $deadline) {
+            Start-Sleep -Milliseconds 250
+        }
         if (-not (Test-Path -LiteralPath $squirrelSetup)) { throw 'Squirrel did not produce Setup.exe.' }
 
         $squirrelOk = $true
@@ -263,8 +267,8 @@ $references = @('mscorlib.dll', 'System.dll', 'System.Core.dll', 'System.Drawing
 $resources = @(
     "/resource:$buildExe,payload.MerlinRouterSandboxBuild.exe",
     "/resource:$deployExe,payload.MerlinRouterSandboxDeploy.exe",
-    "/resource:" + (Join-Path $bundleStage 'README.txt') + ",payload.README.txt",
-    "/resource:" + (Join-Path $bundleStage 'version.txt') + ",payload.version.txt"
+    ("/resource:" + (Join-Path $bundleStage 'README.txt') + ",payload.README.txt"),
+    ("/resource:" + (Join-Path $bundleStage 'version.txt') + ",payload.version.txt")
 )
 
 if ($compiler.Mode -eq 'roslyn') {

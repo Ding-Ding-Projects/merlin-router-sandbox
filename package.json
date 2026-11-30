@@ -10,7 +10,7 @@
   },
   "scripts": {
     "start": "node server/index.mjs",
-    "test": "node --test tests/",
+    "test": "node --test tests/*.test.mjs",
     "site": "node scripts/build-site.mjs",
     "extract": "node scripts/extract-merlin-source.mjs"
   }
